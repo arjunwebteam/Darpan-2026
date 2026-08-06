@@ -1,0 +1,140 @@
+body{
+	font-family:Arial, Helvetica, sans-serif;
+	line-height: 22px;
+}
+
+.boxpadding{
+	padding: 15px 10px;
+	color: #fff;
+}
+.headingone{
+	font-size:14px;
+	color:#fff;
+	padding:15px 10px 15px 10px;
+	background-color: #57473f;
+}
+
+.redbg{
+	background-color: #a7001c;
+	}
+.borderright{
+	border-right:1px solid #ffcc00;
+	padding-right: 16px;
+	margin-top: 2px;
+}
+.header{
+	padding:10px 0px;
+	background:#fbba22;
+	
+}
+
+.img-resp{width:15%;}
+.head-txt {
+    color: #fff;
+    float: right;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+.pad-none {
+    padding: 0;
+}
+
+.form-darpan {
+    background: #7a1614 none repeat scroll 0 0;
+    border-radius: 20px;
+    margin: 10px 0;
+   padding: 20px 50px;
+    text-align: center;
+	color:#fff;
+}
+
+.form-control{
+	border-radius:0px;
+}
+
+.button1 {
+    background: #fbba22 none repeat scroll 0 0;
+    border: 0 none;
+    border-radius: 15px;
+    box-shadow: none;
+    padding: 5px;
+}
+
+.text-contact{
+	color: #fff;
+   margin-top:15px;
+    font-weight: bold;
+	
+}
+
+.footerleft{
+	width: 45%;
+	float: left;
+}
+.footerright{
+	width: 53%;
+	float: right;
+	font-size: 12px;
+	line-height:18px;
+}
+.branches{
+	font-size: 12px;
+	font-weight: bold;
+	padding-top: 13px;
+	letter-spacing: 1px;
+
+
+}
+
+.bor-btm{border-bottom:20px solid #fbba22;}
+
+@media only screen and (max-width: 500px) {
+.img-resp {
+    width: 35%;
+}}
+
+@media (max-width: 800px) { 
+    .form-darpan {
+    background: #7a1614 none repeat scroll 0 0;
+    border-radius: 20px;
+    clear: both;
+    color: #fff;
+    display: block;
+    margin: 10px;
+    overflow: hidden;
+    padding: 20px 10px;
+    text-align: center;
+    width: 97%;
+}
+    .footerleft{
+	width: 100%;
+	float: left;
+    text-align:center;
+}
+.footerright{
+	width: 100%;
+	float: right;
+	font-size: 12px;
+	line-height:18px;
+    text-align:center;
+}
+.borderright{
+	border-right: none;
+}
+}
+
+@media (max-width: 600px) {
+    .a2a_floating_style {
+position:static!important; height:50px; margin-right:0; margin-top:0; text-align:center; border-radius:0;
+}
+  .a2a_vertical_style a {
+       display:inline-block!important;
+        position:relative;
+         
+    }
+}
+
+.greenbg{
+	background-color: #509544;
+	}

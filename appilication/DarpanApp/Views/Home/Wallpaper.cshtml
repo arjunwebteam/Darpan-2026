@@ -1,0 +1,565 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesFooterSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesCurtainOffers = lstInnerPages.Find(x => x.Heading == "Wallpaper OFFERS");
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "Wallpaper Content Section");
+        objInnerPagesFooterSection = lstInnerPages.Find(x => x.Heading == "Wallpaper Footer Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "Wallpaper Scrolling Section");
+    }
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+    (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/wallpapers/index.html" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/wallpapers/index.html" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Buy Wall Papers @("@") Darpan Furnishings</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="wallpaper/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="wallpaper/grayscale.css" rel="stylesheet">
+
+    <script type="text/javascript" src="wallpaper/js/Common.js"></script>
+
+    <!-- Custom Fonts -->
+    <link href="wallpaper/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href='http://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>
+    @* <script>
+            document.onscroll = function () {
+                if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                    document.getElementById('know-requirements-icon').style.display = 'none';
+                }
+            }
+        </script>*@
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    @*<style>
+        @('@')media screen and (max-height: 575px){
+        #rc-imageselect, .g-recaptcha {transform:scale(0.77);-webkit-transform:scale(0.77);transform-origin:0 0;-webkit-transform-origin:0 0;}
+        </style>*@
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- =======================================
+         STEP 1: GCLID Capture Script
+         - Reads gclid from URL parameter
+         - Stores in localStorage (90-day expiry)
+         - Populates hidden form field automatically
+    ======================================= -->
+    <script>
+        function getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
+        function getExpiryRecord(value) {
+            var expiryPeriod = 90 * 24 * 60 * 60 * 1000; // 90 day expiry in milliseconds
+            var expiryDate = new Date().getTime() + expiryPeriod;
+            return {
+                value: value,
+                expiryDate: expiryDate
+            };
+        }
+        function addGclid() {
+            var gclidParam = getParam('gclid');
+            var gclidFormFields = ['gclid_field']; // Hidden field id used in form below
+            var gclidRecord = null;
+            var currGclidFormField;
+            var gclsrcParam = getParam('gclsrc');
+            var isGclsrcValid = !gclsrcParam || gclsrcParam.indexOf('aw') !== -1;
+            gclidFormFields.forEach(function (field) {
+                if (document.getElementById(field)) {
+                    currGclidFormField = document.getElementById(field);
+                }
+            });
+            if (gclidParam && isGclsrcValid) {
+                gclidRecord = getExpiryRecord(gclidParam);
+                localStorage.setItem('gclid', JSON.stringify(gclidRecord));
+            }
+            var gclid = gclidRecord || JSON.parse(localStorage.getItem('gclid'));
+            var isGclidValid = gclid && new Date().getTime() < gclid.expiryDate;
+            if (currGclidFormField && isGclidValid) {
+                currGclidFormField.value = gclid.value;
+            }
+        }
+        window.addEventListener('load', addGclid);
+    </script>
+    <!-- END: GCLID Capture Script -->
+    <!-- =======================================
+         STEP 3: DataLayer Push on Form Submit
+         - Fires 'formSubmitted' event to GTM
+         - Sends hashed user data for Enhanced Conversions
+    ======================================= -->
+    <script>
+        function pushFormDataToDataLayer() {
+            var fullName = document.getElementById('Name') ? document.getElementById('Name').value.trim() : '';
+            var email = document.getElementById('Email') ? document.getElementById('Email').value.trim() : '';
+            var phone = document.getElementById('PhoneNo') ? document.getElementById('PhoneNo').value.trim() : '';
+            var postalCode = document.getElementById('ZipCode') ? document.getElementById('ZipCode').value.trim() : '';
+
+            // Split name into first & last (best-effort)
+            var nameParts = fullName.split(' ');
+            var firstName = nameParts[0] || '';
+            var lastName = nameParts.slice(1).join(' ') || '';
+
+            // Format phone with country code (India +91)
+            var formattedPhone = phone ? '+91' + phone : '';
+
+            dataLayer.push({
+                'event': 'formSubmitted',
+                'leadsUserData': {
+                    'email': email,
+                    'phone_number': formattedPhone,
+                    'address': {
+                        'first_name': firstName,
+                        'last_name': lastName,
+                        'country': 'IN',
+                        'postal_code': postalCode
+                    }
+                }
+            });
+        }
+    </script>
+    <!-- END: DataLayer Push Script -->
+    <!-- End Google Tag Manager (noscript) -->
+    <div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style" style="left: 0px; top: 30%;">
+        <a class="a2a_button_facebook"></a>
+        <a class="a2a_button_twitter"></a>
+        <a class="a2a_button_google_plus"></a>
+        <a class="a2a_button_linkedin"></a>
+        <a class="a2a_button_whatsapp mobile-visible"></a>
+    </div>
+
+    <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+
+    <nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button class="navbar-toggle" target=".navbar-main-collapse" toggle="collapse" type="button"></button>
+            </div>
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+                @Html.Raw(objInnerPagesScrollSection.Description)
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+    <!-- Intro Header -->
+    @Html.Raw(objInnerPagesContentSection.Description)
+    <!-- Contact Section -->
+    <section id="contact" class="container content-section text-center">
+        <div class="row">
+            <div class="col-lg-12 contxt">
+                @Html.Raw(objInnerPagesCurtainOffers.Description)
+                <div class="col-md-8 mobile-p0" id="know-requirements">
+                    <img src="wallpaper/img/know-requirements.png"><br />
+                    @using (Html.BeginForm("PostEnquiry4", "Home", FormMethod.Post))
+                    {
+                        <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" />
+                        <input type="hidden" id="gclid_field" name="Field2" value="" />
+                        <fieldset>
+                            <div class="col-md-6 col-xs-12 col-sm-6 mobile-p0">
+                                <label>Name: <span class="text-danger">*</span></label>
+                                <input type="text" id="Name" name="Name" style="height: 30px;">
+                                <label>Email: <span class="text-danger">*</span></label>
+                                <input type="text" id="Email" name="Email" style="height: 30px;">
+                                <label>Phone: <span class="text-danger">*</span></label>
+                                <div class="row" style="max-width: 75%; margin: 0 auto;">
+                                    <div class="col-md-4 col-xs-4 col-sm-4 mobile-p0" style="padding-left: 0px;">
+                                        <select id="ph" name="ph" style="margin-left: 0!important; width: 100%; color: #666">
+                                            <option value="+91">+91</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-8 col-xs-8 col-sm-8 mobile-p0" style="padding-right: 0; padding-left: 0;">
+                                        <input type="text" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" style="height: 30px; margin-left: 0!important; margin-right: 0!important; width: 100%;">
+                                    </div>
+                                </div>
+                                <label>Pin Code: <span class="text-danger">*</span></label>
+                                <input type="text" id="ZipCode" name="ZipCode" onkeypress="return Common.isNumberKey(event)" maxlength="6" style="height: 30px;">
+                            </div>
+                            <div class="col-md-6 col-xs-12 col-sm-6 mobile-p0">
+                                <label>I currently reside in: <span class="text-danger">*</span></label>
+                                <select id="Country" name="Country" style="color: #666">
+                                    <option value="">Select</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Secunderabd">Secunderabd</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <label>I need Wall Décor Styling for my:</label>
+                                <select id="LookingFor" name="LookingFor" style="color: #666">
+                                    <option value="">Select</option>
+                                    <option value="Living room">Living room</option>
+                                    <option value="Dining Room">Dining Room</option>
+                                    <option value="Master Bed room">Master Bed room</option>
+                                    <option value="Kids Room">Kids Room</option>
+                                    <option value="Entire Home">Entire Home</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <label>I prefer being contacted by:</label>
+                                <select id="VisitingMonth" name="VisitingMonth" style="color: #666">
+                                    <option value="">Select</option>
+                                    <option value="E-mail">E-mail</option>
+                                    <option value="Phone call">Phone call</option>
+                                </select>
+
+                            </div>
+                        </fieldset>@*
+            <script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
+            <div class="clearfix t-c">
+                <div class="g-recaptcha" data-sitekey="6Ld_ZxcTAAAAADmsaVtb4GV12vOCIGPz0QW45TGp" style="display: inline-block;"></div>
+            </div>*@
+                        <div id="load" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <button type="submit" id="submitbtn" onclick="return Validate();">SUBMIT</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    @Html.Raw(objInnerPagesFooterSection.Description)
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+
+    <!-- jQuery -->
+    <script src="wallpaper/js/jquery.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="wallpaper/js/bootstrap.min.js"></script>
+
+
+    <!-- Plugin JavaScript -->
+    <script src="wallpaper/js/jquery.easing.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="wallpaper/js/grayscale.js"></script>
+
+    <script type="text/javascript" src="wallpaper/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your phone no.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit phone no.'); $('#PhoneNo').focus(); return false; }
+            if ($('#ZipCode').val() == '') { alert('Please select your Pin Code.'); $('#ZipCode').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your country.'); $('#Country').focus(); return false; }
+
+            if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            // =======================================
+            // STEP 3 TRIGGER: Push user data to dataLayer
+            // Called just before form submits (all validations passed)
+            // =======================================
+            pushFormDataToDataLayer();
+            // END: DataLayer Push Trigger
+
+            $('#load').show();
+            $('#submitbtn').hide();
+            return true;
+        }
+    </script>
+
+    @* <script>
+            (function (i, s, o, g, r, a, m) {
+                i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                    (i[r].q = i[r].q || []).push(arguments)
+                }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+            })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+            ga('create', 'UA-52116887-2', 'auto');
+            ga('send', 'pageview');
+
+        </script>*@
+
+    <!-- Google Code for Remarketing Tag -->
+    <!--------------------------------------------------
+    Remarketing tags may not be associated with personally identifiable information or placed on pages related to sensitive categories. See more information and instructions on how to setup the tag on: http://google.com/ads/remarketingsetup
+    --------------------------------------------------->
+    <script type="text/javascript">
+        /* <![CDATA[ */
+        var google_conversion_id = 949554986;
+        var google_custom_params = window.google_tag_params;
+        var google_remarketing_only = true;
+        /* ]]> */
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+    </script>
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//googleads.g.doubleclick.net/pagead/viewthroughconversion/949554986/?value=0&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+            document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+             src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js" charset="utf-8"></script>
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_chat_started = function () {
+            google_trackConversion({
+                google_conversion_id: 949554986,
+                google_conversion_label: "48SbCLKa_18Qqp7kxAM",
+                google_remarketing_only: false
+            });
+        };
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js" charset="utf-8"></script>
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_ticket_created = function (data) {
+            google_trackConversion({
+                google_conversion_id: 949554986,
+                google_conversion_label: "48SbCLKa_18Qqp7kxAM",
+                google_remarketing_only: false
+            });
+        };
+    </script>
+</body>
+</html>

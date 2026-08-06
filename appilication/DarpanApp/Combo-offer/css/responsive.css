@@ -1,0 +1,410 @@
+
+@media screen and (max-width:1370px){
+	.container {
+		padding-right: 15px;
+		padding-left: 15px;
+	}
+}
+
+
+
+@media screen and (max-width:1244px){ 
+
+	/* common css  */
+	
+.rsp-xl-m-0 {margin: 0;}
+
+.rsp-xl-p-0 {padding: 0;}
+
+.rsp-xl-mtb-40p{margin-top:40px;margin-bottom:40px;}
+
+.rsp-xl-mb-40p{margin-bottom:40px;}
+
+.wh-xl-init {white-space: initial;}
+
+/* HEADER PART CSS */
+
+/* HOME PAGE  CSS */
+
+}
+
+
+@media screen and (max-width:1199px){ 
+
+/* HOME PAGE  CSS */
+
+
+
+}
+@media only screen and (max-width:1023px){
+
+	/* common css  */
+
+.rsp-lg-m-0 {margin: 0;}
+
+.rsp-lg-mt-0 {margin-top: 0;}
+
+.rsp-lg-mt-10p {margin-top: 10px;}
+
+.rsp-lg-ml-0 {margin-left:0px;}
+
+.rsp-lg-mb-0 {margin-bottom:0px;}
+
+.rsp-lg-mtb-20p{margin-top:20px;margin-bottom:20px;}
+
+.rsp-lg-mtb-25p{margin-top:25px;margin-bottom:25px;}
+
+.rsp-lg-mtb-30p{margin-top:30px;margin-bottom:30px;}
+
+.rsp-lg-mb-20p {margin-bottom: 20px;}
+
+.rsp-lg-mb-25p {margin-bottom: 25px;}
+
+.rsp-lg-mb-30p {margin-bottom: 30px;}
+
+.rsp-lg-p-0 {padding: 0;}
+
+.rsp-lg-pt-0p{padding-top:0px;}
+
+.rsp-lg-pt-10p{padding-top:10px;}
+
+.rsp-lg-pt-20p{padding-top:20px;}
+
+.rsp-lg-pt-25p{padding-top:25px;}
+
+.rsp-lg-pb-25p{padding-bottom:25px;}
+
+.rsp-lg-ptb-25p{padding-top:25px;padding-bottom:25px;}
+
+.wh-lg-init {white-space: initial;}
+
+.rsp-lg-dis-block {display: block !important;}
+
+.rsp-lg-txt-center {text-align:center;}
+
+.rsp-lg-flex-dir {flex-direction: column-reverse;}
+
+.rsp-lg-justify-center {justify-content: center;}
+
+.rsp-lg-w-100{width:100% !important;}
+
+.rsp-lg-h-auto{height:auto;}
+
+/* common titles css  */
+
+body {	
+	font-size:15px;
+	line-height:26px;
+}
+
+.common-section {
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+.pt-gap {
+	padding-top:25px; 
+}
+.pb-gap {
+	padding-bottom:25px;
+}
+
+/* HEADER PART CSS */
+
+
+}
+
+
+
+@media screen and (max-width:991px){ 
+
+/* COMMON CSS  */
+
+.section-title{
+    font-size:26px;
+}
+.section-title-gap {
+    margin-bottom: 0;
+}
+.sub-title {
+    font-size: 14px;
+}
+
+/* HEADER PART CSS */
+
+
+/* HOME PAGE CSS */
+
+
+/* FOOTER CSS */
+
+
+
+}
+
+
+@media screen and (max-width:767px){ 
+
+/* common css  */
+
+.rsp-m-0 {margin: 0;} .rsp-m-5p {margin: 5px;} 
+
+.rsp-mt-10p {margin-top:10px;} 
+
+.rsp-mt-15p {margin-top:15px;} 
+
+.rsp-mt-20p {margin-top:20px !important;} 
+
+.rsp-mt-25p {margin-top: 25px;}
+
+.rsp-mtb-20p{margin-top:20px;margin-bottom:20px;} 
+
+.rsp-mtb-25p{margin-top:25px;margin-bottom:25px;} 
+
+.rsp-mtb-40p{margin-top:40px;margin-bottom:40px;} 
+
+.rsp-mt-0p {margin-top: 0px;}
+
+.rsp-mb-0p {margin-bottom: 0px;}
+
+.rsp-ml-0p {margin-left: 0px;}
+
+.rsp-mb-10p {margin-bottom: 10px;}
+
+.rsp-mb-20p {margin-bottom: 20px;}
+
+.rsp-mb-25p {margin-bottom: 25px;}
+
+.rsp-p-0 {padding: 0;} .rsp-pr-15p{padding-right:15px;} .rsp-pl-15p{padding-left:15px;}
+
+.rsp-pt-10p{padding-top:10px;}
+
+.rsp-pr-10p{padding-right:10px;}
+
+.rsp-pl-10p{padding-left:10px;}
+
+.rsp-pt-20p{padding-top:20px;}
+
+.rsp-pt-30p{padding-top:30px;}
+
+.rsp-ptb-15p{padding-top:15px;padding-bottom:15px;} 
+
+.rsp-ptb-20p{padding-top:20px;padding-bottom:20px;} 
+
+.rsp-ptb-25p{padding-top:25px;padding-bottom:25px;} 
+
+.rsp-ptb-30p{padding-top:30px;padding-bottom:30px;}
+
+.rsp-pt-0 {padding-top: 0;}
+
+.rsp-pb-0 {padding-bottom: 0;}
+
+.rsp-pb-20p{padding-bottom:20px;} .rsp-pb-25p{padding-bottom:25px;} .rsp-pb-30p{padding-bottom:30px;} .rsp-pb-40p{padding-bottom:40px;}
+
+.rsp-w-100{width:100% !important;}
+
+.wh-md-init {white-space: initial;}
+
+.rsp-md-flex-dir {flex-direction: column-reverse;}
+
+.rsp-m-txt-center {text-align:center !important;} 
+
+.rsp-m-txt-initial {text-align:initial !important;}
+
+.rsp-m-dis-block {display: block !important;}
+
+.rsp-m-justify-space {justify-content: space-between;}
+
+.rsp-m-justify-center {justify-content: center;}
+
+.rsp-font20{font-size:20px;}
+
+.rsp-font16{font-size:16px;}
+
+.rsp-font18{font-size:18px;}
+
+.rsp-font40{font-size:40px;}
+
+.rsp-lh-24p {line-height: 24px;}
+
+/* COMMON CSS */
+
+/* HEADER PART CSS */
+
+/* HOME PAGE CSS */
+.dream-cnt {
+    padding: 15px;
+}
+
+/* FOOTER CSS */
+
+
+}
+
+@media screen and (max-width:576px){ 
+
+/* common css  */
+
+.rsp-sm-dis-block {display: block !important;}
+
+/* HEADER PART CSS */
+
+.logo {
+    height:55px;
+}
+.top-row {
+    justify-content: initial;
+}
+.top-nav-links ul {
+    justify-content: center;
+}
+.top-nav-links ul li {
+    color: #fff;
+    margin-left:10px;
+	font-size: 14px;
+}
+
+.top-nav-links ul img{height:25px;}
+
+
+/* HOME PAGE  CSS */
+
+
+}
+
+
+@media screen and (max-width:500px){ 
+
+/* HEADER PART CSS */
+
+}
+
+@media screen and (max-width:425px){ 
+
+/* HEADER PART CSS */
+
+}
+
+@media screen and (max-width:380px){ 
+
+
+}
+
+
+
+@media screen and (min-width:768px) and (max-width:991px){
+	
+
+}
+
+
+@media screen and (min-width:992px) and (max-width:1144px){
+
+/* HEADER CSS */
+
+/* HOME PAGE CSS */
+
+
+/* FOOTER CSS */
+
+
+
+}
+
+@media screen and (min-width:1025px) and (max-width:1270px){
+
+}
+
+
+@media screen and (min-width:768px) and (max-width:1023px){
+
+.d-ipad-block {display: block !important;}
+
+.rsp-ipad-txt-center {text-align: center;}
+
+.rsp-ipad-font16{font-size:16px;}
+
+.rsp-ipad-justify-init {justify-content: initial;}
+
+.rsp-ipad-font30{font-size:30px;}
+
+/* HEADER CSS */
+
+/* HOME PAGE CSS */
+
+/* FOOTER CSS */
+
+
+}
+
+@media screen and (min-width:1024px) and (max-width:1133px){   
+
+/* common titles css  */
+
+.rsp-ipadpro-txt-center {text-align: center;}
+
+.rsp-ipadpro-justify-center {justify-content: center;}
+
+.rsp-ipadpro-font40{font-size:40px;}
+
+
+/* HEADER CSS */
+
+/* HOME PAGE CSS */
+
+/* FOOTER PAGE CSS */
+
+
+}
+
+@media screen and (min-width:768px) and (max-width:1144px){  
+
+/* HOME PAGE CSS */
+
+}
+	
+@media screen and (min-width:1600px) {
+
+
+}
+
+
+
+/* MEGA MENU RESPONSIVE COMMON CODE CSS */
+
+
+@media (width <=991px) {
+	
+    .nav-item.dropdown {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+	    /* .nav-dropdown > li > a, */
+    /* .megamenu-list > li > a { */
+        /* color: #fff !important; */
+    /* } */
+
+    /* .nav-dropdown > li > a:hover { */
+        /* background-color: transparent; */
+        /* color: #fff; */
+    /* } */
+
+
+    /* .navbar-nav > li:hover, */
+    /* .navbar-nav > li.active { */
+        /* background:#1C1E59; */
+    /* } */
+    /* .navbar-nav > li:hover a, */
+    /* .navbar-nav > li.active a { */
+        /* background:#1C1E59; */
+        /* color: #fff !important; */
+    /* } */
+
+	    /* .nav-menu > li:hover, */
+    /* .nav-dropdown { */
+        /* background-color: #ab0d0f !important; */
+        /* background-image: none !important; */
+    /* } */
+
+}

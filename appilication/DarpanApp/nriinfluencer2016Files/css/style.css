@@ -1,0 +1,86 @@
+
+
+.header{
+	padding:10px 0px;
+	background:#fbba22;
+	
+}
+
+.img-resp{width:15%;}
+.head-txt {
+    color: #fff;
+    float: right;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+.pad-none {
+    padding: 0;
+}
+
+.form-darpan {
+    background: #2d379d none repeat scroll 0 0;
+    border-radius: 20px;
+    margin: 10px 0;
+   padding: 20px 50px;
+    text-align: center;
+	color:#fff;
+}
+
+.form-control{
+	border-radius:0px;
+}
+
+.button1 {
+    background: #fbba22 none repeat scroll 0 0;
+    border: 0 none;
+    border-radius: 15px;
+    box-shadow: none;
+    padding: 5px;
+}
+
+.text-contact{
+	color: #fff;
+   margin-top:15px;
+    font-weight: bold;
+	
+}
+.rma{
+	color: #ff0000;
+   margin-top:15px;
+    font-weight: bold;
+	font-size:18px;
+	
+}
+
+.bor-btm{border-bottom:20px solid #fbba22;}
+
+.blackstiff{ background:#353631 url(../img/flite.jpg) no-repeat right top; color:#fff; text-align:center; margin-top:15px; padding:25px 10px; font-size:36px;}
+@media only screen and (max-width: 800px) {
+.blackstiff{ font-size:26px;}
+}
+@media only screen and (max-width: 500px) {
+    .img-resp {
+        width: 35%;
+    }
+.blackstiff{ font-size:20px;padding:25px 5px;}
+.form-darpan{ padding:15px;}
+}
+
+.a2a_floating_style {background-color:#fdba37!important;}
+.mobile-visible {display:none!important;}
+
+@media(max-width:480px) {
+    .a2a_floating_style {position:relative!important; text-align:center!important; line-height:14px!important; top:0px!important; border-radius:0px!important;}
+    .a2a_vertical_style a {display:inline-block!important; padding:0px!important;}
+    .mobile-visible {display:inline-block!important;}
+.form-darpan {
+    padding: 20px 10px!important;
+}
+.width296 {
+    width: 296px;
+}
+}
+@media(max-width:360px) {
+    .a2a_floating_style {top:1px!important; z-index:1029!important; margin-left:38px !important; margin-right:64px !important;}
+}

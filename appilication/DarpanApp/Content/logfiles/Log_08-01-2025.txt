@@ -1,0 +1,16 @@
+-------------------START-------------1/8/2025 12:23:21 PM
+Page :/Home/PostEnquirybh
+Entered Into Enquiry Process
+-------------------END-------------1/8/2025 12:23:21 PM
+-------------------START-------------1/8/2025 12:23:31 PM
+Page :/Home/PostEnquirybh
+Request Inserted Successfully
+-------------------END-------------1/8/2025 12:23:31 PM
+-------------------START-------------1/8/2025 12:23:39 PM
+Page :/Home/PostEnquirybh
+User Notification Email Sent
+-------------------END-------------1/8/2025 12:23:39 PM
+-------------------START-------------1/8/2025 12:23:53 PM
+Page :/Home/PostEnquirybh
+Admin Notification Email Sent
+-------------------END-------------1/8/2025 12:23:53 PM

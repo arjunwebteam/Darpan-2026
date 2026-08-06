@@ -1,0 +1,46 @@
+﻿@{
+    Layout = null;
+    var tab = Model;
+}
+
+<div class="cell-2">
+    <div class="clearfix l-p25 position-f width14">
+        <div class="t-p15 clearfix">
+            <ul class="nav nav-list l-r-p0 font13">
+                <li class="ligray-t">MENU</li>
+                <li><a href="@Url.Action("Index", "Enquiry")" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Enquiries</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Bed Sheet Offer" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Bed Sheets</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "combo offers" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Combo Offers</a></li>
+
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Mattress offers" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Mattress offers</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "New Home Owners" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">New Home Owners</a></li>
+                <li><a href="@Url.Action("PreBookIndex", "Enquiry", new { EType = "Book HomeVisit" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Book HomeVisit</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Architect" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Architect Enquiries</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Corporate Gifting" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Corporate Gifting Enquiries</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Diwali Radio Campaign" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Diwali Radio Campaign Enquiries</a></li>
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "New Home Styling Campaign" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">New Home Styling Campaign</a></li>
+                <li><a href="@Url.Action("DirectCampaignIndex", "Enquiry", new { EType = "Direct Campaign" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Direct Campaign</a></li>
+                <li><a href="@Url.Action("PreBookIndex", "Enquiry", new { EType = "Prebook" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Prebook</a></li>
+                <li><a href="@Url.Action("PreBookIndex", "Enquiry", new { EType = "Curtain Fabrics Offer" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Curtain Fabrics Offer</a></li>
+
+                <li><a href="@Url.Action("PreBookIndex", "Enquiry", new { EType = "Window Blinds" })" class="@(tab == "Enquiry" ? "orange-t" : "gray-t")">Window Blinds</a></li>
+
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Sofa Fabric" })" class="@(tab == "Sofa Fabric" ? "orange-t" : "gray-t")">Sofa Fabric</a></li>
+
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Darpan Wallpapers" })" class="@(tab == "Darpan Wallpapers" ? "orange-t" : "gray-t")">Wallpapers</a></li>
+
+                <li><a href="@Url.Action("ArchitectIndex", "Enquiry", new { EType = "Mattress Exchange Offer" })" class="@(tab == "Mattress Exchange Offer" ? "orange-t" : "gray-t")">Mattress Exchange Offers</a></li>
+
+                <li id="wenquiries"><a href="@Url.Action("Index", "MailTemplates")"><i class="fa fa-tasks"></i><span>Mail Templates</span></a> </li>
+                <li id="wInnerPageMaster"><a href="@Url.Action("Index", "InnerPageMaster")"><i class="fa fa-tasks"></i><span>Innerpage Category</span></a> </li>
+                <li id="wInnerPages"><a href="@Url.Action("Index", "InnerPages")"><i class="fa fa-tasks"></i><span>Landing Pages</span></a> </li>
+                @*<li><a href="@Url.Action("Index", "CallBack")" class="@(tab == "CallBAck" ? "orange-t" : "gray-t")">Call Back</a></li>*@
+                @*<li><a href="@Url.Action("Index", "EmailTemplate")" class="@(tab == "Email" ? "orange-t" : "gray-t")">Email Template</a></li>*@
+                <li class="divider clearfix width100"></li>
+                <li class="ligray-t">SETTINGS</li>
+                <li><a href="@Url.Action("ChangePassword", "Account")" class="@(tab == "Password" ? "orange-t" : "gray-t")">Change Password</a></li>
+                <li><a href="@Url.Action("LogOut", "Account")" class="gray-t">Log Out</a></li>
+            </ul>
+        </div>
+    </div>
+</div>

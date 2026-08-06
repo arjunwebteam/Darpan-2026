@@ -1,0 +1,553 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesBannerSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesOfferImages = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "ArchitectsIntDesigners Content Section");
+        objInnerPagesBannerSection = lstInnerPages.Find(x => x.Heading == "ArchitectsIntDesigners Banner Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "ArchitectsIntDesigners Scrolling Section");
+        objInnerPagesOfferImages = lstInnerPages.Find(x => x.Heading == "ArchitectsIntDesigners Offer Images");
+
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+    (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="ArchitectsIntNew/style.css">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/beddingsolution" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/architects-int-designers/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Darpan Furnishings, The home stylist since 2001.</title>
+    <link rel="stylesheet" href="ArchitectsIntNew/style.css">
+    <script type="text/javascript" src="bedding-solution/js/Common.js"></script>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+
+        }
+
+        function myFunction() {
+            var month = new Array();
+            month[0] = "January";
+            month[1] = "February";
+            month[2] = "March";
+            month[3] = "April";
+            month[4] = "May";
+            month[5] = "June";
+            month[6] = "July";
+            month[7] = "August";
+            month[8] = "September";
+            month[9] = "October";
+            month[10] = "November";
+            month[11] = "December";
+
+            var d = new Date();
+            var n = month[d.getMonth()];
+            $('#VisitingMonth').val(n);
+
+        }
+    </script>
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+<body>
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style a2a_vertical_style1" style="left: 0px; top: 30%; line-height: 32px;">
+        <a class="a2a_button_facebook" style="clear: none;"></a>
+        <a class="a2a_button_twitter" style="clear: none;"></a>
+        <a class="a2a_button_google_plus" style="clear: none;"></a>
+        <a class="a2a_button_linkedin" style="clear: none;"></a>
+        <a class="a2a_button_whatsapp hide mobile-visible" style="clear: none;"></a>
+    </div>
+    <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+
+    <div class="header">
+        <p>The home stylists since 2001</p>
+        <img src="ArchitectsIntNew/media/Darpan Logo.png">
+    </div>
+    <div class="main-wrapper">
+        @Html.Raw(objInnerPagesBannerSection.Description)        
+    </div>
+    <div class="body_text_container">
+        @Html.Raw(objInnerPagesContentSection.Description)        
+        <div class="form">
+            <div class="form_wrapper" id="offers2">
+                <h3>I WILL BE GLAD TO GRACE THE INAUGURAL<br />
+                    OF DARPAN FURNISHINGS' STORE #6<br />
+                    @('@') HYDERABAD ON 6th OCTOBER, 2019</h3>
+                <br>
+                @using (Html.BeginForm("PostArchitectsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs" />
+
+                    <div class="form-group">
+                        <label>Name*</label>
+                        <input type="text" class="form-control" required="" placeholder="Name" id="Name" name="Name" />
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            I am an Architect/ Int. Designer working in*
+    
+                        </label>
+
+                        <select class="form-control" id="ArchitectsWorkingIn" name="ArchitectsWorkingIn" required="">
+                             <option value="">Select</option>                            
+                            <option>Adilabad</option>
+                            <option>Bhadradri Kothagudem</option>
+                            <option>Hyderabad</option>
+                            <option>Jagtial</option>
+                            <option>Jangaon</option>
+                            <option>Jayashankar Bhupalpally</option>
+                            <option>Jogulamba Gadwal</option>
+                            <option>Kamareddy</option>
+                            <option>Karimnagar</option>
+                            <option>Khammam</option>
+                            <option>Kumuram Bheem</option>
+                            <option>Mahabubabad</option>
+                            <option>Mahabubnagar</option>
+                            <option>Mancherial</option>
+                            <option>Medak</option>
+                            <option>Medchal</option>
+                            <option>Nagarkurnool</option>
+                            <option>Nalgonda</option>
+                            <option>Nirmal</option>
+                            <option>Nizamabad</option>
+                            <option>Peddapalli</option>
+                            <option>Rajanna Sircilla</option>
+                            <option>Rangareddy</option>
+                            <option>Sangareddy</option>
+                            <option>Siddipet</option>
+                            <option>Suryapet</option>
+                            <option>Vikarabad</option>
+                            <option>Wanaparthy</option>
+                            <option>Warangal (Rural)</option>
+                            <option>Warangal (Urban)</option>
+                            <option>Yadadri Bhuvanagiri</option>
+                            <option>Ananthapur</option>
+                            <option>Chittoor</option>
+                            <option>East Godavari</option>
+                            <option>Guntur</option>
+                            <option>Kadapa</option>
+                            <option>Krishna</option>
+                            <option>Kurnool</option>
+                            <option>Nellore</option>
+                            <option>Prakasham</option>
+                            <option>Srikakulam</option>
+                            <option>Visakhapatnam</option>
+                            <option>Vizianagaram</option>
+                            <option>West Godavari</option>
+                            <option>Vikarabad</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            I specialise in*
+        
+                        </label>
+
+                        <select class="form-control" id="SpecialiseIn" name="SpecialiseIn" required="">
+                            <option value="">Select</option>
+                            <option>Office Spaces</option>
+                            <option>Residential Spaces</option>
+                            <option>Hospitality Spaces</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>I am a registered member of</label>
+                        <select class="form-control" id="RegisteredMember" name="RegisteredMember" required="">
+                            <option value="">Select</option>
+                            <option>Inst.of Indian Interior Designers (IIID)</option>
+                            <option>Indian Institute of Architects (IIA)</option>
+                            <option>Association of Designers of India</option>
+                            <option>Architecture & Design Foundation (India)</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Email*</label>
+                        <input type="email" id="Email" name="Email" class="form-control" placeholder="Email" required="" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone*</label>
+                        <input type="text" pattern="[6789][0-9]{9}" class="form-control" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" placeholder="Number" required="">
+                    </div>
+                     <div class="form-group">
+                        <label>Pin Code*</label>
+                        <input type="text" id="ZipCode" name="ZipCode" class="form-control" onkeypress="return Common.isNumberKey(event)" maxlength="6" placeholder="Pin Code" required="" />
+                    </div>
+                    <div class="form-group" style="text-align:center;"> 
+                            <label for="reside">Security Code <span class="red-t">*</span></label>                                                                           
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="clearfix" style="padding-top:6px; display:inline-block;">                                                   
+                                            <input type="text" style="width:140px;" name="txtCUcaptcha" id="txtCUcaptcha" class="form-control" placeholder="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="clearfix" style="padding-top:5px;">                                                    
+                                                     <img width="100" height="30" border="0" style="min-height: 38px ! important; width:120px;" id="Donationcaptcha" src="@Url.Action("ShowCaptchaImage", "Home")" alt="Captcha" />
+                                            <a onclick="javascript:CreloadCaptchadonor();" style="padding-left:5px;">
+                                                <img width="18" height="20" style="width:18px;" border="0" alt="Refresh" src="Content/images/refresh.png">
+                                            </a>
+                                                </div>
+                                            </div>                                            
+                                        </div> 
+                        <div class="col-md-12 text-contact">
+                            <span id="spandonorsCaptcha" style="font-size: 13px; color: #ecb73a;"></span>  
+                            </div>                          
+                                </div>
+                    <div id="load" class="clearfix" style="display: none; text-align:center;">
+                        <img alt="load" class="" src="Content/images/loader.gif" style="width:128px;" />
+                    </div> 
+                    <div class="col-md-12 text-contact"></div>
+                    <div class="clearfix">
+                    <button type="submit" id="submitbtn" class="btn btn-default submit" onclick="return Validate();">SEND MY INVITE</button>
+                    <h5 class="frm-bt">RSVP: 96425 28833</h5>
+                        </div>
+                     <div class="col-md-12 text-contact"></div>
+                    <div id="contact" class="clearfix thankyoumessage" style="color: white;">
+                        <div class="custxt" style="border: 1px solid #fff; padding: 10px; margin-top: 10%; text-align: center; font-size: 16px; margin-bottom: 10%">
+                            Hi, @DarpanApp.BLL.Common.DecodeURL(ViewBag.Name) ,
+                        <br />
+                            Thank you for Registration.                       
+                        </div>
+                    </div>
+                    
+                }
+            </div>
+
+
+        </div>
+    </div>
+    <p class="locatioons mobile">ABIDS <span>|</span> BANJARA HILLS <span>|</span> CHANDANAGAR <span>|</span><br />
+        <br />
+        <br />
+        <br />
+        GACHIBOWLI <span>|</span> <a class="xyz">
+            <img src="ArchitectsIntNew/media/Largest Store-01.png">Secunderabad (Tellapur) </a><span>|</span> <a class="xyz">
+                <img src="ArchitectsIntNew/media/Newly Launched-01.png">JUBILEE HILLS</a></p>
+
+    <footer>
+    </footer>
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+    <script src="bedding-solution/js/jquery.min.js"></script>
+    <!-- Banner Start -->
+    <script type="text/javascript" src="bedding-solution/js/jquery.nivo.slider.js"></script>
+    <script type="text/javascript">
+        $(window).load(function () {
+            $('#slider').nivoSlider();
+        });
+    </script>
+    <!-- Banner End -->
+    <script src="bedding-solution/js/bootstrap.min.js"></script>
+    <script src="bedding-solution/js/scripts.js"></script>
+    <script type="text/javascript" src="bedding-solution/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            myFunction();
+            window.location.href = "@baseurl@DarpanApp.BLL.Common.EncodeURL(ViewBag.Name)/architects-int-designers/acknowledgement.html?from=@(ViewBag.From != null && ViewBag.From != "" ? DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "")#contact";
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your Name.'); $('#Name').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }           
+            if ($('#ArchitectsWorkingIn').val() == '') { alert('Please select Architect/ Int. Designer working in.'); $('#ArchitectsWorkingIn').focus(); return false; }
+            if ($('#SpecialiseIn').val() == '') { alert('Please select specialise in.'); $('#SpecialiseIn').focus(); return false; }
+            if ($('#RegisteredMember').val() == '') { alert('Please select registered member of.'); $('#RegisteredMember').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your Email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid Email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo').focus(); return false; }
+
+            if ($('#ZipCode').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode').focus(); return false; }
+
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }           
+            if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+                $('#spandonorsCaptcha').html('');
+                if ($('#txtCUcaptcha').val() != '') {
+                    var str = Common.GetCaptcha();
+                    if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+                }
+            }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            //
+
+            return true;
+        }
+        function CreloadCaptchadonor() {
+            document.getElementById('Donationcaptcha').src = document.getElementById('Donationcaptcha').src + '/';
+        }
+        $(function () {
+            myFunction();
+        });
+
+    </script>
+   <!-- Google Code for landing Conversion Page -->
+    <script type="text/javascript">
+        /// <![CDATA[ /
+        var google_conversion_id = 949554986;
+        var google_conversion_language = "en";
+        var google_conversion_format = "3";
+        var google_conversion_color = "ffffff";
+        var google_conversion_label = "FSLwCNnHymEQqp7kxAM";
+        var google_remarketing_only = false;
+        /// ]]> /
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+    </script>
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//www.googleadservices.com/pagead/conversion/949554986/?label=FSLwCNnHymEQqp7kxAM&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_chat_started = function () {
+            // track this chat in Google AdWords
+            var google_conversion_id, google_conversion_label, img;
+
+            google_conversion_id = '949554986';
+            google_conversion_label = '48SbCLKa_18Qqp7kxAM';
+            img = new Image(1, 1);
+            img.src = 'http://www.googleadservices.com/pagead/conversion/' + google_conversion_id + '/?label=' + google_conversion_label + '&script=0';
+        };
+    </script>
+</body>
+</html>

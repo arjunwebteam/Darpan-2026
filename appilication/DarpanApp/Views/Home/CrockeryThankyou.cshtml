@@ -1,0 +1,450 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesBannerSection = new DarpanApp.Entities.InnerPages();    
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesCurtainOffers = lstInnerPages.Find(x => x.Heading == "Crockery OFFERS");
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "Crockery Content Section");
+        objInnerPagesBannerSection = lstInnerPages.Find(x => x.Heading == "Crockery Banner Section");        
+
+    }   
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/drapes" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/Crockery/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Darpan Furnishings, The home stylist since 2001.</title>
+
+
+    <meta name="description" content="">
+    <meta name="author" content="!">
+
+    <link href="CrockeryFiles/css/bootstrap.min.css" rel="stylesheet">
+    <link href="CrockeryFiles/css/style.css" rel="stylesheet">
+    <script type="text/javascript" src="CrockeryFiles/js/Common.js"></script>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+
+        function myFunction() {
+            var month = new Array();
+            month[0] = "January";
+            month[1] = "February";
+            month[2] = "March";
+            month[3] = "April";
+            month[4] = "May";
+            month[5] = "June";
+            month[6] = "July";
+            month[7] = "August";
+            month[8] = "September";
+            month[9] = "October";
+            month[10] = "November";
+            month[11] = "December";
+
+            var d = new Date();
+            var n = month[d.getMonth()];
+            $('#VisitingMonth').val(n);
+        }
+    </script>
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+<body>
+    <div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style a2a_vertical_style1" style="left: 0px; top: 30%; line-height: 32px;">
+        <a class="a2a_button_facebook" style="clear: none;"></a>
+        <a class="a2a_button_twitter" style="clear: none;"></a>
+        <a class="a2a_button_google_plus" style="clear: none;"></a>
+        <a class="a2a_button_linkedin" style="clear: none;"></a>
+        <a class="a2a_button_whatsapp hide mobile-visible" style="clear: none;"></a>
+    </div>
+    <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+
+    <div class="container">
+        @Html.Raw(objInnerPagesBannerSection.Description)
+        <div class="row bor-btm">
+            <div class="col-md-5 col-sm-12 form-darpan" id="contact1" style="float: right;">
+                @using (Html.BeginForm("PostEnquiry14", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" />
+                    <p style="color: #ecb73a; text-decoration: underline; font-size: 20px;">
+                        <strong>Exclusive Crockery offers<br>
+                            for your home! Grab it!
+                        </strong>
+                    </p>          
+                    <div class="form-group">
+                        <label for="Name">Name*</label>
+                        <input type="text" class="form-control" id="Name" name="Name" placeholder="Enter Name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" class="form-control" id="Email" name="Email" placeholder="Enter email" />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone*</label>
+                        <input type="text" class="form-control" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" placeholder="Enter Phone" />
+                    </div>
+    
+                    <div class="form-group">
+                        <label for="reside">I currently reside in</label>
+                        <select class="form-control" id="Country" name="Country">
+                            <option value="">Select</option>
+                            <option>Hyderabad</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+	
+                    <div class="form-group">
+                        <label for="reside">I prefer being contacted by:</label>
+                        <select class="form-control" id="VisitingMonth2" name="VisitingMonth">
+                            <option value="" selected="selected">Select</option>
+                            <option>E-mail</option>
+                            <option>Phone call</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reside">What are you looking for? *</label>
+                        <select class="form-control" id="LookingFor" name="LookingFor">
+                            <option value="" selected="selected">Select</option>
+                            @*<option>All offers</option>*@
+                            <option>Corelle 20% OFF</option>
+                            @*<option>Noritake 15% OFF</option>
+                            <option>Dankotuwa 15% OFF</option>*@
+                        </select>
+                    </div>@*
+      <script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
+                    <div class="clearfix t-c">
+                        <div class="g-recaptcha" data-sitekey="6Ld_ZxcTAAAAADmsaVtb4GV12vOCIGPz0QW45TGp" style="display: inline-block;"></div>
+                    </div>*@
+                    <div id="load" class="clearfix" style="display: none;">
+                        <img alt="load" class="" src="Content/images/loader.gif" />
+                    </div>    
+                    <button class="button1" type="submit" onclick="return Validate();">SUBMIT</button>
+						
+                    <div class="col-md-12 text-contact"></div>
+                    <div id="contact" class="clearfix thankyoumessage" style="color: white;">
+                        <div class="custxt" style="border: 1px solid #fff; padding: 10px; margin-top: 10%; text-align: center; font-size: 16px; margin-bottom: 10%">
+                            Hi, @DarpanApp.BLL.Common.DecodeURL(ViewBag.Name) ,
+                        <br />
+                            Thank you for sharing your requirement.
+                        <br />
+                            One of our interior design consultant shall get in touch with you within 24 hours.
+                        </div>
+                    </div>
+                }
+            </div>
+            @Html.Raw(objInnerPagesContentSection.Description)
+        </div>
+    </div>
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+
+    <script src="CrockeryFiles/js/jquery.min.js"></script>
+    <!-- Banner Start -->
+    <script type="text/javascript" src="CrockeryFiles/js/jquery.nivo.slider.js"></script>
+    <script type="text/javascript">
+        $(window).load(function () {
+            $('#slider').nivoSlider();
+        });
+    </script>
+    <!-- Banner End -->
+    <script src="CrockeryFiles/js/bootstrap.min.js"></script>
+    <script src="CrockeryFiles/js/scripts.js"></script>
+    <script type="text/javascript" src="CrockeryFiles/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            myFunction();
+            window.location.href = "@baseurl@DarpanApp.BLL.Common.EncodeURL(ViewBag.Name)/crockery/acknowledgement.html?from=@(ViewBag.From != null && ViewBag.From != "" ? DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "")#contact";
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your Name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your Email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid Email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your Country.'); $('#Country').focus(); return false; }
+            if ($('#LookingFor').val() == '') { alert('Please select What you are looking for?'); $('#LookingFor').focus(); return false; }
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }           
+            if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            //
+
+            return true;
+        }
+        $(function () {
+            myFunction();
+        });
+
+    </script>
+    <script type="text/javascript" src="CrockeryFiles/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+    <!-- Google Code for landing Conversion Page -->
+    <script type="text/javascript">
+        /* <![CDATA[ */
+        var google_conversion_id = 949554986;
+        var google_conversion_language = "en";
+        var google_conversion_format = "3";
+        var google_conversion_color = "ffffff";
+        var google_conversion_label = "FSLwCNnHymEQqp7kxAM";
+        var google_remarketing_only = false;
+        /* ]]> */
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+    </script>
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//www.googleadservices.com/pagead/conversion/949554986/?label=FSLwCNnHymEQqp7kxAM&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js" charset="utf-8"></script>
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_chat_started = function () {
+            google_trackConversion({
+                google_conversion_id: 949554986,
+                google_conversion_label: "48SbCLKa_18Qqp7kxAM",
+                google_remarketing_only: false
+            });
+        };
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js" charset="utf-8"></script>
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_ticket_created = function (data) {
+            google_trackConversion({
+                google_conversion_id: 949554986,
+                google_conversion_label: "48SbCLKa_18Qqp7kxAM",
+                google_remarketing_only: false
+            });
+        };
+    </script>
+</body>
+</html>

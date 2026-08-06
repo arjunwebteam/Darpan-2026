@@ -1,0 +1,873 @@
+﻿@{ /* ===============================
+ DATA FETCHING SECTION
+ - Getting Inner Page Data
+ - Assigning Content / Banner / Images
+ ================================ */
+
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesBannerSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesOfferImages = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Content Section");
+        objInnerPagesBannerSection = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Banner Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Scrolling Section");
+        objInnerPagesOfferImages = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Offer Images");
+
+    }
+    var capcha = System.Configuration.ConfigurationManager.AppSettings["ShowCapcha"]; }
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- =======================================
+         HEAD SECTION
+         - Meta Tags
+         - SEO
+         - CSS Files
+         - Font Awesome
+    ======================================= -->
+    @using System.Configuration
+    @{ Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"]; }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/beddingsolution" />
+    <link rel='shortcut icon' type='image/x-icon' href='WallpapersNew2022/images/favicon.png' />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/beddingsolution/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Darpan Furnishings, The home stylist since 2001.</title>
+    @*
+        <link href="bedding-solution/css/bootstrap.min.css" rel="stylesheet">*@
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986" defer></script>
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="bedding-solution/css/style.css" rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <script src="bedding-solution/js/jquery.min.js"></script>
+    <script type="text/javascript" src="bedding-solution/js/Common.js" defer></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-949554986');
+    </script>
+    <style>
+        .scroll-down-wrapper {
+            text-align: center;
+        }
+
+        .scroll-down-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 18px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+        }
+
+            .scroll-down-btn:hover {
+                transform: scale(1.1);
+                color: #ffb828;
+            }
+
+        /* Smooth Bounce Animation */
+        @@keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(6px);
+            }
+        }
+
+        .button1 {
+            background: linear-gradient(45deg, #fbba22, #ff9800);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 10px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            display: inline-block;
+        }
+
+            .button1:hover {
+                background: linear-gradient(45deg, #ff9800, #fbba22);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            }
+
+            .button1:active {
+                transform: scale(0.98);
+            }
+
+        .header-bg {
+            background: #f4b323;
+            width: 100%;
+        }
+
+        .head-icon {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+        }
+
+            .head-icon:hover {
+                color: #fff;
+            }
+
+        .head-txt {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+
+
+        /* Top Header */
+        .top-bar {
+            background: #fbb921;
+            padding: 10px 0;
+        }
+
+            .top-bar .contact-btn {
+                background: #fff;
+                color: #8a000c;
+                padding: 10px 23px;
+                border-radius: 50px;
+                font-weight: 600;
+                text-decoration: none;
+                font-size: 17px;
+            }
+
+                .top-bar .contact-btn i {
+                    margin-right: 5px;
+                }
+
+        /* Banner */
+        .banner img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Offers */
+        .offer-card {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+            .offer-card img {
+                width: 100%;
+            }
+
+        .offer-text {
+            background: #050145;
+            color: #fff;
+            padding: 10px;
+            font-weight: 500;
+        }
+
+        /* Form Section */
+        .form-section {
+            background: #8a000c;
+            color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+            .form-section h4 {
+                color: #ecb73a;
+            }
+
+            .form-section .form-control,
+            .form-section .form-select {
+                border-radius: 5px;
+            }
+
+        .submit-btn {
+            background: #ecb73a;
+            border: none;
+            font-weight: 600;
+        }
+
+            .submit-btn:hover {
+                background: #d6a523;
+            }
+
+        .footer-box {
+            border: 1px solid #8a000c;
+            padding: 12px;
+            text-align: center;
+            font-weight: 600;
+            border-radius: 7px;
+        }
+
+        .top-bar .img-resp {
+            height: 60px !important;
+        }
+
+        .head-txt {
+            color: #fff;
+            float: right;
+            float: inherit;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 0px !important;
+        }
+
+        .top-bar-a {
+            gap: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .whatsapp-circle {
+            width: 45px;
+            height: 45px;
+            background-color: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.3s;
+            font-size: 25px !important;
+        }
+
+            .whatsapp-circle:hover {
+                background-color: #1ebe5d;
+                color: #fff;
+            }
+
+        .contact-btn.whatsapp-circle i {
+            margin-right: 0px;
+        }
+
+        .custom-form-box {
+            background: #8f1515;
+            padding: 30px;
+            border-radius: 10px;
+            color: #fff;
+        }
+
+        .form-title {
+            text-align: center;
+            color: #f4c542;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .custom-input {
+            border: none;
+            height: 45px;
+            border-radius: 4px;
+        }
+
+            .custom-input:focus {
+                box-shadow: none;
+                border: 2px solid #f4c542;
+            }
+
+        .submit-btn {
+            background: #f4b223;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: #fff;
+            transition: 0.3s;
+        }
+
+            .submit-btn:hover {
+                background: #d69b1f;
+            }
+
+        .form-control.custom-input {
+            border: none;
+            height: 45px;
+            border-radius: 4px;
+            /* Remove default arrow */
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            /* Custom Arrow */
+            background-image: url("data:image/svg+xml;utf8,<svg fill='%238a000c' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+            padding-right: 40px;
+        }
+
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 0px;
+            display: none;
+            z-index: 9999;
+        }
+
+            #backToTop img {
+                width: 100px;
+                height: auto;
+                cursor: pointer;
+            }
+
+        .header-bg.top-bar .container > div {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .img-resp {
+            width: 100%;
+        }
+
+        .form-group {
+            text-align: start;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .form-darpan {
+            padding: 30px;
+        }
+
+        .form-group input,
+        .form-group select {
+            font-size: 16px;
+        }
+
+        @@media screen and (max-width: 768px) {
+            .top-bar-a {
+                flex-direction: column;
+            }
+
+            .top-bar .img-resp {
+                height: 80px !important;
+            }
+
+            .border-bottom {
+                text-align: center;
+                overflow: hidden;
+            }
+
+                .border-bottom .pp {
+                    flex-direction: column;
+                    margin-bottom: 15px;
+                    gap: 15px !important;
+                }
+
+            .form-darpan .row.align-items-center.d-flex.justify-content-between .col-md-6 {
+                text-align: center !important;
+                justify-content: center;
+                display: flex;
+            }
+
+                .form-darpan .row.align-items-center.d-flex.justify-content-between .col-md-6 .form-group {
+                    margin-bottom: 0;
+                }
+
+            .thankyou-wrapper {
+                margin-top: 20px;
+            }
+
+            .form-darpan {
+                margin: auto !important;
+            }
+        }
+
+        @@media screen and (max-width: 451px) {
+            .top-bar .img-resp {
+                height: 70px !important;
+            }
+        }
+
+        @@media screen and (max-width: 401px) {
+            .header-bg.top-bar .top-bar-main {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+                .header-bg.top-bar .top-bar-main .logo {
+                    justify-content: center;
+                    display: flex;
+                }
+
+            .top-bar .contact-btn {
+                padding: 4px 20px;
+                font-size: 15px;
+            }
+
+            .fa {
+                padding: 10px !important;
+                font-size: 16px !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!-- =======================================
+         HEADER SECTION
+         - Logo
+         - Phone Number
+         - WhatsApp Button
+    ======================================= -->
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N" height="0" width="0"
+                style="display:none;visibility:hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- =======================================
+         STEP 1: GCLID Capture Script
+         - Reads gclid from URL parameter
+         - Stores in localStorage (90-day expiry)
+         - Populates hidden form field automatically
+    ======================================= -->
+    <script>
+        function getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
+        function getExpiryRecord(value) {
+            var expiryPeriod = 90 * 24 * 60 * 60 * 1000; // 90 day expiry in milliseconds
+            var expiryDate = new Date().getTime() + expiryPeriod;
+            return {
+                value: value,
+                expiryDate: expiryDate
+            };
+        }
+        function addGclid() {
+            var gclidParam = getParam('gclid');
+            var gclidFormFields = ['gclid_field']; // Hidden field id used in form below
+            var gclidRecord = null;
+            var currGclidFormField;
+            var gclsrcParam = getParam('gclsrc');
+            var isGclsrcValid = !gclsrcParam || gclsrcParam.indexOf('aw') !== -1;
+            gclidFormFields.forEach(function (field) {
+                if (document.getElementById(field)) {
+                    currGclidFormField = document.getElementById(field);
+                }
+            });
+            if (gclidParam && isGclsrcValid) {
+                gclidRecord = getExpiryRecord(gclidParam);
+                localStorage.setItem('gclid', JSON.stringify(gclidRecord));
+            }
+            var gclid = gclidRecord || JSON.parse(localStorage.getItem('gclid'));
+            var isGclidValid = gclid && new Date().getTime() < gclid.expiryDate;
+            if (currGclidFormField && isGclidValid) {
+                currGclidFormField.value = gclid.value;
+            }
+        }
+        window.addEventListener('load', addGclid);
+    </script>
+    <!-- END: GCLID Capture Script -->
+    <!-- =======================================
+         STEP 3: DataLayer Push on Form Submit
+         - Fires 'formSubmitted' event to GTM
+         - Sends hashed user data for Enhanced Conversions
+    ======================================= -->
+    <script>
+        function pushFormDataToDataLayer() {
+            var fullName = document.getElementById('Name') ? document.getElementById('Name').value.trim() : '';
+            var email = document.getElementById('Email') ? document.getElementById('Email').value.trim() : '';
+            var phone = document.getElementById('PhoneNo') ? document.getElementById('PhoneNo').value.trim() : '';
+            var postalCode = document.getElementById('ZipCode') ? document.getElementById('ZipCode').value.trim() : '';
+
+            // Split name into first & last (best-effort)
+            var nameParts = fullName.split(' ');
+            var firstName = nameParts[0] || '';
+            var lastName = nameParts.slice(1).join(' ') || '';
+
+            // Format phone with country code (India +91)
+            var formattedPhone = phone ? '+91' + phone : '';
+
+            dataLayer.push({
+                'event': 'formSubmitted',
+                'leadsUserData': {
+                    'email': email,
+                    'phone_number': formattedPhone,
+                    'address': {
+                        'first_name': firstName,
+                        'last_name': lastName,
+                        'country': 'IN',
+                        'postal_code': postalCode
+                    }
+                }
+            });
+        }
+    </script>
+
+
+
+
+    <script>
+
+        function getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
+
+        function getExpiryRecord(value) {
+            var expiryPeriod = 90 * 24 * 60 * 60 * 1000; // 90 day expiry in milliseconds
+
+            var expiryDate = new Date().getTime() + expiryPeriod;
+            return {
+                value: value,
+                expiryDate: expiryDate
+            };
+        }
+
+        function addGclid() {
+            var gclidParam = getParam('gclid');
+            var gclidFormFields = ['gclid_field', 'foobar']; // all possible gclid form field ids here
+            var gclidRecord = null;
+            var currGclidFormField;
+
+            var gclsrcParam = getParam('gclsrc');
+            var isGclsrcValid = !gclsrcParam || gclsrcParam.indexOf('aw') !== -1;
+
+            gclidFormFields.forEach(function (field) {
+                if (document.getElementById(field)) {
+                    currGclidFormField = document.getElementById(field);
+                }
+            });
+
+            if (gclidParam && isGclsrcValid) {
+                gclidRecord = getExpiryRecord(gclidParam);
+                localStorage.setItem('gclid', JSON.stringify(gclidRecord));
+            }
+
+            var gclid = gclidRecord || JSON.parse(localStorage.getItem('gclid'));
+            var isGclidValid = gclid && new Date().getTime() < gclid.expiryDate;
+
+            if (currGclidFormField && isGclidValid) {
+                currGclidFormField.value = gclid.value;
+            }
+        }
+
+        window.addEventListener('load', addGclid);
+
+    </script>
+    <!-- END: DataLayer Push Script -->
+    @*
+        <script type="text/javascript" src="//static.addtoany.com/menu/page.js" defer></script>*@
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <!-- ================= HEADER ================= -->
+    <header class="header-bg top-bar">
+        <div class="container ">
+            <div class="d-flex top-bar-main">
+                <div class="logo">
+                    <a href="http://www.darpanfurnishings.com/" target="_blank">
+                        <img src="bedding-solution/img/logo.jpg" class="img-resp" alt="logo">
+                    </a>
+                </div>
+
+                <div class="top-bar-a">
+                    <a href="tel:9642528833" class="contact-btn " alt="phone">
+                        <i class="fa fa-phone"></i>9642528833
+                    </a>
+                    @*<a alt="whatsapp"
+                            href="https://api.whatsapp.com/send?phone=919642528833&text=Hello%2C%20I%E2%80%99d%20like%20to%20know%20about%20the%20ongoing%20Ramzan%20discounts%20on%20curtains%2C%20wallcoverings%2C%20and%20sofa%20fabrics.%20Please%20assist." " target="
+                            _blank" class="contact-btn whatsapp-circle me-3">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>*@
+                <a alt="whatsapp"
+                   href="https://api.whatsapp.com/send?phone=919642528833&text=Hello%2C%20I%E2%80%99m%20looking%20for%20home%20decor%20solutions%20for%20my%20space.%20Could%20you%20share%20details%20and%20pricing%3F"
+                   target="_blank" class="contact-btn whatsapp-circle me-3">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                    <span class="head-txt">THE HOME STYLISTS SINCE 2001</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- ===== BANNER SECTION ===== -->
+    <section>
+        <div class="container-fluid px-0">
+            @Html.Raw(objInnerPagesBannerSection.Description)
+        </div>
+    </section>
+    <!-- ===== OFFER IMAGES SECTION ===== -->
+    @Html.Raw(objInnerPagesOfferImages.Description.Replace("?from=", "?from=" +
+    DarpanApp.BLL.Common.EncodeURL(ViewBag.From)))
+    <!-- ===== PostEnquiry ===== -->
+    <section class=" border-bottom ">
+        <div class="container">
+            <div class="row" style="margin-top: 15px;">
+                @Html.Raw(objInnerPagesContentSection.Description)
+                <div class="col-md-6 col-sm-12 form-darpan pull-right" id="offers2">
+                    @using (Html.BeginForm("PostEnquiry13", "Home", FormMethod.Post, new
+                    {
+                        enctype =
+                    "multipart/form-data",
+                        style = "margin:0px; padding:0px;",
+                        target = "_parent"
+                    }))
+                    {
+                        string secretKey = System.Configuration.ConfigurationManager.AppSettings["CapchaSiteKey"];
+
+                        <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs" />
+                        <input type="hidden" name="ValidationCode" value="@ViewBag.ValidationCode" />
+                        <input type="hidden" id="honeypot" name="honeypot" value="" autocomplete="off" />
+                        <!-- =======================================
+                                                         STEP 2: Hidden GCLID Field inside Form
+                                                         - Auto-populated by addGclid() on page load
+                                                         - Submitted to backend along with other form data
+                                                    ======================================= -->
+                        <input type="hidden" id="gclid_field" name="Field2" value="" />
+                        <!-- END: Hidden GCLID Field -->
+
+                        <p style="color: #ecb73a; text-decoration: underline; font-size: 20px;">
+                            <strong>
+                                Get Coupon to avail the offers!! (Main Page)
+                            </strong>
+                        </p>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="Name">Name*</label>
+                                    <input type="text" class="form-control" id="Name" name="Name"
+                                           placeholder="Enter Name" />
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="Email">Email*</label>
+                                    <input type="email" class="form-control" id="Email" name="Email"
+                                           placeholder="Enter Email" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="PhoneNo">Phone*</label>
+                                    <input type="text" class="form-control" id="PhoneNo" name="PhoneNo"
+                                           maxlength="10" placeholder="Enter Phone" />
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="ZipCode">Pin Code*</label>
+                                    <input type="text" class="form-control" id="ZipCode" name="ZipCode"
+                                           maxlength="6" placeholder="Enter Pin Code" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="reside">What are you looking for? *</label>
+                                    <select class="form-control form-select custom-input" id="LookingFor" name="LookingFor">
+                                        <option value="" selected="selected">Select Product</option>
+                                        <option value="Bedsheets">Bedsheets</option>
+                                        <option value="Comforters">Comforters</option>
+                                        <option value="Pillows">Pillows</option>
+                                        <option value="Mats">Mats</option>
+                                        <option value="Towels">Towels</option>
+                                        <option value="Bed-in-a-Bag">Bed-in-a-Bag</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="reside">I prefer being contacted by:</label>
+                                    <select class="form-control form-select custom-input" id="VisitingMonth2"
+                                            name="VisitingMonth">
+                                        <option value="" selected="selected">Select</option>
+                                        <option>E-mail</option>
+                                        <option>Phone call</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="form-label" for="reside">
+                                        Select Your Nearest Darpan Furnishings
+                                        Store
+                                    </label>
+                                    <select class="form-control form-select custom-input" id="Country"
+                                            name="Country">
+                                        <option value="">Select</option>
+                                        <option>Abids</option>
+                                        <option>Banjara Hills</option>
+                                        <option>Chandanagar</option>
+                                        <option>Gachibowli</option>
+                                        <option>Jubilee Hills</option>
+                                        <option>Kokapet</option>
+                                        <option>Kompally</option>
+                                        <option>Sarath City Mall</option>
+                                         <option>Secunderabad (Tellapur) </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row align-items-center d-flex justify-content-between">
+                            <div class="col-md-6">
+                                <div class="form-group" style="text-align: center;">
+                                    <label class="form-label" for="reside">
+                                        Security Code <span class="red-t">*</span>
+                                    </label>
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="">
+                                                <div class="g-recaptcha" data-sitekey="@secretKey"
+                                                     data-callback="onRecaptchaSuccess"></div>
+                                                <div class="clearfix mt-4">
+                                                    <input type="hidden" id="recaptchaResponse" name="recaptcha">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span id="spandonorsCaptcha" style="font-size: 13px; color: #ecb73a;"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <button class="button1" id="submitbtn" type="submit" onclick="return Validate();">
+                                    SUBMIT
+                                </button>
+                            </div>
+
+                        </div>
+                        <div id="load" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <div style="display: none;" class="col-md-12 text-contact"></div>
+                        <div class="scroll-down-wrapper">
+                            <a href="#contact" class="scroll-down-btn" alt="contact">
+                                <i class="fa fa-angle-double-down"></i>
+                            </a>
+                        </div>}
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="bor-btm"></div>
+
+    <!-- Banner Start -->
+    <script type="text/javascript" src="bedding-solution/js/jquery.nivo.slider.js" defer></script>
+    <!-- Banner End -->
+    @*
+        <script src="bedding-solution/js/bootstrap.min.js" defer></script>*@
+    <script src="bedding-solution/js/scripts.js" defer></script>
+    <script type="text/javascript" src="bedding-solution/js/jquery.pjScrollUp.min.js" defer></script>
+    <script>
+        // Scroll Up
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript" defer>
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your Name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your Email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid Email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo').focus(); return false; }
+
+            if ($('#ZipCode').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode').focus(); return false; }
+
+            if ($('#Country').val() == '') { alert('Please select your City.'); $('#Country').focus(); return false; }
+            if ($('#LookingFor').val() == '') { alert('Please select What you are looking for?'); $('#LookingFor').focus(); return false; }
+
+            if ($('#recaptchaResponse').val() == 'yes') {
+                $('#spandonorsCaptcha').html('Please verify that you are not a robot.');
+                $('#recaptchaResponse').focus();
+                return false;
+            } else {
+                $('#spandonorsCaptcha').html('');
+            }
+
+            // =======================================
+            // STEP 3 TRIGGER: Push user data to dataLayer
+            // Called just before form submits (all validations passed)
+            // =======================================
+            pushFormDataToDataLayer();
+            // END: DataLayer Push Trigger
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            return true;
+        }
+        function CreloadCaptchadonor() {
+            document.getElementById('Donationcaptcha').src = document.getElementById('Donationcaptcha').src + '/';
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+﻿@{        
+ var heading = "";
+    var desc = "";
+    DarpanApp.Entities.InnerPages innerpage = ViewBag.InnerPage;
+    if (innerpage != null)
+    {
+        heading = innerpage.Heading;
+        desc = innerpage.Description;
+    }
+
+    ViewBag.Title = heading;
+    if (innerpage != null)
+    {
+        ViewBag.Title = (innerpage.PageTitle == "" ? innerpage.Heading + " - DarpanLanding " : innerpage.PageTitle);
+        ViewBag.MetaDescription = (innerpage.MetaDescription == "" ? innerpage.Heading : innerpage.MetaDescription);
+        ViewBag.MetaKeywords = (innerpage.MetaKeywords == "" ? innerpage.Heading : innerpage.MetaKeywords);
+    }
+    ViewBag.heading = innerpage.Heading;
+}
+
+<script>
+    $(document).ready(function () {
+        $('#M' + '@DarpanApp.BLL.Common.EncodeURL(innerpage.Heading)').addClass('active');
+    });
+</script>
+           @if (@desc != "")
+                {
+                    @Html.Raw(desc.Replace("src=\"/Content/", "src=\"" + System.Configuration.ConfigurationManager.AppSettings["adminsiteurl"].ToString() + "Content/"))
+                }
+                else
+                {
+                    <h3 class="clearfix tbp15 t-c font30 brown-t OpenSans-Semibold">Content Will Update Soon...</h3>
+                }         

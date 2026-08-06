@@ -1,0 +1,1487 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesBannerSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesOfferImages = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "DarpanWindowBlinds Content Section");
+        objInnerPagesBannerSection = lstInnerPages.Find(x => x.Heading == "DarpanWindowBlinds Banner Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "DarpanWindowBlinds Scrolling Section");
+        objInnerPagesOfferImages = lstInnerPages.Find(x => x.Heading == "DarpanWindowBlinds Offer Images");
+
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    @*<meta name="viewport" content="width=device-width, initial-scale=1.0">*@
+
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="Best Window Blinds for Home - Shop at Darpan Furnishings | Get-in Touch" />
+    <meta name="Description" content="Amazing range of Blinds and Shades window treatments just for you. Explore 100+ designs and styles. Wooden Blinds, Vertical Blinds. HoneyComb Shades, Roman Shades, Roller & Solar Shades available. Visit the Darpan Furnishings Store near you." />
+    <meta name="Keywords" content="Amazing range of Blinds and Shades window treatments just for you. Explore 100+ designs and styles. Wooden Blinds, Vertical Blinds. HoneyComb Shades, Roman Shades, Roller & Solar Shades available. Visit the Darpan Furnishings Store near you." />
+    <title>Best Window Blinds for Home - Shop at Darpan Furnishings | Get-in Touch</title>
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/prebook" />
+    <link rel='shortcut icon' type='image/x-icon' href='WindowsBlinds/images/favicon.png' />
+    <link href="WindowsBlinds/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="WindowsBlinds/css/font-awesome.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="WindowsBlinds//css/style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <script type="text/javascript" src="bedding-solution/js/Common.js"></script>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+
+        function myFunction() {
+            var month = new Array();
+            month[0] = "January";
+            month[1] = "February";
+            month[2] = "March";
+            month[3] = "April";
+            month[4] = "May";
+            month[5] = "June";
+            month[6] = "July";
+            month[7] = "August";
+            month[8] = "September";
+            month[9] = "October";
+            month[10] = "November";
+            month[11] = "December";
+
+            var d = new Date();
+            var n = month[d.getMonth()];
+            $('#VisitingMonth').val(n);
+
+        }
+
+        function formshow(type) {
+            if (type == 'STORE VISIT') {
+                //$('#storevisit').show();
+                //$('#prebookonlineconsultation').hide();
+                //$('#prebookhomevisit').hide();
+                //$('#popup').show();
+
+                var today = new Date();
+                today.setDate(today.getDate() + 2);
+                var dd = today.getDate();
+                var mm = today.getMonth() + 1; //January is 0 so need to add 1 to make it 1!
+                var yyyy = today.getFullYear();
+                if (dd < 10) {
+                    dd = '0' + dd
+                }
+                if (mm < 10) {
+                    mm = '0' + mm
+                }
+
+                today = yyyy + '-' + mm + '-' + dd;
+                document.getElementsByName("UpdatedDate")[0].setAttribute("min", today);
+
+                //var today = new Date().toISOString().split('T')[0];
+                //document.getElementsByName("UpdatedDate")[0].setAttribute('min', today);
+
+            }
+            else if (type == 'ONLINE CONSULTATION') {
+                //$('#storevisit').hide();
+                //$('#prebookonlineconsultation').show();
+                //$('#prebookhomevisit').hide();
+                //$('#popup').show();
+
+                var today = new Date();
+                today.setDate(today.getDate() + 2);
+                var dd = today.getDate();
+                var mm = today.getMonth() + 1; //January is 0 so need to add 1 to make it 1!
+                var yyyy = today.getFullYear();
+                if (dd < 10) {
+                    dd = '0' + dd
+                }
+                if (mm < 10) {
+                    mm = '0' + mm
+                }
+
+                today = yyyy + '-' + mm + '-' + dd;
+                document.getElementsByName("UpdatedDate2")[0].setAttribute("min", today);
+
+                //var today = new Date().toISOString().split('T')[0];
+                //document.getElementsByName("UpdatedDate2")[0].setAttribute('min', today);
+            }
+            else if (type == 'HOME VISIT') {
+                //$('#storevisit').hide();
+                //$('#prebookonlineconsultation').hide();
+                //$('#prebookhomevisit').show();
+                //$('#popup').show();
+
+                var today = new Date();
+                today.setDate(today.getDate() + 2);
+                var dd = today.getDate();
+                var mm = today.getMonth() + 1; //January is 0 so need to add 1 to make it 1!
+                var yyyy = today.getFullYear();
+                if (dd < 10) {
+                    dd = '0' + dd
+                }
+                if (mm < 10) {
+                    mm = '0' + mm
+                }
+
+                today = yyyy + '-' + mm + '-' + dd;
+                document.getElementsByName("UpdatedDate3")[0].setAttribute("min", today);
+
+                //var today = new Date().toISOString().split('T')[0];
+                //document.getElementsByName("UpdatedDate3")[0].setAttribute('min', today);
+            }
+
+            //document.body.scroll = 0;
+            //document.documentElement.scroll = 0;
+        }
+
+    </script>
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-949554986');
+    </script>
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+<body>
+      <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <button onclick="topFunction()" id="myBtn" title="Go to top"><i class="fa fa-angle-up"></i></button>
+    <section class="header mobile-banner">
+        <div class="container">
+            <div class="row">
+                <nav class="navbar-dark fixed-top">
+                    <div class="col-md-4">
+                        <a href="">
+                            <img src="WindowsBlinds/images/logo.png" class="img-responsive logo-image" alt="home experts logo" style="float: left;"></a>
+                    </div>
+                    <div class="col-md-8" style="margin: 0px;">
+                        <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="get-offer">Get In Touch</a>
+                        @*<a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float: right;">9642528833</a>*@
+                        <a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float: left;"> 9642528833</a>
+                        <a href="https://api.whatsapp.com/send?phone=919642528833&text=Hi,%20please%20send%20the%20latest%20Window%20Blinds" class="fa fab fa-whatsapp head-icon" style="float: left; margin-left: 10px;"></a>
+
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <section class="header desktop-banner">
+        <nav class="navbar-dark fixed-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <a href="">
+                            <img src="WindowsBlinds/images/logo.png" class="img-responsive logo-image" alt="home experts logo" style="float: left;"></a>
+                    </div>
+                    <div class="col-md-8" style="margin: 0px;">
+                        <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="get-offer">Get In Touch</a>
+                        @*<a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float: right; width: 11%; border-radius: 50px;">9642528833</a>*@
+                        <a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float:right;">9642528833</a>
+                        <a href="https://api.whatsapp.com/send?phone=919642528833&text=Hi,%20please%20send%20the%20latest%20Window%20Blinds" class="fa fab fa-whatsapp head-icon" style="float:right;"></a>
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </section>
+    <section>
+        <div class="container-fluid" style="margin: 0px; padding: 0px;">
+            <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel" data-slide-to="1"></li>
+
+                </ol>
+                <div class="carousel-inner">
+                    <div class="item active">
+                        <img src="WindowsBlinds/images/bnr-des2.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" width="100%" height="auto" />
+                        <img src="WindowsBlinds/images/bnr-mob2.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" width="100%" height="auto" />
+                    </div>
+                    <div class="item">
+                        <img src="WindowsBlinds/images/bnr-des1.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" width="100%" height="auto" />
+                        <img src="WindowsBlinds/images/bnr-mob1.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" width="100%" height="auto" />
+                    </div>
+                    <!--<div class="item">
+								<img src="images/bnr-des3.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" width="100%" height="auto" />
+								<img src="images/bnr-mob3.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" width="100%" height="auto" />
+							</div>-->
+                </div>
+                <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="text-area" style="margin-top: 20px;">
+        <div class="container space">
+            <div class="row">
+                <div class="col-md-12">
+                    <h3 class="heading-h1" style="text-align: center;">Blend style & functionality with an amazing range of Window Blinds</h3>
+                    <p style="margin: 0px; text-align: center;">
+                        When you find a window treatment that makes your home come alive, it’s like unlocking an exciting new vibe for your home. Allow perfect illumination to your living spaces or block out the light whenever you want to. Darpan has Window Blinds that allow you to control the light, add privacy and more. Whether you like contemporary styles or state-of-the-art Window Blinds that can be controlled with a push of a button, there are window treatments just for you. With 100+ designs and styles, Darpan’s amazing range of Window Blinds gives you the opportunity to transform your living spaces and make your home spellbound with style.
+
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="icons" style="background-color: whitesmoke;">
+        <div class="container space">
+            <div class="row">
+                <h3 class="heading-h1" style="margin-bottom: 35px!important; text-align: center;">Explore Blinds and Shades</h3>
+                <div class="col-md-3">
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#honey-comb-1">
+                        <img src="WindowsBlinds/images/icons/Honeycomb Blinds.png" /></a>
+                    <p style="margin-top: 22px; line-height: 1.0;"><a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#honey-comb-1">Honey Comb </a></p>
+                </div>
+                <div class="col-md-3">
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#roman-shades-1">
+                        <img src="WindowsBlinds/images/icons/Roman Blinds.png" /></a>
+                    <p style="margin-top: 22px; line-height: 1.0;"><a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#roman-shades-1">Roman Shades </a></p>
+                </div>
+                <div class="abc col-md-3">
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#roller-blinds-1">
+                        <img src="WindowsBlinds/images/icons/Roller Blinds.png" /></a>
+                    <p style="margin-top: 22px; line-height: 1.0;"><a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#roller-blinds-1">Roller & Solar Shades</a> </p>
+                </div>
+                <div class="col-md-3">
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#wodden-blinds-1">
+                        <img src="WindowsBlinds/images/icons/Wooden Blinds.png" /></a>
+                    <p style="margin-top: 22px; line-height: 1.0;"><a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#wodden-blinds-1">Wooden Blinds</a> </p>
+                </div>
+                <div class="abc col-md-3">
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#vertical-blinds-1">
+                        <img src="WindowsBlinds/images/icons/Vertical Blinds.png" /></a>
+                    <p style="margin-top: 22px; line-height: 1.0;"><a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#vertical-blinds-1">Vertical Blinds</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="categories-section" id="honey-comb-1">
+        <div class="container">
+            <div class="row category-row category-row1">
+                <div class="col-md-7" style="margin: auto; padding: 0px;">
+                    <div id="myCarousel-a" class="carousel slide" data-ride="carousel">
+                        <!-- Indicators -->
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-a" data-slide-to="0" class="active"></li>
+                            <li data-target="#myCarousel-a" data-slide-to="1"></li>
+                            <li data-target="#myCarousel-a" data-slide-to="2"></li>
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Honey Comb Blinds/honey-d3.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: auto;" />
+                                <img src="WindowsBlinds/images/Blinds/Honey Comb Blinds/honey-m3.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item active">
+                                <img src="WindowsBlinds/images/Blinds/Honey Comb Blinds/honey-d1.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: auto;" />
+                                <img src="WindowsBlinds/images/Blinds/Honey Comb Blinds/honey-m1.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Honey Comb Blinds/honey-d2.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: auto;" />
+                                <img src="WindowsBlinds/images/Blinds/Honey Comb Blinds/honey-m2.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                        </div>
+                        <a class="left carousel-control" href="#myCarousel-a" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel-a" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <h3 class="heading">Honey Comb Shade</h3>
+                    <p>A highly popular choice which comes in varied styles and patterns. They are the perfect pick if you are looking to get privacy and optimal light into your room.</p>
+                    <h3 class="heading">Key Features:</h3>
+                    <ul class="key-features">
+                        <li>Easy to raise and lower</li>
+                        <li>Hidden control system</li>
+                        <li>Motorized lift available</li>
+                        <li>Insulate your home against heat and cold</li>
+                    </ul>
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="category-btn">Know More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="categories-section category-row2" id="roman-shades-1">
+        <div class="container">
+            <div class="row category-row">
+                <div class="col-md-7" style="padding: 0px;">
+                    <div id="myCarousel-b" class="carousel slide" data-ride="carousel">
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-b" data-slide-to="0" class="active"></li>
+                            <li data-target="#myCarousel-b" data-slide-to="1"></li>
+                            <li data-target="#myCarousel-b" data-slide-to="2"></li>
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-d3.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-m3.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item active">
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-d1.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-d1.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-d2.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-m2.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-d4.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roman Shades/roman-m4.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                        </div>
+                        <a class="left carousel-control" href="#myCarousel-b" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel-b" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <h3 class="heading">Roman Shades</h3>
+                    <p>Add style to your room by choosing from an assortment of fabrics and patterns to match your décor. They are the perfect pick if you are looking to get the look and feel of a curtain with the functionality of blinds. </p>
+                    <h3 class="heading">Key Features:</h3>
+                    <ul class="key-features">
+                        <li>Easy to raise and lower</li>
+                        <li>Hidden control system</li>
+                        <li>Motorized lift available</li>
+                        <li>Ability to filter/blackout light</li>
+                    </ul>
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="category-btn">Know More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="categories-section" id="roller-blinds-1">
+        <div class="container">
+            <div class="row category-row category-row3">
+                <div class="col-md-7" style="padding: 0px;">
+                    <div id="myCarousel-c" class="carousel slide" data-ride="carousel">
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-c" data-slide-to="0" class="active"></li>
+                            <li data-target="#myCarousel-c" data-slide-to="1"></li>
+                            <li data-target="#myCarousel-c" data-slide-to="2"></li>
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-d3.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-m3.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item active">
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-d1.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-m1.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-d2.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-m2.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-d4.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Roller Shades/roller-m4.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                        </div>
+                        <a class="left carousel-control" href="#myCarousel-c" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel-c" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <h3 class="heading">Roller & Solar Shades</h3>
+                    <p>Simple, clean yet stylish shades that come in many colors and patterns. They are the perfect pick if you are looking to coordinate your window treatment to match your interiors.  </p>
+                    <h3 class="heading">Key Features:</h3>
+                    <ul class="key-features">
+                        <li>Easy to raise and lower</li>
+                        <li>Motorized lift available</li>
+                        <li>Easy to clean and maintain</li>
+                        <li>Ability to filter/blackout light</li>
+                    </ul>
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="category-btn">Know More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--<div class="row divider"></div>-->
+    <section class="categories-section category-row4" id="wodden-blinds-1">
+
+        <div class="container">
+            <div class="row category-row">
+                <div class="col-md-7" style="padding: 0px;">
+                    <div id="myCarousel-d" class="carousel slide" data-ride="carousel">
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-d" data-slide-to="0" class="active"></li>
+                            <li data-target="#myCarousel-d" data-slide-to="1"></li>
+                            <li data-target="#myCarousel-d" data-slide-to="2"></li>
+
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-d3.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-m3.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item active">
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-d1.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-m1.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-d2.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-m2.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-d4.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Wooden Shades/wooden-m4.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+
+                        </div>
+
+                        <a class="left carousel-control" href="#myCarousel-d" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel-d" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <h3 class="heading">Wooden Blinds</h3>
+                    <p>Highly durable blinds that come in different styles and designs. They are the perfect pick if you are looking to get a classy, sophisticated look and feel for your rooms.  </p>
+                    <h3 class="heading">Key Features:</h3>
+                    <ul class="key-features">
+                        <li>Easy to raise and lower</li>
+                        <li>Highly durable</li>
+                        <li>Motorized lift available</li>
+                        <li>Ability to filter/blackout light</li>
+                    </ul>
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="category-btn">Know More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--<div class="row divider"></div>-->
+    <section class="categories-section" id="vertical-blinds-1">
+
+        <div class="container">
+            <div class="row category-row category-row5">
+                <div class="col-md-7" style="padding: 0px;">
+                    <div id="myCarousel-e" class="carousel slide" data-ride="carousel">
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-e" data-slide-to="0" class="active"></li>
+                            <li data-target="#myCarousel-e" data-slide-to="1"></li>
+                            <li data-target="#myCarousel-e" data-slide-to="2"></li>
+
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-d3.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-m3.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item active">
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-d1.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-m1.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-d2.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-m2.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+                            <div class="item">
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-d4.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" style="width: 100%; height: 410px;" />
+                                <img src="WindowsBlinds/images/Blinds/Vertical Blinds/vertical-m4.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" style="width: 100%; object-fit: contain" />
+                            </div>
+
+                        </div>
+                        <a class="left carousel-control" href="#myCarousel-e" data-slide="prev">
+                            <span class="glyphicon glyphicon-chevron-left"></span>
+                            <span class="sr-only">Previous</span>
+                        </a>
+                        <a class="right carousel-control" href="#myCarousel-e" data-slide="next">
+                            <span class="glyphicon glyphicon-chevron-right"></span>
+                            <span class="sr-only">Next</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <h3 class="heading">Vertical Blinds</h3>
+                    <p>Highly durable blinds that are made with PVC, faux wood or fabrics. They are the ideal pick if you are looking to get a treatment for sliding doors or patio doors in your homes.  </p>
+                    <h3 class="heading">Key Features:</h3>
+                    <ul class="key-features">
+                        <li>Easy to clean and maintain</li>
+                        <li>Highly durable</li>
+                        <li>Ability to filter light</li>
+                    </ul>
+                    <a href="window-blinds@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="category-btn">Know More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--<div class="row divider"></div>-->
+
+    <section class="blinds-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="btn-img">
+                        <img class="mySlides banner-lap" src="WindowsBlinds/images/book-home-visit.jpg" style="width: 100%; height: 300px; object-fit: fill;" />
+                        <img class="mySlides banner-mob" src="WindowsBlinds/images/book-home-mob.jpg" style="width: 100%; object-fit: fill;" />
+                        <a onclick="formshow('HOME VISIT');" class="glow btn" data-toggle="modal" data-target="#exampleModal1">
+                            <span>Book Home Visit</span>
+                        </a>
+                    </div>
+
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <!-- <div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					  <span aria-hidden="true">&times;</span>
+					</button>
+				  </div>-->
+                                <div class="modal-body">
+                                    <!--<section class="normal-form hh" style="background-color:white;" id="online-consultation">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">-->
+                                    <div class="form-width">
+                                        <h2 class="heading" style="text-align: center;">Book<span class="sp"> Home Visit</span></h2>
+                                        <div class="box booking-form">
+                                            @using (Html.BeginForm("PostDarpanWindowsblindsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent", enctype = "multipart/form-data" }))
+                {
+              <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs" />
+                        <input type="hidden" value="BOOK HOME VISIT" name="Type" id="Type1" />
+                                                <div class="form-group">
+                                                   <input type="text" name="Name" id="Name1" class="form-control" required />
+											<label>Name*</label>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                          <input type="text" name="Email" id="Email1" class="form-control" required />
+													<label>Email*</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                           <input type="text" name="PhoneNo" id="PhoneNo1" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control" required />
+													<label>Phone*</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                          <input type="text" name="RegisteredMember" id="RegisteredMember1" class="form-control"/>
+													<label>Address *</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-6">
+                                                        <div class="form-group">
+                                                          <input type="text" name="ZipCode" id="ZipCode1" onkeypress="return Common.isNumberKey(event)" maxlength="6" class="form-control"/>
+													<label>Pin Code *</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <select for="" class="form-control" id="Iam1" name="FriendName" required>
+                                                        <option value=""></option>
+                                                        <option value="Entire Home">Entire Home</option>
+                                                        <option value="Living Room">Living Room</option>
+                                                        <option value="Bed Room">Bed Room</option>
+                                                        <option value="Kids Room">Kids Room</option>
+                                                        <option value="Home Theatre">Home Theatre</option>
+                                                    </select>
+                                                    <label>What spaces of your home need Blinds? *</label>
+                                                </div>
+                                                <div class="form-group">
+                                                    <input type="date" class="form-control minDateToday" id="UpdatedDate1" name="UpdatedDate3" required />
+
+                                                    <label>What would be a better day & time for home visit? * </label>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <input type="text" id="MyNewHomes1" name="MyNewHomes" placeholder="time slots" class="form-control" required />
+                                                    <label>Time *</label>
+                                                </div>
+                                                <div id="load1" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+              <div id="submitbtn1">
+                                                <div class="form-btn">
+                                                    <button type="submit" class="submit-btn" name="submit3" onclick="return ValidateForm();">Submit</button>
+                                                </div>
+                  </div>
+                                            }
+                                        </div>
+                                    </div>
+                                    <!--</div>
+					
+					</div>
+				</div>
+			</section>-->
+                                </div>
+                                <div class="modal-footer" style="text-align: center !important;margin-left: auto;margin-right: auto;">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+					<!--<button type="button" class="btn btn-primary">Save changes</button>-->
+				  </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="btn-img">
+                        <img class="mySlides banner-lap" src="WindowsBlinds/images/book-online-consultation.jpg" style="width: 100%; height: 300px; object-fit: fill;" />
+                        <img class="mySlides banner-mob" src="WindowsBlinds/images/book-con-des.jpg" style="width: 100%; object-fit: fill;" />
+                        <button onclick="formshow('ONLINE CONSULTATION');" type="button" class="glow btn" data-toggle="modal" data-target="#exampleModal2">
+                            <span>Book Online Consultation</span>
+                        </button>
+                    </div>
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <!-- <div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					  <span aria-hidden="true">&times;</span>
+					</button>
+				  </div>-->
+                                <div class="modal-body">
+                                    <!--<section class="normal-form hh" style="background-color:white;" id="online-consultation">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">-->
+                                    <div class="form-width">
+                                        <h2 class="heading" style="text-align: center;">Book<span class="sp"> Online Consultation</span></h2>
+                                        <div class="box booking-form">
+                                             @using (Html.BeginForm("PostDarpanWindowsblindsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs2" />
+                    <input type="hidden" value="BOOK ONLINE CONSULTATION" name="Type" id="Type2" />
+                                                <div class="form-group">
+											<input type="text" name="Name" id="Name2" class="form-control" required />
+											<label>Name*</label>
+										</div>
+										<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="Email" id="Email2" class="form-control" required />
+													<label>Email*</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="PhoneNo" id="PhoneNo2" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control" required />
+													<label>Phone*</label>
+												</div>
+											</div>
+										</div>
+											<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="RegisteredMember" id="RegisteredMember2" class="form-control" required />
+													<label>Address*</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="ZipCode" id="ZipCode2" onkeypress="return Common.isNumberKey(event)" maxlength="6" class="form-control" required />
+													<label>Pin Code*</label>
+												</div>
+											</div>
+										</div>
+                                                <div class="form-group">
+                                                  <select for="" class="form-control" name="FriendName" id="FriendName2" required>
+												<option value=""></option>
+												<option value="Entire Home">Entire Home</option>
+												<option value="Living Room">Living Room</option>
+												<option value="Bed Room">Bed Room</option>
+												<option value="Kids Room">Kids Room</option>
+												<option value="Home Theatre">Home Theatre</option>
+											</select>
+                                                    <label>What spaces of your home need Blinds? *</label>
+                                                </div>
+                                                <div class="form-group">
+                                                    <input type="date" class="form-control minDateToday" id="UpdatedDate2" name="UpdatedDate2" required />
+
+                                                    <label>What would be a better day & time for online consultation? * </label>
+
+                                                </div>
+                                                <div class="form-group">
+                                                    <input type="text" id="MyNewHomes2" name="MyNewHomes" class="form-control" required />
+                                                    <label>Time *</label>
+                                                </div>
+                                                <div class="form-group">
+                                                  <select for="" class="form-control" name="Field1" id="Field1" required>
+												<option value=""></option>
+												<option value="Zoom (recommended) ">Zoom (recommended) </option>
+												<option value="WhatsApp Video Call">WhatsApp Video Call</option>
+											</select>
+                                                    <label>Preferred mode of Online Consultation *</label>
+                                                </div>
+                                              <div id="load2" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+              <div id="submitbtn2">
+										<div class="form-btn">
+											<button type="submit" class="submit-btn" name="submit1" onclick="return ValidateForm2();">Submit</button>
+										</div>
+                  </div>
+                                             }
+                                        </div>
+                                    </div>
+                                    <!--</div>
+					
+					</div>
+				</div>
+			</section>-->
+                                </div>
+                                <div class="modal-footer" style="text-align: center !important;margin-left: auto;margin-right: auto;">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+					<!--<button type="button" class="btn btn-primary">Save changes</button>-->
+				  </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+    <section class="sub-banner">
+        <div class="container">
+            <div class="row">
+                <div class="sub-bnr-img">
+                    <img src="WindowsBlinds/images/blind-styling-des.jpg" class="img-responsive banner-lap" style="margin: 0px; padding: 0px;" />
+                    <img src="WindowsBlinds/images/blind-styling-mob.jpg" class="img-responsive banner-mob" style="margin: 0px; padding: 0px;" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sub-banner" id="contact-us">
+        <div class="container">
+            <div class="row">
+
+                <div class="sub-bnr-img">
+                    <img src="WindowsBlinds/images/sub-bnr.jpg" class="img-responsive banner-lap" />
+                    <img src="WindowsBlinds/images/sub-bnr-mob.jpg" class="img-responsive banner-mob" />
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+    <section class="normal-form hh" style="background-color: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="contact-form">
+                        <h2 class="heading" style="text-align: center;">Talk<span class="sp"> 	To Our Stylist</span></h2>
+                        <div class="box booking-form">
+                            @using (Html.BeginForm("PostDarpanWindowsblindsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs3" />
+                    <input type="hidden" value="Talk To Our Stylist" name="Type" id="Type3" />
+                                <div class="form-group">
+                                   <input type="text" name="Name" id="Name3" class="form-control" required />
+											<label>Name*</label>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                           <input type="email" name="Email" id="Email3" class="form-control" required />
+													<label>Email*</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                           <input type="text" name="PhoneNo" id="PhoneNo3" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control" required />
+													<label>Phone*</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                   <select for="" class="form-control" name="LookingFor" id="LookingFor3" required>
+                                        <option value=""></option>
+                                        <option value="Honey Comb Blinds">Honey Comb Blinds</option>
+                                        <option value="Roller Shades">Roller Shades</option>
+                                        <option value="Roman Shades">Roman Shades</option>
+                                        <option value="Vertical Blinds">Vertical Blinds</option>
+                                        <option value="Wooden Shades">Wooden Shades </option>
+                                    </select>
+                                    <label>Are you looking for *</label>
+                                </div>
+                                <div id="load3" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                                <div id="submitbtn3" class="">
+                                <div class="form-btn">
+                                    <button type="submit" onclick="return ValidateForm3();" class="submit-btn" name="submit">Get In Touch</button>
+                                </div>
+                                    </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="accordion-section clearfix mt-3" aria-label="Question Accordions">
+        <div class="container">
+
+            <h2 class="heading" style="text-align: center; margin-bottom: 15px;">Frequently Asked Questions </h2>
+            <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading0">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse0" aria-expanded="true" aria-controls="collapse0">Can I speak to the interior designer?
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse0" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading0">
+                        <div class="panel-body px-3 mb-4">
+                            <p>Yes, of course. You can choose from three easy ways of interaction:</p>
+
+                            <p>1. Store Visit – Visit your nearest Darpan Furnishings at ABIDS, Banjara Hills, Chandanagar, Gachibowli, Jubilee Hills and  Secunderabad (Tellapur).  </p>
+                            <p>2. Online Consultation - Schedule an online consultation and speak to our home stylists from the comfort of your home.</p>
+                            <p>3. Home Visit – Schedule a home visit and have our representative visit you at your place.</p>
+                            <p>
+                                For more information call +91 96425 28833
+                            </p>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading1">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse1" aria-expanded="true" aria-controls="collapse1">How will I take measurements of my site?
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse1" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading1">
+                        <div class="panel-body px-3 mb-4">
+                            <p>
+                                Our trained representatives will visit your site and assist you in taking the measurements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading2">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse2" aria-expanded="true" aria-controls="collapse2">How do I select the right material?
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse2" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading2">
+                        <div class="panel-body px-3 mb-4">
+                            <p>
+                                Our team of in-house designers will provide you the right styling advice and assist you in selecting the perfect material for your blinds.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading3">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse3" aria-expanded="true" aria-controls="collapse3">Can I reach out for more information on the different types of Blinds?
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse3" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading3">
+                        <div class="panel-body px-3 mb-4">
+                            <p>
+                                Yes, certainly. Reach us at +91 96425 28833
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section class="hh3 icon-desktop">
+        <div class="container">
+            <div class="row">
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="WindowsBlinds/updated/Icons/Quality Products.png">
+                            <div class="content">
+                                <h5>Quality Products </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="WindowsBlinds/updated/Icons/Design Advisory.png">
+                            <div class="content">
+                                <h5>Design Advisory </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="WindowsBlinds/updated/Icons/Measuring Service.png">
+                            <div class="content">
+                                <h5>Measuring Service </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="WindowsBlinds/updated/Icons/Installation Service.png">
+                            <div class="content">
+                                <h5>Installation Service </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="WindowsBlinds/updated/Icons/Customer Assistance.png">
+                            <div class="content">
+                                <h5>Customer Assistance</h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="hh3 icon-mobile">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display: flex;">
+                            <img src="WindowsBlinds/updated/Icons/Quality Products.png">
+                            <div class="content">
+                                <h5>Quality Products </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display: flex;">
+                            <img src="WindowsBlinds/updated/Icons/Design Advisory.png">
+                            <div class="content">
+                                <h5>Design Advisory </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display: flex;">
+                            <img src="WindowsBlinds/updated/Icons/Measuring Service.png">
+                            <div class="content">
+                                <h5>Measuring Service </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display: flex;">
+                            <img src="WindowsBlinds/updated/Icons/Installation Service.png">
+                            <div class="content">
+                                <h5>Installation Service </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display: flex;">
+                            <img src="WindowsBlinds/updated/Icons/Customer Assistance.png">
+                            <div class="content">
+                                <h5>Customer Assistance</h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="text-area" style="background-color: whitesmoke;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 section-padding">
+                    <h3 class="heading" style="text-align: center;">Darpan Furnishings</h3>
+                    <p style="text-align: center;">
+                        A Multi-brand, one-stop-shop for all home furnishing needs…that’s Darpan Furnishings! 
+							Darpan is the ‘go to’ place for choicest curtain fabrics, sofa fabrics, wallpapers, blinds, décor pieces, floorings, bed & bath and more. Darpan is known for its expertise to weave a style statement for every home. In fact, Darpan takes pride in being the stylists of over 1,50.000 homes! True to its name, Dapran has let many homes reflect the persona of the people residing in them.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="copyright">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="copyright-left">Copyright @('@') 2021 Darpan Furnishings. All Rights Reserved</p>
+                </div>
+                <div class="col-md-4">
+                    <ul style="padding: 0px;" class="social-icons">
+                        <a href="https://www.facebook.com/darpanfurnishings" target="_blank" class="fa fab fa-facebook-f"></a>
+                        <a href="https://www.instagram.com/darpan_furnishings/" target="_blank" class="fa fa-instagram"></a>
+                        <a href="https://www.youtube.com/channel/UC3wcy6UeTtJQO6e8A8bsBzw" target="_blank" class="fa fa-youtube"></a>
+
+
+
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <p class="copyright-right">Abids <b style="color:#fcb722">|</b>  Banjara Hills <b style="color:#fcb722">|</b>  Chandanagar <b style="color:#fcb722">|</b>  Gachibowli <b style="color:#fcb722">|</b> Jubilee Hills <b style="color:#fcb722;">|</b> Kokapet <b style="color:#fcb722;">|</b> Kompally <b style="color:#fcb722">|</b> Sarath City Mall <b style="color:#fcb722">|</b>  Secunderabad (Tellapur) </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        //Get the button
+        var mybutton = document.getElementById("myBtn");
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function () { scrollFunction() };
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+    <script type="text/javascript">
+
+
+
+        function ValidateForm() {
+            if ($('#Name1').val() == '') { alert('Please enter your Name.'); $('#Name1').focus(); return false; }
+            if ($('#Email1').val() == '') { alert('Please enter your Email id.'); $('#Email1').focus(); return false; }
+            if (!Common.CheckEmail($('#Email1').val())) { alert('Please enter a valid Email id.'); $('#Email1').focus(); return false; }
+            if ($('#PhoneNo1').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo1').focus(); return false; }
+            var str = $('#PhoneNo1').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo1').focus(); return false; }
+            var ph = $('#PhoneNo1').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo1').focus(); return false; }
+
+            if ($('#RegisteredMember1').val() == '') { alert('Please enter Address.'); $('#RegisteredMember1').focus(); return false; }
+
+            if ($('#ZipCode1').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode1').focus(); return false; }
+
+            if ($('#Iam1').val() == '') { alert('What spaces of your home need Blinds? is Required.'); $('#Iam1').focus(); return false; }            
+
+           
+
+            if ($('#UpdatedDate1').val() == '') { alert('Date is Required.'); $('#UpdatedDate1').focus(); return false; }
+
+            if ($('#MyNewHomes1').val() == '') { alert('Time Slots is Required.'); $('#MyNewHomes1').focus(); return false; }
+
+           
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            return true;
+        }
+        function ValidateForm2() {
+            if ($('#Name2').val() == '') { alert('Please enter your Name.'); $('#Name2').focus(); return false; }
+            if ($('#Email2').val() == '') { alert('Please enter your Email id.'); $('#Email2').focus(); return false; }
+            if (!Common.CheckEmail($('#Email2').val())) { alert('Please enter a valid Email id.'); $('#Email2').focus(); return false; }
+            if ($('#PhoneNo2').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo2').focus(); return false; }
+            var str = $('#PhoneNo2').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo2').focus(); return false; }
+            var ph = $('#PhoneNo2').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo2').focus(); return false; }
+
+            if ($('#RegisteredMember2').val() == '') { alert('Please enter Address.'); $('#RegisteredMember2').focus(); return false; }
+
+            if ($('#ZipCode2').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode2').focus(); return false; }
+
+            if ($('#FriendName2').val() == '') { alert('What spaces of your home need Blinds? is Required.'); $('#FriendName2').focus(); return false; }            
+
+            
+
+            if ($('#UpdatedDate2').val() == '') { alert('Date is Required.'); $('#UpdatedDate2').focus(); return false; }
+
+            if ($('#MyNewHomes2').val() == '') { alert('Time Slots is Required.'); $('#MyNewHomes2').focus(); return false; }
+
+            if ($('#Field1').val() == '') { alert('Preferred mode of Online Consultation is Required.'); $('#Field1').focus(); return false; }
+
+           
+
+            $('#load2').show();
+            $('#submitbtn2').hide();
+
+            //
+
+            return true;
+        }
+        function ValidateForm3() {
+            if ($('#Name3').val() == '') { alert('Please enter your Name.'); $('#Name3').focus(); return false; }
+            if ($('#Email3').val() == '') { alert('Please enter your Email id.'); $('#Email3').focus(); return false; }
+            if (!Common.CheckEmail($('#Email3').val())) { alert('Please enter a valid Email id.'); $('#Email3').focus(); return false; }
+            if ($('#PhoneNo3').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo3').focus(); return false; }
+            var str = $('#PhoneNo3').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo3').focus(); return false; }
+            var ph = $('#PhoneNo3').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo3').focus(); return false; }
+          
+
+            if ($('#LookingFor3').val() == '') { alert('Looking for is Required.'); $('#LookingFor3').focus(); return false; }
+
+            
+
+            $('#load3').show();
+            $('#submitbtn3').hide();
+
+            //
+
+            return true;
+        }
+
+        function CreloadCaptchadonor() {
+            document.getElementById('Donationcaptcha').src = document.getElementById('Donationcaptcha').src + '/';
+        }
+
+        $(function () {
+            myFunction();
+        });
+
+        //$("#FriendEmail1").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail2").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail3").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail1").on("change", function () {
+        //    var file = this.files[0];
+
+        //    if (file) {
+        //        var mbSize = file.size / 1024 / 1024;
+        //        var fileIsMp4 = (file.type === "video/mp4");
+
+        //        if (mbSize > 1 || !fileIsMp4) {
+        //            // do your rejection code
+        //        }
+        //        else {
+        //            // do your success code
+        //        }
+        //    }
+        //})
+
+    </script>
+
+    <script type="text/javascript" src="bedding-solution/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+</body>
+</html>

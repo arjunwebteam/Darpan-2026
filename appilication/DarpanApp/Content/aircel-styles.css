@@ -1,0 +1,103 @@
+body{ padding:0; margin:0; font-size:18px; font-family: 'helvetica_neue_lt55_roman';  color:#fff;}
+@font-face {
+    font-family: 'helvetica_neue_lt45_light';
+    src: url('fonts/lte50263-webfont.eot');
+    src: url('fonts/lte50263-webfont.eot?#iefix') format('embedded-opentype'),
+         url('fonts/lte50263-webfont.woff') format('woff'),
+         url('fonts/lte50263-webfont.ttf') format('truetype'),
+         url('fonts/lte50263-webfont.svg#helvetica_neue_lt45_light') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+
+
+
+@font-face {
+    font-family: 'helvetica_neue_lt75_bold';
+    src: url('fonts/lte50261-webfont.eot');
+    src: url('fonts/lte50261-webfont.eot?#iefix') format('embedded-opentype'),
+         url('fonts/lte50261-webfont.woff') format('woff'),
+         url('fonts/lte50261-webfont.ttf') format('truetype'),
+         url('fonts/lte50261-webfont.svg#helvetica_neue_lt75_bold') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+
+
+
+@font-face {
+    font-family: 'helvetica_neue_lt55_roman';
+    src: url('fonts/lte50259-webfont.eot');
+    src: url('fonts/lte50259-webfont.eot?#iefix') format('embedded-opentype'),
+         url('fonts/lte50259-webfont.woff') format('woff'),
+         url('fonts/lte50259-webfont.ttf') format('truetype'),
+         url('fonts/lte50259-webfont.svg#helvetica_neue_lt55_roman') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+.logo{margin-bottom:-33px;}
+.title5{ padding-left:8%; padding-top:20px; font-size:28px;}
+.drive{ margin-right:-34px;}
+@media only screen and (min-width:767px) and (max-width:930px) {
+ .logo{margin-bottom:0px;}
+ .title2{ font-size:44px!important;}
+ .drive{ margin-right:-10px;}
+}
+@media only screen and (min-width:767px) and (max-width:878px) { 
+.title{ font-size:90px!important;} 
+.title3{ font-size:28px!important;}
+.title2{ font-size:42px!important;}
+.title5{ font-size:26px!important;}
+}
+@media only screen and (min-width:767px) and (max-width:825px) { 
+.title{ font-size:86px!important;} 
+.title4{ font-size:22px!important;}
+.title2{ font-size:40px!important;}
+.title5{ font-size:23px!important;}
+}
+@media only screen and (min-width:767px) and (max-width:794px) { }
+@media only screen and (min-width:1025px) {}
+@media only screen and (min-width:769px) and (max-width:1016px) {}
+@media only screen and (min-width:481px) and (max-width:768px) {}
+@media only screen and (min-width:321px) and (max-width:480px){}
+@media only screen and (min-width:100px) and (max-width:320px) {}
+
+@media (min-width: 768px) and (max-width: 979px) {}
+
+	@media (max-width: 768px) {
+   .logo{ margin-bottom:0px;}
+   .title{ font-size:78px!important; margin-top:10px!important;} 
+   .title2{ font-size:35px!important;}
+   .title3{ font-size:24px!important;}
+   .title5{ font-size:25px!important; padding-top:10px;}
+    .drive{ margin-right:-5px;}
+	}
+	@media (max-width: 604px) {
+	.title{ font-size:64px!important; margin-top:10px!important;} 
+	.title2{ font-size:30px!important;}
+	.title3{ font-size:20px!important;}
+	.title4{ font-size:20px!important;}
+	.title5{ font-size:18px!important; padding-top:5px;}
+	.women-wrapper{ margin-top:30px;}
+	}
+	@media (max-width: 480px) {
+	.title{ font-size:70px!important;}
+	.title2{ font-size:40px!important;}
+	.title3{ font-size:28px!important;}
+	.title4{ font-size:28px!important;}
+	
+	.title5{ padding-top:10px!important; padding-bottom:10px!important; font-size:26px!important;} 
+	}
+	@media (max-width: 320px) {
+	.title{ font-size:60px!important;}
+	.title2{ font-size:30px!important;}
+	
+	}
+
+    .lodin-symbol{ background:#2f3951 url(images/image_582149.gif) no-repeat center center; width:100%; padding-top:20px; padding-bottom:20px;  opacity: 0.7; filter: alpha(opacity=70); -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=70)"}

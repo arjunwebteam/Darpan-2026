@@ -1,0 +1,232 @@
+﻿@{
+    ViewBag.Title = "AddDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var InnerPageCategoryId = ViewBag.InnerPageCategoryId;
+    
+    List<DarpanApp.Entities.InnerPageCategories> lstInnerPageCategory = ViewBag.lstInnerPageCategory;
+    var cssloc = System.Configuration.ConfigurationManager.AppSettings["usersiteurl"] + "Content/front-end-style.css";
+    HttpContext ctx = HttpContext.Current;
+    HttpCookie authCookie = HttpContext.Current.Request.Cookies["UserCookie"];
+
+    FormsAuthenticationTicket authTicket;
+
+    authTicket = FormsAuthentication.Decrypt(authCookie.Value);
+
+    string Role = authTicket.UserData;
+}     
+<script type="text/javascript" src="ckeditor/ckeditor.js"></script>
+<script type="text/javascript" src="ckfinder/ckfinder.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $('#MWebsite').addClass('active');
+        $('#wInnerPages').addClass('active');
+        $('.closable').append('<span id="lblclose" class="closelink" title="Close"></span>');
+    });
+
+    //function Validate() {
+    //    if ($('#Heading').val() == "") { $('#Heading').focus().addClass("red-border"); $('#lblHeading').html('Required.'); return false; } else { $('#lblHeading').html(''); $('#Heading').focus().removeClass("red-border"); }
+    //    if ($('#InnerPageCategoryId').val() == "") { $('#InnerPageCategoryId').focus(); $('#lblInnerPageCategoryId').html('Required.'); return false; } else { $('#lblInnerPageCategoryId').html(''); }
+    //    if (CKEDITOR.instances.Description.getData() == "") { $('#Description').focus().addClass("red-border"); $('#lblDescription').html('Required.'); return false; } else { $('#Description').val(CKEDITOR.instances.Description.getData()); $('#lblDescription').html(''); }
+    //    return true;
+    //}
+
+    function Validate() {
+        //var return_val = true;
+        //if ($.trim($('#Heading').val()) == '') { $('#Heading').focus().addClass('redborder'); $('#spanHeading').show().html('Page Name is Required <span>&nbsp;</span><i>&nbsp;</i>'); return_val = false; } else { $('#spanHeading').hide().html(''); $('#Heading').removeClass('redborder'); }
+        //if ($.trim($('#InnerPageCategoryId').val()) == '') { $('#InnerPageCategoryId').focus().addClass(''); $('#spanInnerPageCategoryId').show().html('Category is Required <span>&nbsp;</span><i>&nbsp;</i>'); return_val = false; } else { $('#spanInnerPageCategoryId').hide().html(''); $('#InnerPageCategoryId').removeClass('redborder'); }
+        //if ($.trim($('#InsertedBy').val()) == '') { $('#InsertedBy').focus().addClass('redborder'); $('#spanInsertedBy').show().html('Landing page url is Required <span>&nbsp;</span><i>&nbsp;</i>'); return_val = false; } else { $('#spanInsertedBy').hide().html(''); $('#InsertedBy').removeClass('redborder'); }
+        //if (CKEDITOR.instances.Description.getData() == "") { $('#Description').focus().addClass('redborder'); $('#spanDescription').show().html('Description is Required <span>&nbsp;</span><i>&nbsp;</i>'); return_val = false; } else { $('#spanDescription').hide().html(''); var str = $('#Description').val(); str = str.replace(/<br>/g, ''); $('#Description').val(str).removeClass('redborder'); }
+
+        //$('.errormsg').append('<abbr onclick="closeValidation(this);">&nbsp;</abbr>');
+        //return return_val;
+
+
+        if ($.trim($('#Heading').val()) == '') { document.getElementsByName('Heading')[0].placeholder = 'Required'; $('#Heading').focus().addClass("validate"); return false; } else { $('#Heading').focus().removeClass("validate"); }
+        if ($.trim($('#InnerPageCategoryId').val()) == '') { document.getElementsByName('InnerPageCategoryId')[0].placeholder = 'Required'; $('#InnerPageCategoryId').focus().addClass("validate"); return false; } else { $('#InnerPageCategoryId').focus().removeClass("validate"); }
+        if ($.trim($('#InsertedBy').val()) == '') { document.getElementsByName('InsertedBy')[0].placeholder = 'Required'; $('#InsertedBy').focus().addClass("validate"); return false; } else { $('#InsertedBy').focus().removeClass("validate"); }
+        if (CKEDITOR.instances.Description.getData() == "") { $('#Description').focus().addClass("red-border"); $('#lblDescription').html('Required.'); return false; } else { $('#Description').val(CKEDITOR.instances.Description.getData()); $('#lblDescription').html(''); }
+
+        return true;
+    }
+    function closeValidation(field) {
+        $(field).parent().hide();
+    }
+
+    function closeValidationOnClick(field) {
+        $(field).next('span').hide();
+    }
+
+</script>
+<!-- breadcumb -->
+<div class="wrapper clearfix">
+    <div class="t-p5 clearfix">
+        <div class="cell-row">
+            <!--- SIDEBAR [start] ---->
+            @Html.Partial("_sidemenu", "Enquiry")
+            <!--- SIDEBAR [end] ---->
+             <!--- CONTENT [start] ---->
+            <div class="cell-10">
+                <div class="clearfix white-bg t-b-p15 l-r-p20 shadow">
+                    <div class="gray-bg graybor6 p15"> 
+                        <h3 class="black-t t-m0 l-h16">Add Landing Pages</h3>
+                    </div>
+<!--end breadcumb -->
+<div class="content">
+    <!-- Main content -->
+    <div id="divmessage">
+        @if (TempData["message"] != null)
+        { @Html.Raw(TempData["message"].ToString())}
+
+        @if (ViewBag.message != null)
+        { @Html.Raw(ViewBag.message.ToString())}
+    </div>
+     <div class="ligray-bg graybor-b2 graybor-t2 p5 t-p0">
+                        <div class="ui-accordion">
+    <div class="clearfix sepH_b"></div>
+    @using (Html.BeginForm("AddDetails", "InnerPages", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+            <div class="custom-adn grayBackground nobL nobR">
+                <div class="ui-accordion ui-widget ui-helper-reset" role="tablist">
+                    <h3 class="ui-accordion-header ui-helper-reset ui-state-default ui-accordion-header-active ui-state-active ui-corner-top ui-accordion-icons" role="tab" id="ui-accordion-2-header-0" aria-controls="ui-accordion-2-panel-0" aria-selected="true" tabindex="0"><span class="ui-accordion-header-icon ui-icon ui-icon-triangle-1-s"></span><b>Web Page Details</b></h3>
+                    <div class="form-horizontal ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom ui-accordion-content-active" style="display: block;" id="ui-accordion-2-panel-0" aria-labelledby="ui-accordion-2-header-0" role="tabpanel" aria-expanded="true" aria-hidden="false">
+                        <div class="filedsetInner clearfix">
+                            <div class="row-fluid">
+                                <div class="span6">
+                                    <div class="clearfix rp10">
+                                        <div class="row-fluid">
+                                            <div class="span5">
+                                                <label class="t-p5">Page Name :<span class="red-t">*</span></label>
+                                            </div>
+                                            <div class="span6 position-r">
+                                                <input type="text" value="" style="width: 235px" onclick="closeValidationOnClick(this);" class="inputstyle" name="Heading" id="Heading">                                                
+                                            </div>
+                                        </div>
+                                        <div class="row-fluid t-m10">
+                                            <div class="span5">
+                                                <label class="t-p5">Display Order :</label>
+                                            </div>
+                                            <div class="span6">
+                                                <input type="text" maxlength="3" value="" onkeypress="return Common.isNumberKey(event)" style="width: 235px" class="inputstyle" name="DisplayOrder" id="DisplayOrder">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="span6">
+                                    <div class="clearfix">
+                                        <div class="row-fluid">
+                                            <div class="span5">
+                                                <label class="t-p5">Category :<span class="red-t">*</span></label>
+                                            </div>
+                                            <div class="span6 position-r">
+                                                <select id="InnerPageCategoryId" onclick="closeValidationOnClick(this);" style="width: 275px" class="inputstyle" name="InnerPageCategoryId">
+                                                    <option value="">-- Select Category --</option>
+                                                    @if (lstInnerPageCategory.Count > 0)
+                                                    {
+                                                        foreach (var item in lstInnerPageCategory)
+                                                        {
+                                                        <option @(InnerPageCategoryId == item.InnerPageCategoryId ? "selected='selected'" : "") value="@(item.InnerPageCategoryId)">@(item.CategoryName)</option>
+                                                        }
+                                                    }
+                                                </select>                                                
+                                            </div>
+                                        </div>
+                                         <div class="row-fluid t-m10">
+                                            <div class="span5">
+                                                <label class="t-p5">Landing page Url :<span class="red-t">*</span></label>
+                                            </div>
+                                            <div class="span6">
+                                                <input type="text" value="" style="width: 235px" class="inputstyle" name="InsertedBy" id="InsertedBy" />                                                
+                                            </div>
+                                        </div>                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-adn grayBackground nobL nobR">
+                <div class="ui-accordion ui-widget ui-helper-reset" role="tablist">
+                    <h3 class="ui-accordion-header ui-helper-reset ui-state-default ui-accordion-header-active ui-state-active ui-corner-top ui-accordion-icons" role="tab" id="ui-accordion-2-header-0" aria-controls="ui-accordion-2-panel-0" aria-selected="true" tabindex="0"><span class="ui-accordion-header-icon ui-icon ui-icon-triangle-1-s"></span><b>Description </b><span style="font-size:12px" class="red-t">*</span></h3>
+                    <div class="form-horizontal ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom ui-accordion-content-active" style="display: block;" id="ui-accordion-2-panel-0" aria-labelledby="ui-accordion-2-header-0" role="tabpanel" aria-expanded="true" aria-hidden="false">
+                        <div class="filedsetInner clearfix position-r">
+                            <textarea rows="8" name="Description" id="Description" cols="70" style="visibility: hidden; display: none;"></textarea>
+                           <label id="lblDescription" class="field-validation-error"></label>
+                            <script type="text/javascript">
+                                var editor = CKEDITOR.replace('Description', { contentsCss: '@(cssloc)' });
+                                CKFinder.setupCKEditor(editor, '@(System.Configuration.ConfigurationManager.AppSettings["baseurl"])ckfinder/');
+                            </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="custom-adn grayBackground nobL nobR">
+                <div class="ui-accordion ui-widget ui-helper-reset" role="tablist">
+                    <h3 class="ui-accordion-header ui-helper-reset ui-state-default ui-accordion-header-active ui-state-active ui-corner-top ui-accordion-icons" role="tab" id="ui-accordion-2-header-0" aria-controls="ui-accordion-2-panel-0" aria-selected="true" tabindex="0"><span class="ui-accordion-header-icon ui-icon ui-icon-triangle-1-s"></span><b>SEO Details</b></h3>
+                    <div class="form-horizontal ui-accordion-content ui-helper-reset ui-widget-content ui-corner-bottom ui-accordion-content-active" style="display: block;" id="ui-accordion-2-panel-0" aria-labelledby="ui-accordion-2-header-0" role="tabpanel" aria-expanded="true" aria-hidden="false">
+                        <div class="filedsetInner clearfix">
+                            <div class="row-fluid">
+                                <div class="span6">
+                                    <div class="clearfix rp10">
+                                        <div class="row-fluid">
+                                            <div class="span5">
+                                                <label class="t-p5">Page Title :</label>
+                                            </div>
+                                            <div class="span6">
+                                                <textarea style="width: 200px" class="inputstyle" rows="3" id="PageTitle" name="PageTitle"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row-fluid t-m10">
+                                            <div class="span5">
+                                                <label class="t-p5">Meta Keywords :</label>
+                                            </div>
+                                            <div class="span6">
+                                                <textarea style="width: 200px" class="inputstyle" id="MetaKeywords" rows="3" name="MetaKeywords"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="span6">
+                                    <div class="clearfix">
+                                        <div class="row-fluid">
+                                            <div class="span5">
+                                                <label class="t-p5">Top line :</label>
+                                            </div>
+                                            <div class="span6">
+                                                <textarea style="width: 200px" class="inputstyle" rows="3" id="Topline" name="Topline"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row-fluid t-m10">
+                                            <div class="span5">
+                                                <label class="t-p5">Meta Description :</label>
+                                            </div>
+                                            <div class="span6">
+                                                <textarea style="width: 200px" class="inputstyle" id="MetaDescription" rows="3" name="MetaDescription"></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>                                   
+                                            
+            <div class="form-actions">
+                <div class="actionButtons">
+                    <input type="submit" value="Submit" onclick="return Validate()" name="send" class="button2 btn btn-primary">
+                    <a class="btn btn-inverse" href="@Url.Action("Index", "InnerPages")">Cancel</a>
+                </div>
+            </div>
+                                           
+        }
+                            </div>
+         </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

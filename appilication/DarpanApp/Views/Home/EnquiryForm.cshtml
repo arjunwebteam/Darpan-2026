@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    @using System.Configuration
+    @{  
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="SKYPE_TOOLBAR" content="SKYPE_TOOLBAR_PARSER_COMPATIBLE" />
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base href="@(baseurl)" />
+    <title>DARPAN FURNISHINGS.</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="css1/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css1/grayscale.css" rel="stylesheet">
+
+    <script type="text/javascript" src="js1/Common.js"></script>
+
+    <!-- Custom Fonts -->
+    <link href="font-awesome1/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href='http://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+    </script>
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js1/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    @*<style>
+@('@')media screen and (max-height: 575px){
+#rc-imageselect, .g-recaptcha {transform:scale(0.77);-webkit-transform:scale(0.77);transform-origin:0 0;-webkit-transform-origin:0 0;}
+</style>*@
+</head>
+<body style="background: none; padding: 0; margin: 0;">
+    <div class="clearfix row">
+        <div class="clearfix col-md-4 col-xs-12">
+            @using (Html.BeginForm("PostEnquiry1", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+            {
+                <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" /> 
+                <div class="clearfix form-wrapper t-c">
+                    <h3 class="t-c b-m10 black-t">GET IN TOUCH</h3>
+                    <label class="black-t t-l">Name <span class="text-danger">*</span></label>
+                    <input type="text" id="Name" name="Name" class="form-control l-r-m0 t-m0 white-bg border" placehlder="Name" />
+                    <label class="black-t t-l">Email <span class="text-danger">*</span></label>
+                    <input type="text" id="Email" name="Email" class="form-control l-r-m0 t-m0 white-bg border" placehlder="Email" />
+                    <label class="black-t t-l">I currently reside in: <span class="text-danger">*</span></label>
+                    <select id="Country" name="Country" style="color: #666" class="form-control l-r-m0 t-m0 white-bg border">
+                        <option value="">Select</option>
+                        <option>USA</option>
+                        <option>Australia</option>
+                        <option>Malaysia</option>
+                        <option>Singapore</option>
+                        <option>UK</option> 
+                        <option>Other</option>
+                    </select>
+                    <label class="black-t t-l">Phone <span class="text-danger">*</span></label>
+                    <div class="row" style="margin: 0 auto;">
+                        <div class="col-md-4 col-xs-4 col-sm-4 mobile-p0" style="padding-left: 0px;">
+                            <select id="ph" name="ph" style="margin-left: 0!important; width: 100%; color: #666" class="form-control l-r-m0 t-m0 white-bg border">
+                                <option value="+1">+1</option>
+                                <option>+43</option>
+                                <option>+65</option>
+                                <option>+60</option>
+                                <option>+44</option>
+                                <option>+91</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8 col-xs-8 col-sm-8 mobile-p0" style="padding-right: 0; padding-left: 0;">
+                            <input type="text" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" style="margin-left: 0!important; margin-right: 0!important; width: 100%;" class="form-control l-r-m0 t-m0 white-bg border">
+                        </div>
+                    </div>
+                    <label class="black-t t-l">I’m looking for: <span class="text-danger">*</span></label>
+                    <select style="color: #666" name="LookingFor" id="LookingFor" class="form-control l-r-m0 t-m0 white-bg border">
+                        <option value="">Select</option>
+                        <option>Curtains</option>
+                        <option>Sofa Cloth</option>
+                        <option>Drapes</option>
+                        <option>Couch Covers</option>
+                        <option>End-to-End Home styling</option>
+
+                    </select>
+                    <script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
+                        <div class="clearfix t-c">
+                            <div class="g-recaptcha" data-sitekey="6Ld_ZxcTAAAAADmsaVtb4GV12vOCIGPz0QW45TGp" style="display: inline-block;"></div>
+                        </div>
+                    <div id="load" class="clearfix" style="display: none;">
+                        <img alt="load" class="" src="Content/images/loader.gif" />
+                    </div>
+                    <button type="submit" id="submitbtn" onclick="return Validate();">SUBMIT</button>
+                </div>
+            }
+
+
+        </div>
+    </div>
+    <!-- jQuery -->
+    <script src="js/jquery.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="js/bootstrap.min.js"></script>
+    <script type="text/javascript">
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid email id.'); $('#Email').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your country.'); $('#Country').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your phone no.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit phone no.'); $('#PhoneNo').focus(); return false; }
+            if ($('#LookingFor').val() == '') { alert('Please select looking for.'); $('#LookingFor').focus(); return false; }
+            if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            return true;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "ViewMailTemplate";
+    Layout = null;
+
+    DarpanApp.Entities.MailTemplates objTemplates = ViewBag.objTemplates;
+    var baseurl = System.Configuration.ConfigurationManager.AppSettings["baseurl"];
+    var url = System.Configuration.ConfigurationManager.AppSettings["usersiteurl"];
+ }
+
+<base href="@(baseurl)" />
+<link href="Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+<link href="Content/common-styles.css" rel="stylesheet" type="text/css" />
+<link href="Content/fullcalendar/fullcalendar.css" rel="stylesheet" type="text/css" />
+<link href="Content/daterangepicker/daterangepicker-bs3.css" rel="stylesheet" type="text/css" />
+<link href="Content/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css" rel="stylesheet" type="text/css" />
+<link href="Content/admin-styles.css" rel="stylesheet" type="text/css" />
+@* <link rel="stylesheet" type="text/css" href="Content/lib/lightview/css/lightview/lightview.css" />
+<script type="text/javascript" src="Content/lib/lightview/js/lightview/lightview.js"></script>
+    <script type="text/javascript" src="Content/lib/lightview/js/spinners/spinners.js"></script>*@
+    
+<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+<!--[if lt IE 9]>
+          <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+          <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+        <![endif]-->
+
+<div class="box box-solid">
+    <div class="box-header">
+        <h3 class="box-title">Template Details</h3>
+    </div>
+    <div class="box-body">
+        <h3 class="title t-t-c">@objTemplates.Heading</h3>
+        @Html.Raw(objTemplates.Description.Replace("[usersiteurl]", url))
+    </div>
+</div>
+
