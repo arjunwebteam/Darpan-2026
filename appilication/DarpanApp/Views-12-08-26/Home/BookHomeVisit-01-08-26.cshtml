@@ -1,0 +1,1096 @@
+﻿
+@{
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+     int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="For A Beautiful home Furnishings comes Home Get DoorStep service | Darpan Furnishings" />
+    <meta name="Description" content="For A Beautiful home Furnishings comes Home Get DoorStep service" />
+    <meta name="Keywords" content="For A Beautiful home Furnishings comes Home Get DoorStep service" />
+
+    <title>For A Beautiful home Furnishings comes Home Get DoorStep service| Darpan Furnishings</title>
+
+
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/BookHomeVisit" />
+    <link rel='shortcut icon' type='image/x-icon' href='Landing-page-assets/images/favicon.png' />
+    <link href="Landing-page-assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="Landing-page-assets/css/font-awesome.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="Landing-page-assets/css/style.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+
+    <!-- End Google Tag Manager (noscript) -->
+    <!-- =======================================
+         STEP 1: GCLID Capture Script
+         - Reads gclid from URL parameter
+         - Stores in localStorage (90-day expiry)
+         - Populates hidden form field automatically
+    ======================================= -->
+    <script>
+        function getParam(p) {
+            var match = RegExp('[?&]' + p + '=([^&]*)').exec(window.location.search);
+            return match && decodeURIComponent(match[1].replace(/\+/g, ' '));
+        }
+        function getExpiryRecord(value) {
+            var expiryPeriod = 90 * 24 * 60 * 60 * 1000; // 90 day expiry in milliseconds
+            var expiryDate = new Date().getTime() + expiryPeriod;
+            return {
+                value: value,
+                expiryDate: expiryDate
+            };
+        }
+        function addGclid() {
+            var gclidParam = getParam('gclid');
+            var gclidFormFields = ['gclid_field']; // Hidden field id used in form below
+            var gclidRecord = null;
+            var currGclidFormField;
+            var gclsrcParam = getParam('gclsrc');
+            var isGclsrcValid = !gclsrcParam || gclsrcParam.indexOf('aw') !== -1;
+            gclidFormFields.forEach(function (field) {
+                if (document.getElementById(field)) {
+                    currGclidFormField = document.getElementById(field);
+                }
+            });
+            if (gclidParam && isGclsrcValid) {
+                gclidRecord = getExpiryRecord(gclidParam);
+                localStorage.setItem('gclid', JSON.stringify(gclidRecord));
+            }
+            var gclid = gclidRecord || JSON.parse(localStorage.getItem('gclid'));
+            var isGclidValid = gclid && new Date().getTime() < gclid.expiryDate;
+            if (currGclidFormField && isGclidValid) {
+                currGclidFormField.value = gclid.value;
+            }
+        }
+        window.addEventListener('load', addGclid);
+    </script>
+    
+    <!-- END: GCLID Capture Script -->
+    <!-- =======================================
+         STEP 3: DataLayer Push on Form Submit
+         - Fires 'formSubmitted' event to GTM
+         - Sends hashed user data for Enhanced Conversions
+    ======================================= -->
+
+    <script>
+        function pushFormDataToDataLayer() {
+
+            var fullName = document.getElementById('Name') ? document.getElementById('Name').value.trim() : '';
+            var email = document.getElementById('Email') ? document.getElementById('Email').value.trim() : '';
+            var phone = document.getElementById('PhoneNo') ? document.getElementById('PhoneNo').value.trim() : '';
+            var postalCode = document.getElementById('ZipCode') ? document.getElementById('ZipCode').value.trim() : '';
+
+            // Split name into first & last
+            var nameParts = fullName.split(' ');
+            var firstName = nameParts[0] || '';
+            var lastName = nameParts.slice(1).join(' ') || '';
+
+            // Format phone with country code
+            var formattedPhone = phone ? '+91' + phone : '';
+
+            window.dataLayer = window.dataLayer || [];
+
+            dataLayer.push({
+                'event': 'formSubmitted',
+                'leadsUserData': {
+                    'email': email,
+                    'phone_number': formattedPhone,
+                    'address': {
+                        'first_name': firstName,
+                        'last_name': lastName,
+                        'country': 'IN',
+                        'postal_code': postalCode
+                    }
+                }
+            });
+        }
+    </script>
+    <!-- END: DataLayer Push Script -->
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            datebind()
+        });
+
+        function datebind() {
+            var today = new Date();
+            today.setDate(today.getDate() + 3);
+            var dd = today.getDate();
+            var mm = today.getMonth() + 1; //January is 0 so need to add 1 to make it 1!
+            var yyyy = today.getFullYear();
+            if (dd < 10) {
+                dd = '0' + dd
+            }
+            if (mm < 10) {
+                mm = '0' + mm
+            }
+
+            today = yyyy + '-' + mm + '-' + dd;
+
+            document.getElementsByName("UpdatedDate")[0].setAttribute("min", today);
+        }
+    </script>
+    <script type="text/javascript">
+
+        function onTimeChange() {
+            var inputEle = document.getElementById('timeInput');
+            var timeSplit = inputEle.value.split(':'),
+                hours,
+                minutes,
+                meridian;
+            hours = timeSplit[0];
+            minutes = timeSplit[1];
+            if (hours > 12) {
+                meridian = 'PM';
+                hours -= 12;
+            } else if (hours < 12) {
+                meridian = 'AM';
+                if (hours == 0) {
+                    hours = 12;
+                }
+            } else {
+                meridian = 'PM';
+            }
+            $('#Time').val(hours + ':' + minutes + ' ' + meridian);
+        }
+    </script>
+    <style>
+        #myBtn {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 30px;
+            z-index: 99;
+            font-size: 24px !important;
+            border: none;
+            outline: none;
+            background-color: #fcb722;
+            color: #fffefd;
+            cursor: pointer;
+            padding: 4px 10px 4px 10px;
+            border-radius: 4px;
+        }
+
+            #myBtn:hover {
+                background-color: #8a000e;
+            }
+
+        .fixed_it {
+            position: fixed;
+            bottom: 20px;
+            right: 0;
+            background: green;
+            color: #fff;
+            border-radius: 6px;
+            padding: 12.1px 14px !important;
+        }
+
+        @@media screen and (max-width:450px) {
+            #myBtn {
+                bottom: 70px;
+            }
+
+                #myBtn .fa {
+                    padding: 4px !important;
+                }
+
+            .fixed_it {
+                right: 30px;
+                font-size: 16px !important;
+            }
+        }
+    </style>
+
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-949554986');
+    </script>
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+<body onload="CreloadCaptchadonor();">
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+                height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+    <button onclick="topFunction()" id="myBtn" title="Go to top"><i class="fa fa-angle-up"></i></button>
+    <section class="header mobile-banner">
+        <div class="container">
+            <div class="row">
+                <nav class="navbar-dark fixed-top">
+                    <div class="col-md-7">
+                        <a href=""><img src="Landing-page-assets/images/logo.png" class="img-responsive logo-image" alt="home experts logo" style="float:left;"></a>
+                        <a href=""><img src="Landing-page-assets/images/logo25.png" class="img-responsive logo-image" alt="home experts logo" style="float:left;"></a>
+                    </div>
+                    <div class="col-md-5" style="margin:0px;">
+                        <a href="BookHomeVisit#contact-us" class="get-offer">Get In Touch</a>
+                        <a href="tel:9642353535" class="fa fab fa-phone head-icon" style="float:right;"></a>
+
+                    </div>
+                </nav>
+            </div>
+        </div>
+
+
+    </section>
+
+    <script>
+        $(document).ready(function () {
+            $(".get-offer").click(function () {
+                $('html, body').animate({
+                    scrollTop: $("#offers").offset().top - 100
+                }, 800);
+            });
+
+        });
+    </script>
+
+    <section class="header desktop-banner">
+        <nav class="navbar-dark fixed-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-7">
+                        <a><img src="Landing-page-assets/images/logo.png" class="img-responsive logo-image" alt="home experts logo" style="float:left;"></a>
+                        <a><img src="Landing-page-assets/images/logo25.png" class="img-responsive logo-image" alt="home experts logo" style="float:left;"></a>
+                    </div>
+                    <div class="col-md-5" style="margin:0px;">
+                        <a href="@(baseurl)BookHomeVisit/@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#offers" class="get-offer">Get In Touch</a>
+                        <a href="tel:9642353535" class="fa fab fa-phone head-icon" style="float:right;width:11%;border-radius:50px;"></a>
+
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </section>
+    <section>
+        <div class="container-fluid" style="margin:0px;padding:0px;">
+            <div id="myCarousel" class="carousel slide" data-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel" data-slide-to="1"></li>
+                    @*<li data-target="#myCarousel" data-slide-to="2"></li>*@
+                </ol>
+                <div class="carousel-inner">
+                    <div class="item active">
+                        <img src="Landing-page-assets/images/Sliders/Doorstep Service_april2026.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" width="100%" height="auto" />
+                        <img src="Landing-page-assets/images/Sliders/Doorstep Service_Mobileapril2026.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" width="100%" height="auto" />
+                    </div>
+                    @*<div class="item">
+                            <img src="Landing-page-assets/images/Sliders/Doorstep Service_Desk.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" width="100%" height="auto" />
+                            <img src="Landing-page-assets/images/Sliders/Doorstep Service_Theme Banner_Mobile.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" width="100%" height="auto" />
+                        </div>*@
+
+                </div>
+                @*<a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                        <span class="glyphicon glyphicon-chevron-left"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                        <span class="glyphicon glyphicon-chevron-right"></span>
+                        <span class="sr-only">Next</span>
+                    </a>*@
+            </div>
+        </div>
+    </section>
+    <section class="text-area" style="margin-top:20px;">
+        <div class="container space">
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 class="heading-h1" style="text-align:center;">Shop Curtains & more from the comfort of your home</h4>
+                    <p style="margin:0px;text-align:center;">
+                        Our doorstep service makes it easier for you to choose Curtains, Blinds and Wallpapers for your home while still sitting in your home. Choose a convenient time slot. And we will be at your door.
+                    </p>
+                    <a href="@(baseurl)BookHomeVisit/@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#offers" class="category-btn">BOOK HOME VISIT</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container categories-section" id="honey-comb-1">
+            <div class="row category-row category-row1">
+                <div class="col-md-12" style="margin:auto;padding:0px;">
+                    <div id="myCarousel-a" class="carousel slide" data-ride="carousel">
+                        <!-- Indicators -->
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-a" data-slide-to="0" class="active"></li>
+
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item active">
+                                <img src="Landing-page-assets/images/Sub-Sliders/Exchange-Desk.jpg" class="img-responsive banner-lap" alt="Offer on Exchange Desktop" style="width:100%;height:auto;border-radius:0% 0% 20% 20%;" />
+                                <img src="Landing-page-assets/images/Sub-Sliders/Exchange-Mob.jpg" class="img-responsive banner-mob" alt="Offer on Exchange Mobile" style="width:100%;object-fit:contain;border-radius:0% 0% 20% 20%;" />
+                            </div>
+
+
+                        </div>
+                        @*<a class="left carousel-control" href="#myCarousel-a" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel-a" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                                <span class="sr-only">Next</span>
+                            </a>*@
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+    </section>
+    <section>
+        <div class="container categories-section" id="honey-comb-1">
+            <div class="row category-row category-row1">
+                <div class="col-md-12" style="margin:auto;padding:0px;">
+                    <div id="myCarousel-a" class="carousel slide" data-ride="carousel">
+                        <!-- Indicators -->
+                        <ol class="carousel-indicators">
+                            <li data-target="#myCarousel-a" data-slide-to="0" class="active"></li>
+
+                        </ol>
+                        <div class="carousel-inner">
+                            <div class="item active">
+                                <img src="Landing-page-assets/images/Sub-Sliders/Exchange-Desk-Tel.jpg" class="img-responsive banner-lap" alt="Offer on Exchange Desktop" style="width:100%;height:auto;border-radius:0% 0% 20% 20%;" />
+                                <img src="Landing-page-assets/images/Sub-Sliders/Exchange-mob-Tel.jpg" class="img-responsive banner-mob" alt="Offer on Exchange Mobile" style="width:100%;object-fit:contain;border-radius:0% 0% 20% 20%;" />
+                            </div>
+
+
+                        </div>
+                        @*<a class="left carousel-control" href="#myCarousel-a" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel-a" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                                <span class="sr-only">Next</span>
+                            </a>*@
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--<div class="row divider"></div>-->
+
+    <section id="offers">
+        <section id="contact-us" class="blinds-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-7">
+                        <div class="btn-img">
+
+                            <img class="mySlides banner-lap" src="Landing-page-assets/images/Home-Visit/Fabric.jpg" alt="Fabric" style="width:100%;height:380px;object-fit:fill;border-radius:0% 0% 0% 0%;" />
+
+                            <img class="mySlides banner-mob" src="Landing-page-assets/images/Home-Visit/Fabric.jpg" alt="Fabric" style="width:100%;object-fit:fill;" />
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="contact-form">
+                            <h2 class="heading">For a<span class="sp"> beautiful Home</span></h2>
+                            <h3 class="" style="font-size: large;">Book Home Visit - <span class="sp">Avail 20% Off on Fabric</span></h3>
+                            <div class="box booking-form">
+                                @using (Html.BeginForm("PostEnquirybh", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                                {
+                                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs" />
+                                    <input type="hidden" id="gclid_field" name="Field2" value="" />
+                                    <input type="hidden" value="" name="Time" id="Time" />
+                                    @*<form action="contact-us.php" class="form5" method="post" onsubmit="return_validation()">*@
+                                    <div class="form-group">
+                                        <input type="text" name="Name" id="Name" class="form-control" required />
+                                        <label>Name*</label>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="email" id="Email" name="Email" class="form-control" required />
+                                                <label>Email*</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="text" name="PhoneNo" id="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" placeholder="" class="form-control" required />
+                                                <label>Phone*</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="text" name="Country" id="Country" class="form-control" required />
+                                                <label>City*</label>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-sm-6">
+                                            <div class="form-group">
+                                                <input type="text" name="ZipCode" id="ZipCode" onkeypress="return Common.isNumberKey(event)" maxlength="6" placeholder="" class="form-control" required />
+                                                <label>Pin Code*</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-12">
+                                            <div class="form-group">
+                                                <input type="text" name="Field1" id="Field1" class="form-control" required />
+                                                <label>Address....*</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row frm-last">
+                                        <div class="col-sm-5">
+                                            <div class="form-group">
+                                                <select name="LookingFor" id="LookingFor" required>
+                                                    <option value="">Select</option>
+                                                    <option value="Curtains">Curtains</option>
+
+                                                    <option value="Blinds">Blinds</option>
+
+                                                    <option value="Wallpapers">Wallpapers</option>
+                                                    <option value="Full Home Makeover">Full Home Makeover</option>
+                                                </select>
+                                                <label>What are you looking for:*</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-4 ttme">
+                                            <div class="form-group">
+                                                <input class="date-tt minDateToday" id="UpdatedDate" name="UpdatedDate" type="date" />
+                                                <label>Date </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3 ttme">
+                                            <div class="form-group">
+                                                <input class="date-tt" id="timeInput" onchange="onTimeChange()" name="timeInput" value="" type="time" />
+                                                <label>Time Slot:</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" style="text-align: center;">
+                                        <label for="reside">Security Code <span class="red-t">*</span></label>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="clearfix" style="padding-top: 10px; display: inline-block;">
+                                                    <input type="text" style="width: 128px;" name="txtCUcaptcha" id="txtCUcaptcha" class="form-control" placeholder="" />
+                                                </div>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <div class="clearfix" style="padding-top: 5px;">
+                                                    <img width="100" height="30" border="0" style="min-height: 38px ! important;" id="Donationcaptcha" src="@Url.Action("ShowCaptchaImage", "Home")" alt="Captcha" />
+                                                    <a onclick="javascript:CreloadCaptchadonor();" style="padding-left: 5px;">
+                                                        <img width="18" height="20" border="0" alt="Refresh" src="Content/images/refresh.png">
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span id="spandonorsCaptcha" style="font-size: 13px; color: #ecb73a;"></span>
+                                    </div>
+                                    <div id="load" class="clearfix" style="display: none;">
+                                        <img alt="load" class="" src="Content/images/loader.gif" />
+                                    </div>
+                                    <div class="form-btn" style="text-align:center; margin-left:auto; margin-right:auto;display:inherit;">
+                                        <button class="submit-btn" id="submitbtn" type="submit" name="submit" onclick="return Validate();">Book Home Visit</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <section class="sub-banner">
+        <div class="container">
+            <div class="row">
+                <div class="sub-bnr-img">
+
+                    <img src="Landing-page-assets/images/Sliders/stylish.jpg" class="img-responsive banner-lap" style="margin:0px;padding:0px;" alt="load" />
+
+                    <img src="Landing-page-assets/images/Sliders/Stylingworks_Mob.jpg" class="img-responsive banner-mob" style="margin:0px;padding:0px;" alt="load" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sub-banner">
+        <div class="container">
+            <div class="row">
+
+                <div class="sub-bnr-img">
+
+                    <img src="Landing-page-assets/images/Sliders/Finest Range.jpg" class="img-responsive banner-lap" alt="load" />
+
+                    <img src="Landing-page-assets/images/Sliders/Finest Range.jpg" class="img-responsive banner-mob" alt="load" />
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <section class="accordion-section clearfix mt-3" aria-label="Question Accordions">
+        <div class="container">
+
+            <h2 class="heading" style="text-align:center;margin-bottom:15px;">Frequently Asked Questions </h2>
+            <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading0">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse0" aria-expanded="true" aria-controls="collapse0">
+                                Can I call and schedule a Home Visit?
+
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse0" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading0">
+                        <div class="panel-body px-3 mb-4">
+                            <p>Yes, you can. To schedule a Home Visit, please call +91 9642353535</p>
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading1">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                Can I pay the booking amount in cash?
+
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse1" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading1">
+                        <div class="panel-body px-3 mb-4">
+                            <p>Yes. Please reach out to us at +91 9642353535 for more information</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-default">
+                    <div class="panel-heading p-3 mb-3" role="tab" id="heading2">
+                        <h3 class="panel-title">
+                            <a class="collapsed" role="button" title="" data-toggle="collapse" data-parent="#accordion" href="#collapse2" aria-expanded="true" aria-controls="collapse2">
+                                The states in which you’re currently providing this doorstep service:
+
+
+                            </a>
+                        </h3>
+                    </div>
+                    <div id="collapse2" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading2">
+                        <div class="panel-body px-3 mb-4">
+                            <p>Andhra Pradesh, Telangana, Karnataka, Maharashtra</p>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </div>
+    </section>
+    <section class="hh3 icon-desktop">
+        <div class="container">
+            <div class="row">
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="Landing-page-assets/updated/Icons/Quality Products.png" alt="Icons">
+                            <div class="content">
+                                <h5>Quality Products </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="Landing-page-assets/updated/Icons/Design Advisory.png" alt="Icons">
+                            <div class="content">
+                                <h5>Design Advisory </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="Landing-page-assets/updated/Icons/Measuring Service.png" alt="Icons">
+                            <div class="content">
+                                <h5>Measuring Service </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="Landing-page-assets/updated/Icons/Installation Service.png" alt="Icons">
+                            <div class="content">
+                                <h5>Installation Service </h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col yy">
+                    <ul class="icon-section">
+                        <li>
+                            <img src="Landing-page-assets/updated/Icons/Customer Assistance.png">
+                            <div class="content">
+                                <h5>Customer Assistance</h5>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="hh3 icon-mobile">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display:flex;">
+                            <img src="Landing-page-assets/updated/Icons/Quality Products.png" alt="Icons">
+                            <div class="content">
+                                <h5>Quality Products </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display:flex;">
+                            <img src="Landing-page-assets/updated/Icons/Design Advisory.png" alt="Icons">
+                            <div class="content">
+                                <h5>Design Advisory </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display:flex;">
+                            <img src="Landing-page-assets/updated/Icons/Measuring Service.png" alt="Icons">
+                            <div class="content">
+                                <h5>Measuring Service </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display:flex;">
+                            <img src="Landing-page-assets/updated/Icons/Installation Service.png" alt="Icons">
+                            <div class="content">
+                                <h5>Installation Service </h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3 yy">
+                    <ul class="icon-section">
+                        <li style="display:flex;">
+                            <img src="Landing-page-assets/updated/Icons/Customer Assistance.png" alt="Icons">
+                            <div class="content">
+                                <h5>Customer Assistance</h5>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="text-area" style="background-color:whitesmoke;">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 section-padding">
+                    <h3 class="heading" style="text-align:center;"> Darpan Furnishings</h3>
+                    <p style="text-align:center;">
+                        A Multi-brand, one-stop-shop for all home furnishing needs…that’s Darpan Furnishings!
+                        Darpan is the ‘go to’ place for choicest curtain fabrics, sofa fabrics, wallpapers, blinds, décor pieces, floorings, bed & bath and more. Darpan is known for its expertise to weave a style statement for every home. In fact, Darpan takes pride in being the stylists of over 2,50,000 homes! True to its name, Darpan  has let many homes reflect the persona of the people residing in them.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--<section class="copyright">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="copyright-left"> Copyright  2022 Darpan Furnishings. All Rights Reserved</p>
+                </div>
+                <div class="col-md-4">
+                    <ul style="padding:0px;" class="social-icons">
+                            <a href="https://www.facebook.com/darpanfurnishings" target="_blank" class="fa fab fa-facebook-f"></a>
+                            <a href="https://www.instagram.com/darpan_furnishings/" target="_blank" class="fa fa-instagram"></a>
+                            <a href="https://www.youtube.com/channel/UC3wcy6UeTtJQO6e8A8bsBzw" target="_blank" class="fa fa-youtube"></a>
+
+
+
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <p class="copyright-right">Abids <b style="color:#fcb722;">|</b>  Banjara Hills <b style="color:#fcb722;">|</b>  Gachibowli <b style="color:#fcb722;">|</b>  Chandanagar <b style="color:#fcb722;">|</b>   Secunderabad (Tellapur) (Tellapur)<b style="color:#fcb722;">|</b> Jubilee Hills <b style="color:#fcb722;">|</b> Sarath City Capital Mall</p>
+                </div>
+            </div>
+        </div>
+    </section>-->
+    <style>
+        .copyright {
+            position: relative;
+        }
+
+            .copyright .footer-side-image img {
+                position: absolute;
+                content: '';
+                top: -104px;
+                right: 30px;
+                height: auto;
+                max-width: 160px;
+                width: 100%;
+            }
+
+        @@media screen and (max-width: 500px) {
+            .copyright .footer-side-image img {
+                position: absolute;
+                content: '';
+                top: -1px;
+                right: 29px;
+                height: auto;
+                max-width: 130px;
+                width: 100%;
+            }
+        }
+    </style>
+
+    <section class="copyright">
+        <div class="footer-side-image">
+
+            <img src="Landing-page-assets/images/Executive.png" alt="load">
+
+        </div>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <p class="copyright-left"> Copyright  2022 Darpan Furnishings. All Rights Reserved.</p>
+
+                </div>
+
+                <div class="col-md-12">
+                    <p class="copyright-right">Abids <b style="color:#fcb722;">|</b>  Banjara Hills <b style="color:#fcb722;">|</b>  Chandanagar <b style="color:#fcb722;">|</b>  Gachibowli <b style="color:#fcb722;">|</b> Jubilee Hills <b style="color:#fcb722;">|</b> Kokapet <b style="color:#fcb722;">|</b> Kompally <b style="color:#fcb722;">|</b> Sarath City Mall <b style="color:#fcb722;">|</b>  Secunderabad (Tellapur) </p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+    <script>
+        //Get the button
+        var mybutton = document.getElementById("myBtn");
+        // When the user scrolls down 20px from the top of the document, show the button
+        window.onscroll = function () { scrollFunction() };
+        function scrollFunction() {
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+        // When the user clicks on the button, scroll to the top of the document
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+    <script src="Landing-page-assets/js/bootstrap.min.js"></script>
+    <script src="Landing-page-assets/js/jquery.min.js"></script>
+    <script src="Landing-page-assets/js/mc-validate.js"></script>
+    <script src="Landing-page-assets/js/ppr.min.js"></script>
+    <script src="Landing-page-assets/js/Common.js"></script>
+
+
+
+
+    <script src="Landing-page-assets/js/scripts.js"></script>
+
+
+    <script type="text/javascript">
+
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your Name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your Email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid Email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your City.'); $('#Country').focus(); return false; }
+
+            if ($('#ZipCode').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode').focus(); return false; }
+            if ($('#Field1').val() == '') { alert('Please select your Address.'); $('#Field1').focus(); return false; }
+            if ($('#LookingFor').val() == '') { alert('Please select What you are looking for?'); $('#LookingFor').focus(); return false; }
+            //if ($('#UpdatedDate').val() == '') { alert('Date is Required.'); $('#UpdatedDate').focus(); return false; }
+
+            //if ($('#ZipCode').val() == '') { alert('Please select What you are looking for?'); $('#LookingFor').focus(); return false; }
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+                $('#spandonorsCaptcha').html('');
+                if ($('#txtCUcaptcha').val() != '') {
+                    var str = Common.GetCaptcha();
+                    if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+                }
+            }
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            //
+
+            return true;
+        }
+
+        //function CreloadCaptchadonor() {
+        //    document.getElementById('Donationcaptcha').src = document.getElementById('Donationcaptcha').src + '/';
+        //}
+
+        function CreloadCaptchadonor() {
+    const captcha = document.getElementById('Donationcaptcha');
+    captcha.src = '@Url.Action("ShowCaptchaImage", "Home")' + '?t=' + new Date().getTime();
+}
+
+    </script>
+</body>
+</html>

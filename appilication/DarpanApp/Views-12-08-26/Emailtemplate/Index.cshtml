@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Email Template";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    string MailTitle = ViewBag.MailTitle;
+    string MailSubject = ViewBag.MailSubject;
+    string MailContent = ViewBag.MailContent;
+
+    int status = ViewBag.status;
+}
+
+<script type="text/javascript" src="ckeditor/ckeditor.js"></script>
+
+@*<!-------------------------------- BREADCRUMB-MENU [start] ------------------------------->
+<div class="breadcrumb-menu ligray-bg clearfix width100 shadow-b position-f z-ix90">
+    <ul class="breadcrumb b-m0 font12 t-b-p4 l-p20">
+        <li class="active">Enquiry List</li>
+    </ul>
+</div>
+<!-------------------------------- BREADCRUMB-MENU [end] ------------------------------->*@
+<!-------------------------------- BODY SECTION [start] ------------------------------->
+<div class="wrapper clearfix">
+    <div class="t-p5 clearfix">
+        <div class="cell-row">
+            <!--- SIDEBAR [start] ---->
+             @Html.Partial("_sidemenu", "Email")
+            <!--- SIDEBAR [end] ---->
+            <!--- CONTENT [start] ---->
+            <div class="cell-10">
+                <div class="clearfix white-bg t-b-p15 l-r-p20 shadow">
+                    <div class="gray-bg graybor6 p15">
+                        <h3 class="black-t t-m0 l-h16">Email Template</h3>
+                    </div>
+                    <div class="clearfix p10"></div>
+                    <div id="divmessage">
+                        @if (TempData["message"] != null)
+                        { @Html.Raw(TempData["message"].ToString())}
+
+                        @if (ViewBag.message != null)
+                        { @Html.Raw(ViewBag.message.ToString())}
+                    </div>
+                    <div class="clearfix p10"></div>
+                    <div class="clearfix">
+                        @if (status != 1)
+                        {
+                            <p> Sorry failed reterving the file details or content file does not exists.</p> 
+                        }
+                        else
+                        {
+                            using (Html.BeginForm("Update", "Emailtemplate", FormMethod.Post))
+                            {
+                            <input id="MailContent" name="MailContent" type="hidden" value="@(MailContent)"  />
+                            <div class="row-fluid">
+                                <div class="span2 dkgray-t t-p5">Mail Title:</div>
+                                <div class="span10">
+                                    <input type="text" id="MailTitle" name="MailTitle" class="span6" value="@(MailTitle)">
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span2 dkgray-t t-p5">Mail Subject:</div>
+                                <div class="span10">
+                                    <input type="text" id="MailSubject" name="MailSubject" class="span6" value="@(MailSubject)">
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span2 dkgray-t t-p5">Mail Content:</div>
+                                <div class="span10">
+                                    <input type="text"  id="txtMailContent" name="txtMailContent" class="span12">
+                                     <script type="text/javascript">
+                                         CKEDITOR.replace('txtMailContent');
+                                         $(document).ready(function () {
+                                             CKEDITOR.instances.txtMailContent.setData($('#MailContent').val());
+                                         });
+                                    </script>
+                                </div>
+                            </div>
+                            <div class="row-fluid">
+                                <div class="span9 offset2">
+                                    <input type="submit" value="Submit" class="btn btn-primary font-w7"  onclick="return Validate();"/>
+                                    <a class="btn font-w7" href="@Url.Action("Index", "Enquiry")">Cancel</a>
+                                </div>
+                            </div>
+                            }
+                        }   
+                    </div>
+                </div>
+            </div>
+            <!--- CONTENT [end] ---->
+        </div>
+    </div>
+</div>
+<!-------------------------------- BODY SECTION [end] ------------------------------->
+
+<script>
+
+    function Validate() {
+
+        if ($('#MailTitle').val() == "") { $('#MailTitle').focus(); alert('Please enter title.'); return false; }
+        if ($('#MailSubject').val() == "") { $('#MailSubject').focus(); alert('Please enter subject.'); return false; }
+        if (CKEDITOR.instances.txtMailContent.getData() == "") { $('#txtMailContent').focus(); alert('Please enter mail description.'); return false; } else { $('#MailContent').val(CKEDITOR.instances.txtMailContent.getData()); }
+        return true;
+    }
+</script>

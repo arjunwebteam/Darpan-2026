@@ -1,0 +1,886 @@
+﻿@using System.Configuration
+@{
+    Layout = null;
+    var baseurl = ConfigurationManager.AppSettings["baseurl"];
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="Prebook Store visit, Home visit, and Online consultation | Darpan Furnishings" />
+    <meta name="Description" content="Want to shop for your home and thinking to come out or not in this COVID situation? we are enabling SAFE SHOPPING for customers like you. Check out our 3 options to shop for your home." />
+    <meta name="Keywords" content="Prebook Store visit, Home visit, and Online consultation | Darpan Furnishings" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/prebook" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/prebook/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/PrebooksFiles/images/NRI-Landing-Page-Banner-Image.jpg" />
+    <title>Prebook Store visit, Home visit, and Online consultation | Darpan Furnishings</title>
+    <link rel='shortcut icon' type='image/x-icon' href='PrebooksFiles/images/favicon.jpg' />
+    <link href="PrebooksFiles/css/bootstrap.min.css" rel="stylesheet">
+    <link href="PrebooksFiles/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="PrebooksFiles/css/style.css">
+    <link href="https://fonts.googleapis.com/css?family=Josefin+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.css">
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/js/bootstrap-datepicker.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.4.1/css/bootstrap-datepicker3.css" />
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script type="text/javascript" src="PrebooksFiles/js/Common.js"></script>
+    <style>
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+    </style>
+    <script>
+        $(document).ready(function () {
+            
+        });
+        //document.onscroll = function () {
+        //    if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+        //        document.getElementById('know-requirements-icon').style.display = 'none';
+        //    }
+        //}
+
+        function myFunction() {
+            var month = new Array();
+            month[0] = "January";
+            month[1] = "February";
+            month[2] = "March";
+            month[3] = "April";
+            month[4] = "May";
+            month[5] = "June";
+            month[6] = "July";
+            month[7] = "August";
+            month[8] = "September";
+            month[9] = "October";
+            month[10] = "November";
+            month[11] = "December";
+
+            var d = new Date();
+            var n = month[d.getMonth()];
+            $('#VisitingMonth').val(n);
+        }
+
+        //Get the button
+        //var mybutton = document.getElementById("myBtn");
+
+        // When the user scrolls down 20px from the top of the document, show the button
+        //window.onscroll = function () { scrollFunction() };
+
+        //function scrollFunction() {
+        //    if (document.body.scroll > 20 || document.documentElement.scroll > 20) {
+        //        mybutton.style.display = "block";
+        //    } else {
+        //        mybutton.style.display = "none";
+        //    }
+        //}
+
+        function formshow(type) {
+            if (type == 'STORE VISIT') {
+                $('#storevisit').show();
+                $('#prebookonlineconsultation').hide();
+                $('#prebookhomevisit').hide();
+                $('#popup').show();
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementsByName("UpdatedDate")[0].setAttribute('min', today);
+            }
+            else if (type == 'ONLINE CONSULTATION') {
+                $('#storevisit').hide();
+                $('#prebookonlineconsultation').show();
+                $('#prebookhomevisit').hide();
+                $('#popup').show();
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementsByName("UpdatedDate2")[0].setAttribute('min', today);
+            }
+            else if (type == 'HOME VISIT') {
+                $('#storevisit').hide();
+                $('#prebookonlineconsultation').hide();
+                $('#prebookhomevisit').show();
+                $('#popup').show();
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementsByName("UpdatedDate3")[0].setAttribute('min', today);
+            }
+
+            //document.body.scroll = 0;
+            //document.documentElement.scroll = 0;
+        }
+
+
+    </script>
+    <script>
+        function openModal() {
+            document.getElementById("myModal").style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById("myModal").style.display = "none";
+        }
+
+        var slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            var i;
+            var slides = document.getElementsByClassName("mySlides");
+            var dots = document.getElementsByClassName("demo");
+            var captionText = document.getElementById("caption");
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+            captionText.innerHTML = dots[slideIndex - 1].alt;
+        }
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-949554986');
+    </script>
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <section class="header">
+        <div class="container">
+            <a href="#">
+                <img src="PrebooksFiles/images/Darpan-logo.png" class="img-responsive logo-image" style="margin-top: 14px;" /></a>
+        </div>
+    </section>
+    <!--<a id="button"><i class="fas fa-chevron-up" style="font-size: 30px;margin-top: 9px;color: white;"></i></a>-->
+    <section class="banner-section">
+        <div class="container-fluid" style="margin: 0px; padding: 0px;">
+            <img src="PrebooksFiles/images/NRI-Landing-Page-Banner-Image.jpg" class="img-responsive des" style="height: auto; width: 100%; object-fit: contain;" />
+            <img src="PrebooksFiles/images/Mobile-Banner.jpg" class="img-responsive mob" style="height: auto; width: 100%; object-fit: contain;" />
+        </div>
+    </section>
+    <section class="icon-section hh1">
+        <div class="container res-text">
+            <p>Well, if you’re looking to get stunning curtains for your NEW HOME, here’s some good news.</p>
+            <h2 style="color: black; font-size: 18px; text-transform: uppercase; font-weight: 700; margin-top: 35px; line-height: 25px;">It’s EASIER than you think!
+            </h2>
+            <p>
+                Choose from...
+            </p>
+
+        </div>
+    </section>
+    <section class="hh1" style="background-color: whitesmoke; height: auto; padding-top: 20px; padding-bottom: 20px;">
+
+        <div class="container" style="padding: 20px;">
+            <a href="prebook/@(ViewBag.From != null && ViewBag.From != "" ? "?from=" + DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "")#google">
+                <div class="row">
+                    <div class="col-md-4" style="margin-bottom: 20px;">
+                        <div class="clearfix" style="text-align: center;">
+                            <button onclick="formshow('STORE VISIT');" type="text" class="pre-sv" style="background-color: #6b1c17 !important; border: 1px solid #762720; padding: 20px;">PRE-BOOK STORE VISIT</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4" style="margin-bottom: 20px;">
+                        <div class="clearfix" style="text-align: center;">
+                            <button onclick="formshow('ONLINE CONSULTATION');" type="text" class="pre-on" style="background-color: #6b1c17 !important; border: 1px solid #762720; padding: 20px;">BOOK ONLINE CONSULTATION</button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="clearfix" style="text-align: center;">
+                            <button onclick="formshow('HOME VISIT');" type="text" class="pre-on" style="background-color: #6b1c17 !important; border: 1px solid #762720; padding: 20px;">BOOK HOME VISIT</button>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+    <div class="container" style="padding: 30px;">
+        <button type="text" class="pre-sv endt-end-button" style="background-color: #6b1c17 !important; border: 1px solid #762720; padding: 15px; width: 100%;">End-to-End Curtain Styling with Installation | 12,000 Designs in 250 styles</button>
+    </div>
+
+    <div id="google"></div>
+    <section class="hh1" id="storevisit" style="display: none;">
+        <div class="container">
+            <div class="row">
+
+                <h2 style="color: black; font-size: 18px; text-transform: uppercase; font-weight: 700; margin-top: 35px; line-height: 25px; text-align: center; border: 1px solid black; padding: 5px;">PRE-BOOK STORE VISIT
+                </h2>
+                @using (Html.BeginForm("PostPrebookEnquiry", "PrebookLanding", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent", enctype = "multipart/form-data" }))
+                {
+                    <div class="col-md-12" style="margin-top: 20px; margin-bottom: 20px;">
+                        <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs" />
+                        <input type="hidden" value="PRE-BOOK STORE VISIT" name="Type" id="Type1" />
+                        <label>Name *</label>
+                        <input type="text" class="form-control" name="Name" id="Name1" placeholder="enter name" required />
+                        <label>Email *</label>
+                        <input type="text" class="form-control" name="Email" id="Email1" placeholder="enter email" required />
+                        <label>Phone *</label>
+                        <input type="text" class="form-control" name="PhoneNo" id="PhoneNo1" onkeypress="return Common.isNumberKey(event)" maxlength="10" placeholder="enter phone" />
+                        <label>Address </label>
+                        <input type="text" class="form-control" name="RegisteredMember" id="RegisteredMember1" placeholder="enter address" />
+
+                        <label>Pin Code </label>
+                        <input type="text" class="form-control" name="ZipCode" id="ZipCode1" onkeypress="return Common.isNumberKey(event)" maxlength="6" placeholder="enter Pin Code" />
+
+                        <label>What best describes your home ownership status?</label>
+                        <select name="Iam" id="Iam1" class="form-control">
+                            <option value="">select</option>
+
+                            <option value="Recently became a home owner">Recently became a home owner</option>
+                            <option value="Awaiting handover of home">Awaiting handover of home</option>
+                            <option value="Already own a home">Already own a home</option>
+
+                        </select>
+                        <label>What type of curtains are you looking to get?</label>
+                        <select name="Country" id="Country1" class="form-control">
+                            <option value="">select</option>
+
+                            <option value="Textured Curtains">Textured Curtains</option>
+                            <option value="Floral Curtains">Floral Curtains</option>
+                            <option value="Kids Curtains">Kids Curtains</option>
+                            <option value="Sheer Curtains">Sheer Curtains</option>
+                            <option value="Blackout Curtains">Blackout Curtains</option>
+                            <option value="Pattern Curtains">Pattern Curtains </option>
+
+                        </select>
+                        <label>What spaces of your home need curtains?</label>
+                        <select name="FriendName" id="FriendName1" class="form-control">
+                            <option value="">select</option>
+
+                            <option value="Entire Home">Entire Home </option>
+                            <option value="Living Room">Living Room</option>
+                            <option value="Bed Room">Bed Room</option>
+                            <option value="Kids Room">Kids Room</option>
+                            <option value="Home Theatre">Home Theatre </option>
+                            @*<option value="Kitchen">Kitchen</option>*@
+                        </select>
+                        @* <label>
+                    Would you mind sharing some pics/videos of areas
+                    of your home that you are looking to style?
+                </label>
+                <input type="file" name="file1" id="FriendEmail1" class="form-control" accept="video/*, audio/*" placeholder="upload video" />
+                <div class="clearfix" style="color:black;font-size:16px;font-weight:700;margin-top:10px;margin-bottom:10px;line-height:25px;"><span style="color:#f00">Note:</span> Above browse option will allow Video & Audio files.</div>
+                <input type="file" name="file2" id="FriendPhone1" class="form-control" placeholder="upload image" />
+                <div class="clearfix" style="color:black;font-size:16px;font-weight:700;margin-top:10px;margin-bottom:10px;line-height:25px;"><span style="color:#f00">Note:</span> Above browse option will allow extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b> Images.</div>
+                <span id="Aspanfile1" style="color:#f00"></span>*@
+                        @*<label>Share Measurements</label>
+                <input type="text" name="FriendFrom" id="FriendFrom1" class="form-control" placeholder="share measurements" />*@
+                        <label>Which store would you like to visit?</label>
+                        <select name="FriendVisitingMonth" id="FriendVisitingMonth1" class="form-control">
+                            <option value="">select</option>
+                            <option value="ABIDS">ABIDS</option>
+                            <option value="Banjara Hills">Banjara Hills</option>
+                            <option value="Chandanagar">Chandanagar</option>
+                            <option value="Gachibowli">Gachibowli</option>
+                            <option value="Jubilee Hills">Jubilee Hills</option>
+                            <option value=" Secunderabad"> Secunderabad (Tellapur)</option>
+
+                        </select>
+                        <label class="control-label" for="date">
+                            What would be a better day& time for
+                    STORE VISIT?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                            <input type="date" class="form-control minDateToday" id="UpdatedDate1" name="UpdatedDate" placeholder="MM/DD/YYY" />
+                        </div>
+
+                        <br>
+                        <input class="form-control" id="MyNewHomes1" name="MyNewHomes" placeholder="time slots" type="text" />
+
+                        <br>
+                        <div id="load" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <div id="submitbtn">
+                            <button type="submit" name="submit" class="pre-vs-btn" onclick="return ValidateForm();">SUBMIT</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    <section class="hh1" id="prebookonlineconsultation" style="margin-bottom: 20px; display: none;">
+        <div class="container">
+
+
+            <div class="row">
+                @using (Html.BeginForm("PostPrebookEnquiry", "PrebookLanding", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs2" />
+                    <input type="hidden" value="BOOK ONLINE CONSULTATION" name="Type" id="Type2" />
+                    <div class="col-md-12">
+
+                        <h2 style="color: black; font-size: 18px; text-transform: uppercase; font-weight: 700; margin-top: 35px; line-height: 25px; text-align: center; border: 1px solid black; padding: 5px;">BOOK ONLINE CONSULTATION
+                        </h2>
+                        <p>
+                            We can understand your concern as to why you would
+                            want to limit your time out of home. Exactly why,
+                            the ONLINE CONSULTATION will help you out.
+                            Please ensure you have a decent broadband speed to
+                            make the most of the online consultations.
+                        </p>
+                        <label>Name *</label>
+                        <input type="text" class="form-control" name="Name" id="Name2" placeholder="enter name" required />
+                        <label>Email *</label>
+                        <input type="text" class="form-control" name="Email" id="Email2" placeholder="enter email" required />
+                        <label>Phone *</label>
+                        <input type="text" class="form-control" name="PhoneNo" id="PhoneNo2" onkeypress="return Common.isNumberKey(event)" maxlength="10" placeholder="enter phone" required />
+                        <label>Address </label>
+                        <input type="text" class="form-control" name="RegisteredMember" id="RegisteredMember2" placeholder="enter address" />
+
+                        <label>Pin Code </label>
+                        <input type="text" class="form-control" name="ZipCode" id="ZipCode2" onkeypress="return Common.isNumberKey(event)" maxlength="6" placeholder="enter Pin Code" />
+
+                        <label>What best describes your home ownership status?</label>
+                        <select name="Iam" id="Iam2" class="form-control">
+                            <option value="">select</option>
+                            <option value="Recently became a home owner">Recently became a home owner</option>
+                            <option value="Awaiting handover of home">Awaiting handover of home</option>
+                            <option value="Already own a home">Already own a home</option>
+
+                        </select>
+                        <label>What type of curtains are you looking to get?</label>
+                        <select name="Country" id="Country2" class="form-control">
+                            <option value="disabled">select</option>
+
+                            <option value="Textured Curtains">Textured Curtains</option>
+                            <option value="Floral Curtains">Floral Curtains</option>
+                            <option value="Kids Curtains">Kids Curtains</option>
+                            <option value="Sheer Curtains">Sheer Curtains</option>
+                            <option value="Blackout Curtains">Blackout Curtains</option>
+                            <option value="Pattern Curtains">Pattern Curtains</option>
+
+                        </select>
+                        <label>What spaces of your home need curtains? </label>
+
+                        <select name="FriendName" id="FriendName2" class="form-control">
+                            <option value="">select</option>
+                            <option value="Entire Home">Entire Home </option>
+                            <option value="Living Room">Living Room</option>
+                            <option value="Bed Room">Bed Room</option>
+                            <option value="Kids Room">Kids Room</option>
+                            @*<option value="Kitchen">Kitchen </option>*@
+                            <option value="Home Theatre">Home Theatre</option>
+
+                        </select>
+                        @*<label>
+                            Would you mind sharing some pics/videos of areas
+                            of your home that you are looking to style?
+                        </label>
+                        <input type="file" name="file1" id="FriendEmail2" class="form-control" placeholder="upload video" accept="video/*, audio/*" />
+                        <div class="clearfix" style="color:black;font-size:16px;font-weight:700;margin-top:10px;margin-bottom:10px;line-height:25px;"><span style="color:#f00">Note:</span> Above browse option will allow Video & Audio files.</div>
+                        <input type="file" name="file2" id="FriendPhone2" class="form-control" placeholder="upload image" />
+                        <div class="clearfix" style="color:black;font-size:16px;font-weight:700;margin-top:10px;margin-bottom:10px;line-height:25px;"><span style="color:#f00">Note:</span> Above browse option will allow extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b> Images.</div>
+                        <span id="Aspanfile2" style="color:#f00"></span>*@
+                        @*<label>Share Measurements</label>
+                        <input type="text" name="FriendFrom" id="FriendFrom2" class="form-control" placeholder="share measurements" required />*@
+
+                        <label class="control-label" for="date">
+                            What would be a better day & time for ONLINE CONSULTATION?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                        <input type="date" class="form-control minDateToday" id="UpdatedDate2" name="UpdatedDate2" placeholder="MM/DD/YYY" />
+                            </div>
+                        <br>
+                        <input class="form-control" id="MyNewHomes2" name="MyNewHomes" placeholder="time slots" type="text" />
+
+                        <br>
+                        <label>Preferred mode of Online Consultation </label>
+                        <div style="padding-bottom:10px;">
+                        <select name="Field1" id="Field1" class="form-control">
+                            <option value="">select</option>
+                            <option value="Zoom (recommended)">Zoom (recommended) </option>
+                            <option value="WhatsApp Video Call">WhatsApp Video Call</option>
+
+                        </select>
+</div>
+                        <div id="load2" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <div id="submitbtn2">
+                            <button type="submit" name="submit" class="pre-vs-btn" onclick="return ValidateForm2();">SUBMIT</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    <section class="hh1" id="prebookhomevisit" style="display: none;">
+        <div class="container">
+            <div class="row">
+
+                <h2 style="color: black; font-size: 18px; text-transform: uppercase; font-weight: 700; margin-top: 35px; line-height: 25px; text-align: center; border: 1px solid black; padding: 5px;">BOOK HOME VISIT
+                </h2>
+                <p>
+                    You want to shop for your home and want
+                    it to happen right at your home. We have it covered.
+                    We are herewith offering you a provision to pre-schedule
+                    a HOME VISIT, per your comfort. Upon receiving the
+                    filled in form an executive will visit your home
+                    on the day and time as pre-selected by you.
+
+                </p>
+                @using (Html.BeginForm("PostPrebookEnquiry", "PrebookLanding", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs3" />
+                    <input type="hidden" value="BOOK HOME VISIT" name="Type" id="Type3" />
+                    <div class="col-md-12" style="margin-top: 20px; margin-bottom: 20px;">
+                        <label>Name *</label>
+                        <input type="text" class="form-control" name="Name" id="Name3" placeholder="enter name" required />
+                        <label>Email *</label>
+                        <input type="text" class="form-control" name="Email" id="Email3" placeholder="enter email" required />
+                        <label>Phone *</label>
+                        <input type="text" class="form-control" name="PhoneNo" id="PhoneNo3" onkeypress="return Common.isNumberKey(event)" maxlength="10" placeholder="enter phone" required />
+                        <label>Address *</label>
+                        <input type="text" class="form-control" name="RegisteredMember" id="RegisteredMember3" placeholder="enter address" required />
+
+                        <label>Pin Code *</label>
+                        <input type="text" class="form-control" name="ZipCode" id="ZipCode3" onkeypress="return Common.isNumberKey(event)" maxlength="6" placeholder="enter Pin Code" required />
+
+                        <label>What best describes your home ownership status?</label>
+                        <select name="Iam" id="Iam3" class="form-control">
+                            <option value="">select</option>
+
+                            <option value="Awaiting handover of home">Awaiting handover of home</option>
+                            <option value="Recently became a home owner">Recently became a home owner</option>
+                            <option value="Already own a home">Already own a home</option>
+
+                        </select>
+                        <label>What type of curtains are you looking to get?</label>
+                        <select name="Country" id="Country3" class="form-control">
+                            <option value="">select</option>
+
+                            <option value="Textured Curtains">Textured Curtains</option>
+                            <option value="Floral Curtains">Floral Curtains</option>
+                            <option value="Kids Curtains">Kids Curtains</option>
+                            <option value="Sheer Curtains">Sheer Curtains</option>
+                            <option value="Blackout Curtains">Blackout Curtains</option>
+                            <option value="Pattern Curtains">Pattern Curtains </option>
+
+                        </select>
+                        <label>What spaces of your home require curtains? </label>
+                        <select name="FriendName" id="FriendName3" class="form-control">
+                            <option value="">select</option>
+                            <option value="Entire Home">Entire Home </option>
+                            <option value="Living Room">Living Room</option>
+                            <option value="Bed Room">Bed Room</option>
+                            <option value="Kids Room">Kids Room</option>
+                            <option value="Home Theatre">Home Theatre </option>
+                            @*<option value="Kitchen">Kitchen</option>*@
+
+                        </select>
+                        @*<label>
+                            Would you mind sharing some pics/videos of areas
+                            of your home that you are looking to style?
+                        </label>
+                        <input type="file" name="file1" id="FriendEmail3" class="form-control" placeholder="upload video" accept="video/*, audio/*" />
+                        <div class="clearfix" style="color:black;font-size:16px;font-weight:700;margin-top:10px;margin-bottom:10px;line-height:25px;"><span style="color:#f00">Note:</span> Above browse option will allow Video & Audio files.</div>
+                        <input type="file" name="file2" id="FriendPhone3" class="form-control" placeholder="upload image" />
+                        <div class="clearfix" style="color:black;font-size:16px;font-weight:700;margin-top:10px;margin-bottom:10px;line-height:25px;"><span style="color:#f00">Note:</span> Above browse option will allow extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b> Images.</div>
+                        <span id="Aspanfile3" style="color:#f00"></span>*@
+                        @*<label>Share Measurements</label>
+                        <input type="text" name="FriendFrom" id="FriendFrom3" class="form-control" placeholder="share measurements" required />*@
+
+                        <label class="control-label" for="date">
+                            What would be a better day& time for
+                            HOME VISIT?
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                        <input type="date" class="form-control minDateToday" id="UpdatedDate3" name="UpdatedDate3" placeholder="MM/DD/YYY" />
+                            </div>
+                        <br>
+                        <input class="form-control" id="MyNewHomes3" name="MyNewHomes" placeholder="time slots" type="text" />
+                        <br>
+                        <div id="load3" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <div id="submitbtn3">
+                            <button type="submit" name="submit" class="pre-vs-btn" onclick="return ValidateForm3();">SUBMIT</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+
+    <div id="" class="hover-shadow cursor" style="text-align: center; margin-bottom: 35px;">
+        <div class="row" style="padding-bottom: 10px;">
+            <div class="col-md-6">
+                <h2 style="color: black; font-size: 18px; text-transform: uppercase; font-weight: 700; margin-top: 35px; line-height: 25px; text-align: center;">
+                    <a href="PrebooksFiles/PDFDocuments/Darpan-Measuring-for-Curtains-Guide.pdf" target="_blank">Measure For Curtains: Instructions
+                    </a>
+                </h2>
+            </div>
+            <div class="col-md-6">
+                <h2 style="color: black; font-size: 18px; text-transform: uppercase; font-weight: 700; margin-top: 35px; line-height: 25px; text-align: center;">
+                    <a href="PrebooksFiles/PDFDocuments/Darpan_Measuring-For-Blinds-Guide.pdf" target="_blank">Measure For Blinds: Instructions
+                    </a>
+                </h2>
+            </div>
+        </div>
+        <a onclick="openModal();currentSlide(1)" style="color: #762720; font-size: 20px; font-weight: 700; margin-top: 35px; /*! margin-bottom: 35px; */ line-height: 25px; /*! text-decoration: underline; */"><u>Click to view Safety Precautions our Store Personnel, Drivers & Executives follow.</u></a>
+    </div>
+
+    <section class="copyright" style="margin-bottom: 70px;">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12" style="padding: 18px; color: white; text-align: center;">
+                    <p style="margin-top: 15px">© 2020 Darpan Furnishings. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <br>
+    <br>
+    <br>
+    <section class="hh1 footer">
+        <div class="container">
+            <div class="row">
+                <p class="ps">
+                    PS:
+                    Keeping in view the CoViD19 situation, sanitization and social
+                    distancing measures are in place to at all of Darpan’s six stores.
+                    That’s not all, all Darpan personnel, right from the driver dispatching
+                    material to homes to the designers offering design advisory,
+                    every Associate at Darpan has been sensitized and trained to make
+                    it a safe shopping experience for you.
+                </p>
+            </div>
+        </div>
+    </section>
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close cursor" onclick="closeModal()">
+                <img src="PrebooksFiles/images/close3.png" /></span>
+
+            <div class="mySlides">
+                <div class="numbertext">1 / 3</div>
+                <img src="PrebooksFiles/images/Safety-precautions-by-Executives during site visit-min.jpg" style="width: 100%" />
+            </div>
+
+            <div class="mySlides">
+                <div class="numbertext">2 / 3</div>
+                <img src="PrebooksFiles/images/Safety-precautions-by-Drivers during site visit-min.jpg" style="width: 100%" />
+            </div>
+
+            <div class="mySlides">
+                <div class="numbertext">3 / 3</div>
+                <img src="PrebooksFiles/images/Darpan_-Safety precautions by store personell at Store-min.jpg" style="width: 100%" />
+            </div>
+
+            <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+            <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+    <script type="text/javascript">
+
+
+
+        function ValidateForm() {
+            if ($('#Name1').val() == '') { alert('Please enter your Name.'); $('#Name1').focus(); return false; }
+            if ($('#Email1').val() == '') { alert('Please enter your Email id.'); $('#Email1').focus(); return false; }
+            if (!Common.CheckEmail($('#Email1').val())) { alert('Please enter a valid Email id.'); $('#Email1').focus(); return false; }
+            if ($('#PhoneNo1').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo1').focus(); return false; }
+            var str = $('#PhoneNo1').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo1').focus(); return false; }
+            var ph = $('#PhoneNo1').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo1').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            //if ($('#RegisteredMember1').val() == '') { alert('Please enter Address.'); $('#RegisteredMember1').focus(); return false; }
+
+            //if ($('#ZipCode1').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode1').focus(); return false; }
+
+            //if ($('#FriendEmail1').val() == '') { alert('Please Upload Video.'); $('#FriendEmail1').focus(); return false; }
+
+            //if ($('#FriendPhone1').val() == '') { alert('Please Upload Image.'); $('#FriendPhone1').focus(); return false; }
+            //if ($('#FriendPhone1').val() != '') {
+            //    if (!Common.isImage($('#FriendPhone1').val())) { $('#Aspanfile1').html('Sorry image is invalid. Only allowed extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b>.'); $('#FriendPhone1').focus(); return false; } else { $('#Aspanfile1').html(''); $('#Aspanfile1').focus().removeClass("red-border"); }
+            //}
+            //if ($('#FriendFrom1').val() == '') { alert('share measurements.'); $('#FriendFrom1').focus(); return false; }
+
+            if ($('#UpdatedDate1').val() == '') { alert('Date is Required.'); $('#UpdatedDate1').focus(); return false; }
+
+            //if ($('#UpdatedDate1').val() != '') {
+            //    var today = new Date();
+            //    var inputDate = new Date($('#UpdatedDate1').val());
+            //    if (inputDate < today) {
+            //        alert('Enquiry Date should be future or equal To Today Date.');
+            //        return false;
+            //    }
+            //}
+
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            //if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+            //    $('#spandonorsCaptcha').html('');
+            //    if ($('#txtCUcaptcha').val() != '') {
+            //        var str = Common.GetCaptcha();
+            //        if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+            //    }
+            //}
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+
+            //
+
+            return true;
+        }
+        function ValidateForm2() {
+            if ($('#Name2').val() == '') { alert('Please enter your Name.'); $('#Name2').focus(); return false; }
+            if ($('#Email2').val() == '') { alert('Please enter your Email id.'); $('#Email2').focus(); return false; }
+            if (!Common.CheckEmail($('#Email2').val())) { alert('Please enter a valid Email id.'); $('#Email2').focus(); return false; }
+            if ($('#PhoneNo2').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo2').focus(); return false; }
+            var str = $('#PhoneNo2').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo2').focus(); return false; }
+            var ph = $('#PhoneNo2').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo2').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            //if ($('#RegisteredMember2').val() == '') { alert('Please enter Address.'); $('#RegisteredMember2').focus(); return false; }
+
+            //if ($('#ZipCode2').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode2').focus(); return false; }
+
+            //if ($('#FriendEmail2').val() == '') { alert('Please Upload Video.'); $('#FriendEmail2').focus(); return false; }
+            //if ($('#FriendPhone2').val() == '') { alert('Please Upload Image.'); $('#FriendPhone2').focus(); return false; }
+            //if (!Common.isImage($('#FriendPhone2').val())) { $('#Aspanfile2').html('Sorry image is invalid. Only allowed extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b>.'); $('#FriendPhone2').focus(); return false; } else { $('#Aspanfile2').html(''); $('#Aspanfile2').focus().removeClass("red-border"); }
+            //if ($('#FriendFrom2').val() == '') { alert('share measurements.'); $('#FriendFrom2').focus(); return false; }
+
+            if ($('#UpdatedDate2').val() == '') { alert('Date is Required.'); $('#UpdatedDate2').focus(); return false; }
+
+            //if ($('#UpdatedDate2').val() != '') {
+            //    var today = new Date();
+            //    var inputDate = new Date($('#UpdatedDate2').val());
+            //    if (inputDate < today) {
+            //        alert('Enquiry Date should be future or equal To Today Date.');
+            //        return false;
+            //    }
+            //}
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            //if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+            //    $('#spandonorsCaptcha').html('');
+            //    if ($('#txtCUcaptcha').val() != '') {
+            //        var str = Common.GetCaptcha();
+            //        if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+            //    }
+            //}
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load2').show();
+            $('#submitbtn2').hide();
+
+            //
+
+            return true;
+        }
+        function ValidateForm3() {
+            if ($('#Name3').val() == '') { alert('Please enter your Name.'); $('#Name3').focus(); return false; }
+            if ($('#Email3').val() == '') { alert('Please enter your Email id.'); $('#Email3').focus(); return false; }
+            if (!Common.CheckEmail($('#Email3').val())) { alert('Please enter a valid Email id.'); $('#Email3').focus(); return false; }
+            if ($('#PhoneNo3').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo3').focus(); return false; }
+            var str = $('#PhoneNo3').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo3').focus(); return false; }
+            var ph = $('#PhoneNo3').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo3').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            if ($('#RegisteredMember3').val() == '') { alert('Please enter Address.'); $('#RegisteredMember3').focus(); return false; }
+
+            if ($('#ZipCode3').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode3').focus(); return false; }
+
+            //if ($('#FriendEmail3').val() == '') { alert('Please Upload Video.'); $('#FriendEmail3').focus(); return false; }
+            //if ($('#FriendPhone3').val() == '') { alert('Please Upload Image.'); $('#FriendPhone3').focus(); return false; }
+            //if (!Common.isImage($('#FriendPhone3').val())) { $('#Aspanfile3').html('Sorry image is invalid. Only allowed extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b>.'); $('#FriendPhone3').focus(); return false; } else { $('#Aspanfile3').html(''); $('#Aspanfile3').focus().removeClass("red-border"); }
+            //if ($('#FriendFrom3').val() == '') { alert('share measurements.'); $('#FriendFrom3').focus(); return false; }
+
+            if ($('#UpdatedDate3').val() == '') { alert('Date is Required.'); $('#UpdatedDate3').focus(); return false; }
+
+            //if ($('#UpdatedDate3').val() != '') {
+            //    var today = new Date();
+            //    var inputDate = new Date($('#UpdatedDate3').val());
+            //    if (inputDate < today) {
+            //        alert('Enquiry Date should be future or equal To Today Date.');
+            //        return false;
+            //    }
+            //}
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            //if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+            //    $('#spandonorsCaptcha').html('');
+            //    if ($('#txtCUcaptcha').val() != '') {
+            //        var str = Common.GetCaptcha();
+            //        if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+            //    }
+            //}
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load3').show();
+            $('#submitbtn3').hide();
+
+            //
+
+            return true;
+        }
+
+        function CreloadCaptchadonor() {
+            document.getElementById('Donationcaptcha').src = document.getElementById('Donationcaptcha').src + '/';
+        }
+
+        $(function () {
+            myFunction();
+        });
+
+        //$("#FriendEmail1").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail2").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail3").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail1").on("change", function () {
+        //    var file = this.files[0];
+
+        //    if (file) {
+        //        var mbSize = file.size / 1024 / 1024;
+        //        var fileIsMp4 = (file.type === "video/mp4");
+
+        //        if (mbSize > 1 || !fileIsMp4) {
+        //            // do your rejection code
+        //        }
+        //        else {
+        //            // do your success code
+        //        }
+        //    }
+        //})
+
+    </script>
+
+    <script type="text/javascript" src="bedding-solution/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+
+</body>
+</html>

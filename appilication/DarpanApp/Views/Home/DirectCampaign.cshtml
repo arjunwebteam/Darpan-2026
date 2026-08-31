@@ -1,9 +1,9 @@
-﻿@{
+﻿@{         
     List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
     DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
     DarpanApp.Entities.InnerPages objInnerPagesCampaignBanner = new DarpanApp.Entities.InnerPages();
     DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
-
+ 
     int status = 0;
     lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
 
@@ -11,9 +11,9 @@
     {
         objInnerPagesCampaignBanner = lstInnerPages.Find(x => x.Heading == "Direct Campaign Banner Section");
         objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "Direct Campaign Content Section");
+       
 
-
-    }
+    }    
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -777,13 +777,13 @@
         </div>
     </div>
     @*<div class="container">
-            <div class="bor-btm">
-                <div class="clearfix row mobile-hide" style="text-align:center;">
-                    <img src="DirectCampaignFiles/img/NRI-LP.jpg" width="1000" />
+        <div class="bor-btm">
+            <div class="clearfix row mobile-hide" style="text-align:center;">
+                <img src="DirectCampaignFiles/img/NRI-LP.jpg" width="1000" />
 
-                </div>
             </div>
-        </div>*@
+        </div>
+    </div>*@
 
     <div class="container">
         <div class="bor-btm">
@@ -828,7 +828,6 @@
             max-width: 100%;
             padding-bottom: 20px;
         }
-
         .mobile-banner img.img-fluid {
             max-width: 100%;
         }

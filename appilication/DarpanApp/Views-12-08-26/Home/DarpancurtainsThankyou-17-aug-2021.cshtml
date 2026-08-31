@@ -1,0 +1,1396 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesBannerSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesOfferImages = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Content Section");
+        objInnerPagesBannerSection = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Banner Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Scrolling Section");
+        objInnerPagesOfferImages = lstInnerPages.Find(x => x.Heading == "BeddingSolutions Offer Images");
+
+    }
+}
+<!DOCTYPE html>
+	<html lang="en">
+		<head>
+             <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{  
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];        
+    }
+			<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+			 <base href="@(baseurl)" />
+    <meta property="og:title" content="Get 20% Off on Curtain Fabrics - Book Home Visit, Online Consultation" />
+    <meta name="Description" content="Shop stunning curtains for the comfort of your Home by Booking Home Visit or Online Consultation. Avail 20% off at Darpan Furnishings." />
+    <meta name="Keywords" content="Shop stunning curtains for the comfort of your Home by Booking Home Visit or Online Consultation. Avail 20% off at Darpan Furnishings." />
+    <title>Get 20% Off on Curtain Fabrics - Book Home Visit, Online Consultation</title>
+			<meta name="author" content="SPD: nri.darpanfurnishings.com/prebook" />
+		   <link rel='shortcut icon' type='image/x-icon' href='Darpan-curtains/images/favicon.png'/>
+			<link href="Darpan-curtains/css/bootstrap.min.css" rel="stylesheet" />
+			<link href="Darpan-curtains/css/font-awesome.min.css" rel="stylesheet" />
+			<link rel="stylesheet" href="Darpan-curtains/css/style.css" />
+	
+			<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+		    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+			<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.0/css/bootstrap.min.css" />
+			<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+			
+			 <script type="text/javascript" src="bedding-solution/js/Common.js"></script>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+
+        function myFunction() {
+            var month = new Array();
+            month[0] = "January";
+            month[1] = "February";
+            month[2] = "March";
+            month[3] = "April";
+            month[4] = "May";
+            month[5] = "June";
+            month[6] = "July";
+            month[7] = "August";
+            month[8] = "September";
+            month[9] = "October";
+            month[10] = "November";
+            month[11] = "December";
+
+            var d = new Date();
+            var n = month[d.getMonth()];
+            $('#VisitingMonth').val(n);
+
+        }
+
+        function formshow(type) {
+            if (type == 'STORE VISIT') {
+                //$('#storevisit').show();
+                //$('#prebookonlineconsultation').hide();
+                //$('#prebookhomevisit').hide();
+                //$('#popup').show();
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementsByName("UpdatedDate")[0].setAttribute('min', today);
+            }
+            else if (type == 'ONLINE CONSULTATION') {
+                //$('#storevisit').hide();
+                //$('#prebookonlineconsultation').show();
+                //$('#prebookhomevisit').hide();
+                //$('#popup').show();
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementsByName("UpdatedDate2")[0].setAttribute('min', today);
+            }
+            else if (type == 'HOME VISIT') {
+                //$('#storevisit').hide();
+                //$('#prebookonlineconsultation').hide();
+                //$('#prebookhomevisit').show();
+                //$('#popup').show();
+
+                var today = new Date().toISOString().split('T')[0];
+                document.getElementsByName("UpdatedDate3")[0].setAttribute('min', today);
+            }
+
+            //document.body.scroll = 0;
+            //document.documentElement.scroll = 0;
+        }
+
+    </script>
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-949554986');
+    </script>
+			
+  
+		</head>
+		<body>
+           <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+            height="0" width="0" style="display: none; visibility: hidden"></iframe>
+    </noscript>
+    <!-- End Google Tag Manager (noscript) -->
+            @*<div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style a2a_vertical_style1" style="left: 0px; top: 30%; line-height: 32px;">
+        <a class="a2a_button_facebook" style="clear: none;"></a>
+        <a class="a2a_button_twitter" style="clear: none;"></a>
+        <a class="a2a_button_google_plus" style="clear: none;"></a>
+        <a class="a2a_button_linkedin" style="clear: none;"></a>
+        <a class="a2a_button_whatsapp hide mobile-visible" style="clear: none;"></a>
+    </div>
+    <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>*@
+			<button onclick="topFunction()" id="myBtn" title="Go to top"><i class="fa fa-angle-up"></i></button>
+			<section class="header mobile-banner">
+				<div class="container">
+					<div class="row">
+						<nav class="navbar-dark fixed-top">
+							<div class="col-md-7">
+								<a href="index.html"><img src="Darpan-curtains/images/logo.png" class="img-responsive logo-image" alt="home experts logo" style="float:left;"></a>
+							</div>
+							<div class="col-md-5" style="margin:0px;">
+                                <a href="@baseurl@DarpanApp.BLL.Common.EncodeURL(ViewBag.Name)/curtain-fabrics-offer/acknowledgement.html@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="get-offer">Get Offer</a>
+								<a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float:right; display:none;"></a>
+							</div>
+						</nav>
+					</div>
+				</div>
+			</section>
+			<section class="header desktop-banner">
+				<nav class="navbar-dark fixed-top">
+					<div class="container">
+						<div class="row">
+							<div class="col-md-7">
+								<a href="index.html"><img src="Darpan-curtains/images/logo.png" class="img-responsive logo-image" alt="home experts logo" style="float:left;"></a>
+							</div>
+							<div class="col-md-5" style="margin:0px;">
+                                <a href="@baseurl@DarpanApp.BLL.Common.EncodeURL(ViewBag.Name)/curtain-fabrics-offer/acknowledgement.html@(ViewBag.From != null && ViewBag.From != "" ? "?from="+DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "?from=")#contact-us" class="get-offer">Get Offer</a>
+								<a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float:right;  display:none;"></a>
+							</div>
+						</div>
+					</div>
+				</nav>
+			</section>
+			<section>
+				<div class="container-fluid" style="margin:0px;padding:0px;">
+					<div id="myCarousel" class="carousel slide" data-ride="carousel">
+						<!-- Indicators 
+						<ol class="carousel-indicators">
+						  <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+						  <li data-target="#myCarousel" data-slide-to="1"></li>
+						  <li data-target="#myCarousel" data-slide-to="2"></li>
+						  <li data-target="#myCarousel" data-slide-to="3"></li>
+						</ol>-->
+						<!-- Wrapper for slides -->
+						<div class="carousel-inner">
+							<div class="item active">
+								<img src="Darpan-curtains/images/banner-des.jpg" class="img-responsive banner-lap" alt="Offer on Home Furniture" width="100%" height="auto">
+								<img src="Darpan-curtains/images/banner-mob.jpg" class="img-responsive banner-mob" alt="Offer on Home Furniture" width="100%" height="auto">
+							</div>
+							<!--<div class="item">
+								<img src="updated/Banners1/Desktop Banner 2.jpg" class="img-responsive banner-lap" alt="Living Room Furniture" width="100%" height="auto">
+								<img src="updated/Banners1/Mobile Banner 2.jpg" class="img-responsive banner-mob" alt="Living Room Furniture" width="100%" height="auto">
+							</div>
+							<div class="item">
+								<img src="updated/Banners1/Desktop Banner 3.jpg" class="img-responsive banner-lap" alt="Dining Room furniture" width="100%" height="auto">
+								<img src="updated/Banners1/Mobile Banner 3.jpg" class="img-responsive banner-mob" alt="Dining Room furniture" width="100%" height="auto">
+							</div>
+							<div class="item">
+								<img src="updated/Banners1/Desktop Banner 4.jpg" class="img-responsive banner-lap" alt="Bed Room Furniture" width="100%" height="auto">
+								<img src="updated/Banners1/Mobile Banner 4.jpg" class="img-responsive banner-mob" alt="Bed Room Furniture" width="100%" height="auto">
+							</div>-->
+						</div>
+						<!-- Left and right control
+						<a class="left carousel-control" href="#myCarousel" data-slide="prev">
+							<span class="glyphicon glyphicon-chevron-left"></span>
+							<span class="sr-only">Previous</span>
+						</a>
+						<a class="right carousel-control" href="#myCarousel" data-slide="next">
+							<span class="glyphicon glyphicon-chevron-right"></span>
+							<span class="sr-only">Next</span>
+						</a>-->
+					</div>
+				</div>
+			</section>
+			<section class="text-area" style="background-color:white;">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">
+							<!--<h3 class="heading"> DARPAN<span class="sp"> FURNISHINGS</span></h3>-->
+							<p style="margin:0px;">Pamper your home with the choicest curtains. Choose from over 250+ curtains styles across 10,000 designs and an array of colors and patterns. And, let the good things hold onto the best with high-quality aesthetic curtain rods. Avail our curtain styling services to get free home visit and quote to discuss your requirements.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+		
+			
+		
+			<section class="sub-banner">
+			<div class="container">
+			<div class="row">
+			<div class="sub-bnr-img1">
+			<img src="Darpan-curtains/images/sub-bnr-des.jpg" class="img-responsive banner-lap"/>
+				<img src="Darpan-curtains/images/sub-bnr-mob.jpg" class="img-responsive banner-mob"/>
+			</div>
+			</div>
+			</div>
+			</section>
+		
+				<section style="background-color:white;">
+		<div class="container" style="padding:35px 25px 0px 25px;text-align:center;background-color:whitesmoke;">
+		<div class="row">
+		<div class="col-md-6">
+			 <button onclick="formshow('HOME VISIT');" type="button" class="glow btn" data-toggle="modal" data-target="#exampleModal1">
+			  <span>Book Home Visit</span>
+			</button>
+
+<!-- Modal -->
+			<div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			  <div class="modal-dialog">
+				<div class="modal-content">
+				 <!-- <div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					  <span aria-hidden="true">&times;</span>
+					</button>
+				  </div>-->
+				  <div class="modal-body">
+					<!--<section class="normal-form hh" style="background-color:white;" id="online-consultation">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">-->
+						<div class="form-width">
+							<h2 class="heading">Book<span class="sp"> Home Visit</span></h2>
+								  <div class="box booking-form">
+									 @using (Html.BeginForm("PostDarpancurtainsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent", enctype = "multipart/form-data" }))
+                {
+              <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs" />
+                        <input type="hidden" value="BOOK HOME VISIT" name="Type" id="Type1" />
+										<div class="form-group">
+											<input type="text" name="Name" id="Name1" class="form-control" required />
+											<label>Name*</label>
+										</div>
+										<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="Email" id="Email1" class="form-control" required />
+													<label>Email*</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="PhoneNo" id="PhoneNo1" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control" required />
+													<label>Phone*</label>
+												</div>
+											</div>
+										</div>
+											<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="RegisteredMember" id="RegisteredMember1" class="form-control"/>
+													<label>Address</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="ZipCode" id="ZipCode1" onkeypress="return Common.isNumberKey(event)" maxlength="6" class="form-control"/>
+													<label>Pin Code</label>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<select for="" class="form-control" name="FriendName" id="Iam1">
+												<option value="disabled"></option>
+												<option value="Entire Home">Entire Home</option>
+												<option value="Living Room">Living Room</option>
+												<option value="Bed Room">Bed Room</option>
+												<option value="Kids Room">Kids Room</option>
+												<option value="Home Theatre">Home Theatre</option>
+											</select>
+											<label>What spaces of your home need curtains? </label>
+										</div>
+											<div class="form-group">
+											<input type="date" class="form-control minDateToday" id="UpdatedDate1" name="UpdatedDate3" required />
+										
+											 <label>What would be a better day & time for home visit? * </label>
+										
+										</div>
+									<div class="form-group">
+													<input type="text" id="MyNewHomes1" name="MyNewHomes" placeholder="time slots" class="form-control"/>
+													<label>Time </label>
+												</div>
+              <div id="load1" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+              <div id="submitbtn1">
+											
+										<div class="form-btn">
+											<button type="submit" class="submit-btn" name="submit3" onclick="return ValidateForm();">Submit</button>
+										</div>
+                  </div>
+                }
+								</div>
+								</div>
+						<!--</div>
+					
+					</div>
+				</div>
+			</section>-->
+				  </div>
+				  <div class="modal-footer" style="text-align: center !important;margin-left: auto;margin-right: auto;">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+					<!--<button type="button" class="btn btn-primary">Save changes</button>-->
+				  </div>
+				</div>
+			  </div>
+			</div>
+		</div>
+		<div class="col-md-6">
+			 <button onclick="formshow('ONLINE CONSULTATION');" type="button" class="glow btn" data-toggle="modal" data-target="#exampleModal2">
+			  <span>Book Online Consultation</span>
+			</button>
+
+<!-- Modal -->
+			<div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			  <div class="modal-dialog">
+				<div class="modal-content">
+				 <!-- <div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					  <span aria-hidden="true">&times;</span>
+					</button>
+				  </div>-->
+				  <div class="modal-body">
+					<!--<section class="normal-form hh" style="background-color:white;" id="online-consultation">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">-->
+						<div class="form-width">
+							<h2 class="heading">Book<span class="sp"> Online Consultation</span></h2>
+								<div class="box booking-form">
+									 @using (Html.BeginForm("PostDarpancurtainsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs2" />
+                    <input type="hidden" value="BOOK ONLINE CONSULTATION" name="Type" id="Type2" />
+										<div class="form-group">
+											<input type="text" name="Name" id="Name2" class="form-control" required />
+											<label>Name*</label>
+										</div>
+										<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="Email" id="Email2" class="form-control" required />
+													<label>Email*</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="PhoneNo" id="PhoneNo2" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control" required />
+													<label>Phone*</label>
+												</div>
+											</div>
+										</div>
+											<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="RegisteredMember" id="RegisteredMember2" class="form-control"/>
+													<label>Address</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="ZipCode" id="ZipCode2" onkeypress="return Common.isNumberKey(event)" maxlength="6" class="form-control" />
+													<label>Pin Code</label>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<select for="" class="form-control" name="FriendName" id="FriendName2">
+												<option value="disabled"></option>
+												<option value="Entire Home">Entire Home</option>
+												<option value="Living Room">Living Room</option>
+												<option value="Bed Room">Bed Room</option>
+												<option value="Kids Room">Kids Room</option>
+												<option value="Home Theatre">Home Theatre</option>
+											</select>
+											<label>What spaces of your home need curtains? </label>
+										</div>
+											<div class="form-group">
+											<input type="date" class="form-control minDateToday" id="UpdatedDate2" name="UpdatedDate2" required />
+										
+											 <label>What would be a better day & time for online consultation? * </label>
+										
+										</div>
+									<div class="form-group">
+													<input type="text" id="MyNewHomes2" name="MyNewHomes" class="form-control" />
+													<label>Time </label>
+												</div>
+											<div class="form-group">
+											<select for="" class="form-control" name="Field1" id="Field1">
+												<option value="disabled"></option>
+												<option value="Zoom (recommended) ">Zoom (recommended) </option>
+												<option value="WhatsApp Video Call">WhatsApp Video Call</option>
+											</select>
+											<label>Preferred mode of Online Consultation</label>
+										</div>
+               <div id="load2" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+              <div id="submitbtn2">
+										<div class="form-btn">
+											<button type="submit" class="submit-btn" name="submit1" onclick="return ValidateForm2();">Submit</button>
+										</div>
+                  </div>
+                }
+								</div>
+								</div>
+						<!--</div>
+					
+					</div>
+				</div>
+			</section>-->
+				  </div>
+				  <div class="modal-footer" style="text-align: center !important;margin-left: auto;margin-right: auto;">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+					<!--<button type="button" class="btn btn-primary">Save changes</button>-->
+				  </div>
+				</div>
+			  </div>
+			</div>
+		</div>
+		</div>
+		</div>
+	
+		</section>
+			
+		<section class="slider-images slider-desktop">
+				<div class="container">
+				<h3 class="heading"> EXCLUSIVE<span class="sp">  RANGE OF CURTAINS</span></h3>
+					<div class="row">
+					
+					<div class="col-md-3 slider-style">
+					<!--<img src="updated/Banners/product1.png" class="img-responsive product-img"/>
+					<h4 style="text-align:center;"><b>SOFA SET</b></h4>-->
+						<!--<h4 style="color:#cd1b67;">Trending Sofa Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<!--<i class="fa fa-line-chart" style="color:#cd1b67;float:right"></i>-->
+						<div class="container-fluid" style="margin:0px;padding:0px;">
+							<div id="myCarousel1" class="carousel slide" data-ride="carousel">
+								<!-- Indicators 
+								<ol class="carousel-indicators">
+								  <li data-target="#myCarousel1" data-slide-to="0" class="active"></li>
+								  <li data-target="#myCarousel1" data-slide-to="1"></li>
+								  <li data-target="#myCarousel1" data-slide-to="2"></li>
+								  <li data-target="#myCarousel1" data-slide-to="3"></li>
+								  <li data-target="#myCarousel1" data-slide-to="4"></li>
+								  <li data-target="#myCarousel1" data-slide-to="5"></li>
+								</ol>-->
+								<!-- Wrapper for slides -->
+								<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto"/>
+									<!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/floral4.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto"/>
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto"/>
+								</div>
+							
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/floral5.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto"/>
+								</div>
+							
+								
+							</div>
+
+								<!-- Left and right control-->
+									<a class="left carousel-control" href="#myCarousel1" data-slide="prev">
+										<span class="glyphicon glyphicon-chevron-left"></span>
+										<span class="sr-only">Previous</span>
+									</a>
+									<a class="right carousel-control" href="#myCarousel1" data-slide="next">
+										<span class="glyphicon glyphicon-chevron-right"></span>
+										<span class="sr-only">Next</span>
+									</a>
+							</div>
+							<h4 class="head-style">Textured & Floral Curtains</h4>
+						</div>
+					</div>
+				<div class="col-md-3 slider-style">
+						<!--<h4 style="color:#cd1b67;">Trending Dining Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<div id="myCarousel2" class="carousel slide" data-ride="carousel">
+								<!-- Indicators 
+								<ol class="carousel-indicators">
+								<li data-target="#myCarousel2" data-slide-to="0" class="active"></li>
+								<li data-target="#myCarousel2" data-slide-to="1"></li>
+								<li data-target="#myCarousel2" data-slide-to="2"></li>
+								<li data-target="#myCarousel2" data-slide-to="3"></li>
+								</ol>-->
+								<!-- Wrapper for slides -->
+							<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Kids Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Kids Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Kids Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								
+							</div>
+							<!-- Left and right control-->
+							<a class="left carousel-control" href="#myCarousel2" data-slide="prev">
+								<span class="glyphicon glyphicon-chevron-left"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+							<a class="right carousel-control" href="#myCarousel2" data-slide="next">
+								<span class="glyphicon glyphicon-chevron-right"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+						<h4 class="head-style">Kids Curtains</h4>
+					</div>
+					<div class="col-md-3 slider-style">
+						<!--<h4 style="color:#cd1b67;">Trending Bed Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<div id="myCarousel3" class="carousel slide" data-ride="carousel">
+								<!-- Indicators 
+								<ol class="carousel-indicators">
+								  <li data-target="#myCarousel3" data-slide-to="0" class="active"></li>
+								  <li data-target="#myCarousel3" data-slide-to="1"></li>
+								  <li data-target="#myCarousel3" data-slide-to="2"></li>
+								  <li data-target="#myCarousel3" data-slide-to="3"></li>
+								</ol>-->
+								<!-- Wrapper for slides -->
+							<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								
+							</div>
+							<!-- Left and right control-->
+							<a class="left carousel-control" href="#myCarousel3" data-slide="prev">
+								<span class="glyphicon glyphicon-chevron-left"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+							<a class="right carousel-control" href="#myCarousel3" data-slide="next">
+								<span class="glyphicon glyphicon-chevron-right"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+						<h4 class="head-style">Sheer Curtains</h4>
+					</div>
+				
+					<div class="col-md-3 slider-style">
+						<!--<h4 style="color:#cd1b67;">Trending Bed Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<div id="myCarousel5" class="carousel slide" data-ride="carousel">
+									<!-- Indicators 
+									<ol class="carousel-indicators">
+									<li data-target="#myCarousel4" data-slide-to="0" class="active"></li>
+									<li data-target="#myCarousel4" data-slide-to="1"></li>
+									<li data-target="#myCarousel4" data-slide-to="2"></li>
+									<li data-target="#myCarousel4" data-slide-to="3"></li>
+									</ol>-->
+									<!-- Wrapper for slides -->
+							<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Beds Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+									<img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+									<img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+							
+							</div>
+							<!-- Left and right control-->
+							<a class="left carousel-control" href="#myCarousel5" data-slide="prev">
+								<span class="glyphicon glyphicon-chevron-left"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+							<a class="right carousel-control" href="#myCarousel5" data-slide="next">
+								<span class="glyphicon glyphicon-chevron-right"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+						<h4 class="head-style">Blackout Curtains</h4>
+					</div>
+				</div>
+				</div>
+			</section>
+			<section class="slider-images slider-mobile">
+				<div class="container">
+				<h3 class="heading"> EXCLUSIVE<span class="sp">  RANGE OF CURTAINS</span></h3>
+					<div class="row">
+					
+					<div class="col-md-3 slider-style">
+					<!--<img src="updated/Banners/product1.png" class="img-responsive product-img"/>
+					<h4 style="text-align:center;"><b>SOFA SET</b></h4>-->
+						<!--<h4 style="color:#cd1b67;">Trending Sofa Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<!--<i class="fa fa-line-chart" style="color:#cd1b67;float:right"></i>-->
+						<div class="container-fluid" style="margin:0px;padding:0px;">
+							<div id="myCarousel11" class="carousel slide" data-ride="carousel">
+								<!-- Indicators 
+								<ol class="carousel-indicators">
+								  <li data-target="#myCarousel1" data-slide-to="0" class="active"></li>
+								  <li data-target="#myCarousel1" data-slide-to="1"></li>
+								  <li data-target="#myCarousel1" data-slide-to="2"></li>
+								  <li data-target="#myCarousel1" data-slide-to="3"></li>
+								  <li data-target="#myCarousel1" data-slide-to="4"></li>
+								  <li data-target="#myCarousel1" data-slide-to="5"></li>
+								</ol>-->
+								<!-- Wrapper for slides -->
+								<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/floral4.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+							
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Textured Curtains/floral5.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+							
+								
+							</div>
+
+								<!-- Left and right control-->
+									<a class="left carousel-control" href="#myCarousel11" data-slide="prev">
+										<span class="glyphicon glyphicon-chevron-left"></span>
+										<span class="sr-only">Previous</span>
+									</a>
+									<a class="right carousel-control" href="#myCarousel11" data-slide="next">
+										<span class="glyphicon glyphicon-chevron-right"></span>
+										<span class="sr-only">Next</span>
+									</a>
+							</div>
+							<h4 class="head-style">Textured & Floral Curtains</h4>
+						</div>
+					</div>
+					<div class="col-md-3 slider-style">
+						<!--<h4 style="color:#cd1b67;">Trending Dining Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<div id="myCarousel21" class="carousel slide" data-ride="carousel">
+								<!-- Indicators 
+								<ol class="carousel-indicators">
+								<li data-target="#myCarousel2" data-slide-to="0" class="active"></li>
+								<li data-target="#myCarousel2" data-slide-to="1"></li>
+								<li data-target="#myCarousel2" data-slide-to="2"></li>
+								<li data-target="#myCarousel2" data-slide-to="3"></li>
+								</ol>-->
+								<!-- Wrapper for slides -->
+							<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Kids Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Kids Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Kids Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								
+							</div>
+							<!-- Left and right control-->
+							<a class="left carousel-control" href="#myCarousel21" data-slide="prev">
+								<span class="glyphicon glyphicon-chevron-left"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+							<a class="right carousel-control" href="#myCarousel21" data-slide="next">
+								<span class="glyphicon glyphicon-chevron-right"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+						<h4 class="head-style">Kids Curtains</h4>
+					</div>
+					<div class="col-md-3 slider-style">
+						<!--<h4 style="color:#cd1b67;">Trending Bed Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<div id="myCarousel31" class="carousel slide" data-ride="carousel">
+								<!-- Indicators 
+								<ol class="carousel-indicators">
+								  <li data-target="#myCarousel3" data-slide-to="0" class="active"></li>
+								  <li data-target="#myCarousel3" data-slide-to="1"></li>
+								  <li data-target="#myCarousel3" data-slide-to="2"></li>
+								  <li data-target="#myCarousel3" data-slide-to="3"></li>
+								</ol>-->
+								<!-- Wrapper for slides -->
+							<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+										<img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								
+							</div>
+							<!-- Left and right control-->
+							<a class="left carousel-control" href="#myCarousel31" data-slide="prev">
+								<span class="glyphicon glyphicon-chevron-left"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+							<a class="right carousel-control" href="#myCarousel31" data-slide="next">
+								<span class="glyphicon glyphicon-chevron-right"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+						<h4 class="head-style">Sheer Curtains</h4>
+					</div>
+					
+					<div class="col-md-3 slider-style">
+						<!--<h4 style="color:#cd1b67;">Trending Bed Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+						<div id="myCarousel51" class="carousel slide" data-ride="carousel">
+									<!-- Indicators 
+									<ol class="carousel-indicators">
+									<li data-target="#myCarousel4" data-slide-to="0" class="active"></li>
+									<li data-target="#myCarousel4" data-slide-to="1"></li>
+									<li data-target="#myCarousel4" data-slide-to="2"></li>
+									<li data-target="#myCarousel4" data-slide-to="3"></li>
+									</ol>-->
+									<!-- Wrapper for slides -->
+							<div class="carousel-inner">
+								<div class="item active">
+									<img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+									<!-- <img src="updated/Product Banners/Beds Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+								</div>
+								<div class="item">
+									<img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+								<div class="item">
+									<img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+								</div>
+							
+							</div>
+							<!-- Left and right control-->
+							<a class="left carousel-control" href="#myCarousel51" data-slide="prev">
+								<span class="glyphicon glyphicon-chevron-left"></span>
+								<span class="sr-only">Previous</span>
+							</a>
+							<a class="right carousel-control" href="#myCarousel51" data-slide="next">
+								<span class="glyphicon glyphicon-chevron-right"></span>
+								<span class="sr-only">Next</span>
+							</a>
+						</div>
+						<h4 class="head-style">Blackout Curtains</h4>
+					</div>
+				</div>
+				</div>
+			</section>
+			<section class="sub-banner">
+			<div class="container">
+			<div class="row">
+			<div class="sub-bnr-img">
+			<img src="Darpan-curtains/images/curtain-styling-des.jpg" class="img-responsive banner-lap" style="margin:0px;padding:0px;"/>
+				<img src="Darpan-curtains/images/curtain-styling-mob.jpg" class="img-responsive banner-mob" style="margin:0px;padding:0px;"/>
+			</div>
+			</div>
+			</div>
+			</section>
+		<section class="hh3 icon-desktop">
+				<div class="container">
+					<div class="row">
+						<div class="col yy">
+							<ul class="icon-section">
+								<li>
+									<img src="Darpan-curtains/updated/Icons/Quality Products.png">
+									<div class="content">
+										<h5>Quality Products </h5>
+									
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="col yy">
+							<ul class="icon-section">
+								<li>
+										<img src="Darpan-curtains/updated/Icons/Design Advisory.png">
+									<div class="content">
+										<h5>Design Advisory </h5>
+										
+									</div>
+								</li>
+							</ul>
+						</div>
+					<div class="col yy">
+							<ul class="icon-section">
+								<li>
+								<img src="Darpan-curtains/updated/Icons/Measuring Service.png">
+									<div class="content">
+										<h5>Measuring Service </h5>
+									
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="col yy">
+							<ul class="icon-section">
+								<li>
+									<img src="Darpan-curtains/updated/Icons/Installation Service.png">
+									<div class="content">
+										<h5>Installation Service </h5>
+									
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="col yy">
+							<ul class="icon-section">
+								<li>
+										<img src="Darpan-curtains/updated/Icons/Customer Assistance.png">
+									<div class="content">
+										<h5>Customer Assistance</h5>
+										
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="hh3 icon-mobile">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-3 yy">
+							<ul class="icon-section">
+								<li style="display:flex;">
+									<img src="Darpan-curtains/updated/Icons/Quality Products.png">
+									<div class="content">
+										<h5>Quality Products </h5>
+									
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="col-md-3 yy">
+							<ul class="icon-section">
+								<li style="display:flex;">
+										<img src="Darpan-curtains/updated/Icons/Design Advisory.png">
+									<div class="content">
+										<h5>Design Advisory </h5>
+										
+									</div>
+								</li>
+							</ul>
+						</div>
+					<div class="col-md-3 yy">
+							<ul class="icon-section">
+								<li style="display:flex;">
+								<img src="Darpan-curtains/updated/Icons/Measuring Service.png">
+									<div class="content">
+										<h5>Measuring Service </h5>
+									
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="col-md-3 yy">
+							<ul class="icon-section">
+								<li style="display:flex;">
+									<img src="Darpan-curtains/updated/Icons/Installation Service.png">
+									<div class="content">
+										<h5>Installation Service </h5>
+									
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="col-md-3 yy">
+							<ul class="icon-section">
+								<li style="display:flex;">
+										<img src="Darpan-curtains/updated/Icons/Customer Assistance.png">
+									<div class="content">
+										<h5>Customer Assistance</h5>
+										
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="sub-banner" id="contact-us">
+			<div class="container">
+			<div class="row">
+			<div class="sub-bnr-img">
+			<img src="Darpan-curtains/updated/Banners/sub-bnr-des.jpg" class="img-responsive banner-lap"/>
+				<img src="Darpan-curtains/updated/Banners/sub-bnr-mob.jpg" class="img-responsive banner-mob"/>
+			</div>
+			</div>
+			</div>
+			</section>
+				<section class="normal-form hh" style="background-color:white;">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">
+						<div class="contact-form">
+                            <h2 class="heading">Get Coupon<span class="sp"> 	to Avail 20% Off</span></h2>
+								<div class="box booking-form">
+									 @using (Html.BeginForm("PostDarpancurtainsEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" id="HeardAbtUs3" />
+                    <input type="hidden" value="Talk To Our Stylist" name="Type" id="Type3" />
+										<div class="form-group">
+											<input type="text" name="Name" id="Name3" class="form-control" required />
+											<label>Name*</label>
+										</div>
+										<div class="row">
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="email" name="Email" id="Email3" class="form-control" required />
+													<label>Email*</label>
+												</div>
+											</div>
+											<div class="col-sm-6">
+												<div class="form-group">
+													<input type="text" name="PhoneNo" id="PhoneNo3" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control" required />
+													<label>Phone*</label>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<select for="" class="form-control" name="LookingFor" id="LookingFor3">
+												<option value="disabled"></option>
+												<option value="Textured Curtains">Textured Curtains</option>
+												<option value="Kids Curtains">Kids Curtains</option>
+												<option value="Sheer Curtains">Sheer Curtains</option>
+												<option value="Floral Curtains">Floral Curtains</option>
+												<option value="Blackout Curtains">Blackout Curtains</option>
+											</select>
+											<label>Are you looking for</label>
+										</div>
+              <div id="load3" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+										<div id="submitbtn3" class="form-btn">
+											<button type="submit" onclick="return ValidateForm3();" class="submit-btn" name="submit">Submit</button>
+										</div>
+                }
+								</div>
+
+                               <div id="contact" class="clearfix thankyoumessage" style="color: black;">
+        <div class="custxt" style="border: 1px solid black; padding: 10px; text-align: center; font-size: 16px;">
+            Hi, @DarpanApp.BLL.Common.DecodeURL(ViewBag.Name) ,
+            <br />
+            Thank you for sharing your requirement.
+            <br />
+            One of our interior design consultants shall get in touch with you within 24 hours.
+        </div>
+    </div>
+						</div>
+						</div>
+						<!--<div class="col-md-5">
+							<div style="padding:20px;">
+								<h4 style="margin-top:30px;color:#8a000e;text-transform:uppercase;"><b> Visit Us At</b></h4>
+								<p style="line-height:20px;">Abids |  Banjara Hills |  Gachibowli |  Chandanagar |  Secunderabad (Tellapur) | Jubilee Hills</p>
+								<h4 style="color:#8a000e;margin-top:30px;text-transform:uppercase;"><b>Write To Us </b></h4>
+								<p style="line-height:20px;">info@darpanfurnishings.com</p>
+								<h4 style="color:#8a000e;margin-top:30px;text-transform:uppercase;"><b>Call Us At</b></h4>
+								<p style="line-height:20px;">+91 9642528833</p>
+								<h4 style="color:#8a000e;margin-top:30px;text-transform:uppercase;"><b>Stay In Touch</b> </h4>
+								<ul style="padding:0px;">
+									<a href="https://www.facebook.com/darpanfurnishings" target="_blank" class="fa fab fa-facebook-f" style="color:rgb(58 87 148);"></a>
+									<a href="https://www.instagram.com/darpan_furnishings/" target="_blank" class="fa fa-instagram" style="color:rgb(222 33 99);"></a>
+									<a href="https://www.youtube.com/channel/UC3wcy6UeTtJQO6e8A8bsBzw" target="_blank" class="fa fa-youtube" style="color:#ff0000;"></a>
+									<a href="https://twitter.com/darpan_furnish" target="_blank" class="fa fa-twitter" style="color:#1da1f2";></a>
+									<a href="https://www.linkedin.com/company/darpan-furnishings?trk=top_nav_home" target="_blank" class="fa fa-linkedin" style="color:#0a66c2;"></a>
+								
+								</ul>
+							</div>
+						</div>-->
+					</div>
+				</div>
+			</section>
+			<!--<section class="services">
+					<div class="container">
+						<div class="row" style="margin:0px;padding:0px;">
+							<a href="#sign-up" class="link-btn">GET QUOTE</a>
+						</div>
+					</div>
+			</section>-->
+		
+			<section class="text-area" style="background-color:whitesmoke;">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12 section-padding">
+							<h3 class="heading"> DARPAN <span class="sp">FURNISHINGS</span></h3>
+							<p>A Multi-brand, one-stop-shop for all home furnishing needs…that’s Darpan Furnishings! 
+Darpan is the ‘go to’ place for choicest curtain fabrics, sofa fabrics, wallpapers, blinds, décor pieces, floorings, bed & bath and more. Darpan is known for its expertise to weave a style statement for every home. In fact, Darpan takes pride in being the stylists of over 1,50.000 homes! True to its name, Dapran has let many homes reflect the persona of the people residing in them.
+</p>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="copyright">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-5">
+							<p class="copyright-left"> Copyright @('@') 2021 Darpan Furnishings. All Rights Reserved</p> 
+						</div>
+						<div class="col-md-7">
+							<p class="copyright-right">Abids <b style="color:#fcb722">|</b>  Banjara Hills <b style="color:#fcb722">|</b>  Gachibowli <b style="color:#fcb722">|</b>  Chandanagar <b style="color:#fcb722">|</b>  Secunderabad (Tellapur) <b style="color:#fcb722">|</b> Jubilee Hills</p> 
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--<section class="hh1 ">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-12">
+							<p class="footer ps">
+							PS:
+							Keeping in view the CoViD19 situation, sanitization and social
+							distancing measures are in place to at all of Darpan’s six stores.
+							That’s not all, all Darpan personnel, right from the driver dispatching
+							material to homes to the designers offering design advisory,
+							every Associate at Darpan has been sensitized and trained to make
+							it a safe shopping experience for you.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>-->
+			
+			<script>
+			    //Get the button
+			    var mybutton = document.getElementById("myBtn");
+			    // When the user scrolls down 20px from the top of the document, show the button
+			    window.onscroll = function () { scrollFunction() };
+			    function scrollFunction() {
+			        if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+			            mybutton.style.display = "block";
+			        } else {
+			            mybutton.style.display = "none";
+			        }
+			    }
+			    // When the user clicks on the button, scroll to the top of the document
+			    function topFunction() {
+			        document.body.scrollTop = 0;
+			        document.documentElement.scrollTop = 0;
+			    }
+			</script>	
+	 <script type="text/javascript">
+	     var __lc = {};
+	     __lc.license = 6155101;
+
+	     (function () {
+	         var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+	         lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+	         var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+	     })();
+    </script>
+ <script type="text/javascript" src="bedding-solution/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            myFunction();
+            window.location.href = "@baseurl@DarpanApp.BLL.Common.EncodeURL(ViewBag.Name)/curtain-fabrics-offer/acknowledgement.html?from=@(ViewBag.From != null && ViewBag.From != "" ? DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "")#contact";
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+
+        function ValidateForm() {
+            if ($('#Name1').val() == '') { alert('Please enter your Name.'); $('#Name1').focus(); return false; }
+            if ($('#Email1').val() == '') { alert('Please enter your Email id.'); $('#Email1').focus(); return false; }
+            if (!Common.CheckEmail($('#Email1').val())) { alert('Please enter a valid Email id.'); $('#Email1').focus(); return false; }
+            if ($('#PhoneNo1').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo1').focus(); return false; }
+            var str = $('#PhoneNo1').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo1').focus(); return false; }
+            var ph = $('#PhoneNo1').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo1').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            //if ($('#RegisteredMember1').val() == '') { alert('Please enter Address.'); $('#RegisteredMember1').focus(); return false; }
+
+            //if ($('#ZipCode1').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode1').focus(); return false; }
+
+            //if ($('#FriendEmail1').val() == '') { alert('Please Upload Video.'); $('#FriendEmail1').focus(); return false; }
+
+            //if ($('#FriendPhone1').val() == '') { alert('Please Upload Image.'); $('#FriendPhone1').focus(); return false; }
+            //if ($('#FriendPhone1').val() != '') {
+            //    if (!Common.isImage($('#FriendPhone1').val())) { $('#Aspanfile1').html('Sorry image is invalid. Only allowed extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b>.'); $('#FriendPhone1').focus(); return false; } else { $('#Aspanfile1').html(''); $('#Aspanfile1').focus().removeClass("red-border"); }
+            //}
+            //if ($('#FriendFrom1').val() == '') { alert('share measurements.'); $('#FriendFrom1').focus(); return false; }
+
+            if ($('#UpdatedDate1').val() == '') { alert('Date is Required.'); $('#UpdatedDate1').focus(); return false; }
+
+            //if ($('#UpdatedDate1').val() != '') {
+            //    var today = new Date();
+            //    var inputDate = new Date($('#UpdatedDate1').val());
+            //    if (inputDate < today) {
+            //        alert('Enquiry Date should be future or equal To Today Date.');
+            //        return false;
+            //    }
+            //}
+
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            //if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+            //    $('#spandonorsCaptcha').html('');
+            //    if ($('#txtCUcaptcha').val() != '') {
+            //        var str = Common.GetCaptcha();
+            //        if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+            //    }
+            //}
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+
+            //
+
+            return true;
+        }
+        function ValidateForm2() {
+            if ($('#Name2').val() == '') { alert('Please enter your Name.'); $('#Name2').focus(); return false; }
+            if ($('#Email2').val() == '') { alert('Please enter your Email id.'); $('#Email2').focus(); return false; }
+            if (!Common.CheckEmail($('#Email2').val())) { alert('Please enter a valid Email id.'); $('#Email2').focus(); return false; }
+            if ($('#PhoneNo2').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo2').focus(); return false; }
+            var str = $('#PhoneNo2').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo2').focus(); return false; }
+            var ph = $('#PhoneNo2').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo2').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            //if ($('#RegisteredMember2').val() == '') { alert('Please enter Address.'); $('#RegisteredMember2').focus(); return false; }
+
+            //if ($('#ZipCode2').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode2').focus(); return false; }
+
+            //if ($('#FriendEmail2').val() == '') { alert('Please Upload Video.'); $('#FriendEmail2').focus(); return false; }
+            //if ($('#FriendPhone2').val() == '') { alert('Please Upload Image.'); $('#FriendPhone2').focus(); return false; }
+            //if (!Common.isImage($('#FriendPhone2').val())) { $('#Aspanfile2').html('Sorry image is invalid. Only allowed extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b>.'); $('#FriendPhone2').focus(); return false; } else { $('#Aspanfile2').html(''); $('#Aspanfile2').focus().removeClass("red-border"); }
+            //if ($('#FriendFrom2').val() == '') { alert('share measurements.'); $('#FriendFrom2').focus(); return false; }
+
+            if ($('#UpdatedDate2').val() == '') { alert('Date is Required.'); $('#UpdatedDate2').focus(); return false; }
+
+            //if ($('#UpdatedDate2').val() != '') {
+            //    var today = new Date();
+            //    var inputDate = new Date($('#UpdatedDate2').val());
+            //    if (inputDate < today) {
+            //        alert('Enquiry Date should be future or equal To Today Date.');
+            //        return false;
+            //    }
+            //}
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            //if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+            //    $('#spandonorsCaptcha').html('');
+            //    if ($('#txtCUcaptcha').val() != '') {
+            //        var str = Common.GetCaptcha();
+            //        if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+            //    }
+            //}
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load2').show();
+            $('#submitbtn2').hide();
+
+            //
+
+            return true;
+        }
+        function ValidateForm3() {
+            if ($('#Name3').val() == '') { alert('Please enter your Name.'); $('#Name3').focus(); return false; }
+            if ($('#Email3').val() == '') { alert('Please enter your Email id.'); $('#Email3').focus(); return false; }
+            if (!Common.CheckEmail($('#Email3').val())) { alert('Please enter a valid Email id.'); $('#Email3').focus(); return false; }
+            if ($('#PhoneNo3').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo3').focus(); return false; }
+            var str = $('#PhoneNo3').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo3').focus(); return false; }
+            var ph = $('#PhoneNo3').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo3').focus(); return false; }
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            //if ($('#RegisteredMember3').val() == '') { alert('Please enter Address.'); $('#RegisteredMember3').focus(); return false; }
+
+            //if ($('#ZipCode3').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode3').focus(); return false; }
+
+            //if ($('#FriendEmail3').val() == '') { alert('Please Upload Video.'); $('#FriendEmail3').focus(); return false; }
+            //if ($('#FriendPhone3').val() == '') { alert('Please Upload Image.'); $('#FriendPhone3').focus(); return false; }
+            //if (!Common.isImage($('#FriendPhone3').val())) { $('#Aspanfile3').html('Sorry image is invalid. Only allowed extensions are:<b>jpg, png, PNG, gif, jpeg, JPEG</b>.'); $('#FriendPhone3').focus(); return false; } else { $('#Aspanfile3').html(''); $('#Aspanfile3').focus().removeClass("red-border"); }
+            //if ($('#FriendFrom3').val() == '') { alert('share measurements.'); $('#FriendFrom3').focus(); return false; }
+
+            if ($('#LookingFor3').val() == '') { alert('Looking for is Required.'); $('#LookingFor3').focus(); return false; }
+
+            //if ($('#UpdatedDate3').val() != '') {
+            //    var today = new Date();
+            //    var inputDate = new Date($('#UpdatedDate3').val());
+            //    if (inputDate < today) {
+            //        alert('Enquiry Date should be future or equal To Today Date.');
+            //        return false;
+            //    }
+            //}
+
+            //if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+            //if ($('#VisitingMonth2').val() == '') { alert('Please select your Contacted by.'); $('#VisitingMonth2').focus(); return false; }
+
+
+            //if ($('#txtCUcaptcha').val() == '') { $('#spandonorsCaptcha').html('Please enter a valid security code.'); $('#txtCUcaptcha').focus(); return false; } else {
+            //    $('#spandonorsCaptcha').html('');
+            //    if ($('#txtCUcaptcha').val() != '') {
+            //        var str = Common.GetCaptcha();
+            //        if ($('#txtCUcaptcha').val() != str) { $('#spandonorsCaptcha').html('You have entered wrong security code.'); $('#txtCUcaptcha').focus(); return false; } else { $('#spandonorsCaptcha').html(''); }
+
+            //    }
+            //}
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load3').show();
+            $('#submitbtn3').hide();
+
+            //
+
+            return true;
+        }
+
+        function CreloadCaptchadonor() {
+            document.getElementById('Donationcaptcha').src = document.getElementById('Donationcaptcha').src + '/';
+        }
+
+        $(function () {
+            myFunction();
+        });
+
+        //$("#FriendEmail1").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail2").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail3").validate({
+        //    rules: {
+        //        field: {
+        //            required: true,
+        //            accept: "video/*, audio/*"
+        //        }
+        //    }
+        //});
+
+        //$("#FriendEmail1").on("change", function () {
+        //    var file = this.files[0];
+
+        //    if (file) {
+        //        var mbSize = file.size / 1024 / 1024;
+        //        var fileIsMp4 = (file.type === "video/mp4");
+
+        //        if (mbSize > 1 || !fileIsMp4) {
+        //            // do your rejection code
+        //        }
+        //        else {
+        //            // do your success code
+        //        }
+        //    }
+        //})
+
+    </script>
+
+    <script type="text/javascript" src="bedding-solution/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+     <!-- Google Code for landing Conversion Page -->
+    <script type="text/javascript">
+        /// <![CDATA[ /
+        var google_conversion_id = 949554986;
+        var google_conversion_language = "en";
+        var google_conversion_format = "3";
+        var google_conversion_color = "ffffff";
+        var google_conversion_label = "FSLwCNnHymEQqp7kxAM";
+        var google_remarketing_only = false;
+        /// ]]> /
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+    </script>
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//www.googleadservices.com/pagead/conversion/949554986/?label=FSLwCNnHymEQqp7kxAM&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_chat_started = function () {
+            // track this chat in Google AdWords
+            var google_conversion_id, google_conversion_label, img;
+
+            google_conversion_id = '949554986';
+            google_conversion_label = '48SbCLKa_18Qqp7kxAM';
+            img = new Image(1, 1);
+            img.src = 'http://www.googleadservices.com/pagead/conversion/' + google_conversion_id + '/?label=' + google_conversion_label + '&script=0';
+        };
+    </script>
+		</body>
+</html>

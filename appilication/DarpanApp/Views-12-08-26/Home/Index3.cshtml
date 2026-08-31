@@ -1,0 +1,244 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesFooterSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesCurtainOffers = lstInnerPages.Find(x => x.Heading == "Curtains OFFERS");
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "Curtains Content Section");
+        objInnerPagesFooterSection = lstInnerPages.Find(x => x.Heading == "Curtains Footer Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "Curtains Scrolling Section");
+
+    }
+     }
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- Google Tag Manager -->
+<script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+<!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{  
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+        
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <base href="@(baseurl)" />
+    <title>DARPAN FURNISHINGS.</title>
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/curtains" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/curtains/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <!-- Bootstrap Core CSS -->
+    <link href="css2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css2/css/grayscale.css" rel="stylesheet">
+    <script type="text/javascript" src="css2/js/Common.js"></script>
+    <!-- Custom Fonts -->
+    <link href="font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href='http://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>    
+    <script type="text/javascript">var switchTo5x = true;</script> 
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-949554986');
+</script> 
+</head>
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+    <div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style" style="left: 0px; top: 30%;">
+        <a class="a2a_button_facebook"></a>
+        <a class="a2a_button_twitter"></a>
+        <a class="a2a_button_google_plus"></a>
+        <a class="a2a_button_linkedin"></a>
+        <a class="a2a_button_whatsapp mobile-visible"></a>
+    </div>
+    <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>  
+	<nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+	<div class="container">
+		<div class="navbar-header">
+			<button class="navbar-toggle" target=".navbar-main-collapse" toggle="collapse" type="button"></button></div>
+<!-- Collect the nav links, forms, and other content for toggling -->		
+        <div class="collapse navbar-collapse navbar-right navbar-main-collapse">			
+    @Html.Raw(objInnerPagesScrollSection.Description)  
+		</div>
+<!-- /.navbar-collapse -->	</div>
+<!-- /.container -->	</nav> <!-- Intro Header -->    
+     @Html.Raw(objInnerPagesContentSection.Description)
+    <!-- Contact Section -->
+    <section id="contact" class="container content-section text-center">
+        <div class="row">
+            <div class="col-lg-12 contxt">                
+                @Html.Raw(objInnerPagesCurtainOffers.Description)                
+                <div class="col-md-8 mobile-p0" id="know-requirements">
+                    <img src="css2/img/know-requirements.png"><br />
+                    @using (Html.BeginForm("PostEnquiry3", "Home", FormMethod.Post))
+                    {
+                        <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" /> 
+                        <fieldset>
+                            <div class="col-md-6 col-xs-12 col-sm-6 mobile-p0">
+
+                                <label>Name: <span class="text-danger">*</span></label>
+                                <input type="text" id="Name" name="Name" class="form-width" style="height: 30px;">
+                                <label>Email: <span class="text-danger">*</span></label>
+                                <input type="text" id="Email" name="Email" class="form-width" style="height: 30px;">
+                                <label>Phone: <span class="text-danger">*</span></label>
+                                <div class="row input-width" style="margin: 0 auto;">
+                                    <div class="col-md-4 col-xs-4 col-sm-4 mobile-p0" style="padding-left: 0px;">
+                                        <select id="ph" name="ph" class="ph1-width" style="margin-left: 0!important; width: 100%; color: #666">
+                                            <option value="+91">+91</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-8 col-xs-8 col-sm-8 mobile-p0" style="padding-right: 0; padding-left: 0;">
+                                        <input type="text" id="PhoneNo" name="PhoneNo" class="ph-width" onkeypress="return Common.isNumberKey(event)" maxlength="10" style="height: 30px; margin-left: 0!important; margin-right: 0!important; width: 100%;">
+                                    </div>
+                                </div>
+                                 <label>Pin Code: <span class="text-danger">*</span></label>
+                                <input type="text" id="ZipCode" name="ZipCode" class="form-width" onkeypress="return Common.isNumberKey(event)" maxlength="6" style="height: 30px;">
+                            </div>
+                            <div class="col-md-6 col-xs-12 col-sm-6 mobile-p0">
+                                <label>I currently reside in: <span class="text-danger">*</span></label>
+                                <select id="Country" name="Country" style="color: #666" class="form-width">
+                                    <option value="">Select</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Secunderabd">Secunderabd</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <label>I need Curtain Styling for my:</label>
+                                <select id="LookingFor" name="LookingFor" style="color: #666" class="form-width">
+                                    <option value="">Select</option>
+                                    <option value="Living room">Living room</option>
+                                    <option value="Dining Room">Dining Room</option>
+                                    <option value="Master Bed room">Master Bed room</option>
+                                    <option value="Kids Room">Kids Room</option>
+                                    <option value="Entire Home">Entire Home</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <label>I prefer being contacted by:</label>
+                                <select id="Type" name="Type" style="color: #666" class="form-width">
+                                    <option value="">Select</option>
+                                    <option value="E-mail">E-mail</option>
+                                    <option value="Phone call">Phone call</option>
+
+                                </select>
+                            </div>
+                        </fieldset>
+                        <div id="load" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <button type="submit" id="submitbtn" onclick="return Validate();">SUBMIT</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->    
+    @Html.Raw(objInnerPagesFooterSection.Description)
+
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+
+    <!-- jQuery -->
+    <script src="css2/js/jquery.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="css2/js/bootstrap.min.js"></script>
+
+
+    <!-- Plugin JavaScript -->
+    <script src="css2/js/jquery.easing.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="css2/js/grayscale.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your phone no.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit phone no.'); $('#PhoneNo').focus(); return false; }
+
+            if ($('#ZipCode').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode').focus(); return false; }
+
+            if ($('#Country').val() == '') { alert('Please select your country.'); $('#Country').focus(); return false; }
+            if ($('#Type').val() == '') { alert('Please select your contact preference.'); $('#Type').focus(); return false; }
+            if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            return true;
+        }
+    </script>       
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+            src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+</body>
+</html>

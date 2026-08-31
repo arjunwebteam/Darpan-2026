@@ -1,0 +1,895 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCampaignBanner = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+ 
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesCampaignBanner = lstInnerPages.Find(x => x.Heading == "Direct Campaign Banner Section");
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "Direct Campaign Content Section");
+       
+
+    }    
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="@(baseurl)" />
+    @*<meta property="og:title" content="Darpan Furnishings, The home stylist since 2001."/>
+        <meta name="Description" content=" 250+ CURTAIN STYLES across 10000 designs! Because we know you love choice in unveiling
+        that beautiful look for your home. More importantly, you benefit from our Curtain Styling expertise. After all, we are the stylists of over a lakh home across South India. We are Darpan Furnishings, the Home Stylists since 2001."/>
+        <meta name="Keywords" content="Darpan Furnishings, Designer Curtains, Drapes"/>*@
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/drapes" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/drapes/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Darpan Furnishings, The home stylist since 2001.</title>
+
+    <meta name="description" content="">
+    <meta name="author" content="!">
+
+    <link href="DirectCampaignFiles/css/bootstrap.min.css" rel="stylesheet">
+    <link href="DirectCampaignFiles/css/style.css" rel="stylesheet">
+    <script type="text/javascript" src="DirectCampaignFiles/js/Common.js"></script>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+    <div class="container">
+        <div class="clearfix thankyoumessage" style="color:white;">
+            <div class="clearfix">
+                Hi, @DarpanApp.BLL.Common.DecodeURL(ViewBag.Name) ,
+                <br />
+                Thank you for sharing your requirement.
+                <br />
+                One of our interior design consultant shall get in touch with you within 24 hours.
+
+            </div>
+        </div>
+        <div class="row header">
+            <div class="col-md-12">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap;">
+                    <div>
+                        <img src="DirectCampaignFiles/img/logo.jpg" class="" alt="logo" style="max-height:57px;" />
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <a href="https://api.whatsapp.com/send?phone=919581555229&text=Hi,%20I%20am%20an%20NRI%20looking%20to%20buy%20curtains%20for%20my%20home.%20Could%20you%20share%20the%20latest%20Curtain%20Designs%3F" class="fa fab fa-whatsapp head-icon" style="font-size: 30px; color: #fff; background-color: #0ec40e; padding: 5px; border-radius: 10px;"></a>
+                        <span class="head-txt" style="margin-top:0px;">THE HOME STYLISTS SINCE 2001</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 pad-none">
+                @*<img src="DirectCampaignFiles/img/background-new.jpg" width="100%"  alt="background"/>*@
+                @Html.Raw(objInnerPagesCampaignBanner.Description)
+            </div>
+        </div>
+        <section class="slider-images slider-desktop">
+            <div class="container">
+                <h3 class="heading"> EXCLUSIVE<span class="sp"> RANGE OF CURTAINS</span></h3>
+                <div class="row">
+
+                    <div class="col-md-3 slider-style">
+                        <!--<img src="updated/Banners/product1.png" class="img-responsive product-img"/>
+                        <h4 style="text-align:center;"><b>SOFA SET</b></h4>-->
+                        <!--<h4 style="color:#cd1b67;">Trending Sofa Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+                        <!--<i class="fa fa-line-chart" style="color:#cd1b67;float:right"></i>-->
+                        <div class="container-fluid" style="margin:0px;padding:0px;">
+                            <div id="myCarousel1" class="carousel slide" data-ride="carousel">
+
+                                <!-- Wrapper for slides -->
+                                <div class="carousel-inner">
+                                    <div class="item active">
+                                        <img src="Darpan-curtains/updated/Product Banners/Textured Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto" />
+                                        <!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+                                    </div>
+                                    <div class="item">
+                                        <img src="Darpan-curtains/updated/Product Banners/Textured Curtains/floral4.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto" />
+                                    </div>
+                                    <div class="item">
+                                        <img src="Darpan-curtains/updated/Product Banners/Textured Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto" />
+                                    </div>
+
+                                    <div class="item">
+                                        <img src="Darpan-curtains/updated/Product Banners/Textured Curtains/floral5.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto" />
+                                    </div>
+
+
+                                </div>
+
+                                <!-- Left and right control-->
+                                <a class="left carousel-control" href="#myCarousel1" data-slide="prev">
+                                    <span class="glyphicon glyphicon-chevron-left"></span>
+                                    <span class="sr-only">Previous</span>
+                                </a>
+                                <a class="right carousel-control" href="#myCarousel1" data-slide="next">
+                                    <span class="glyphicon glyphicon-chevron-right"></span>
+                                    <span class="sr-only">Next</span>
+                                </a>
+                            </div>
+                            <h4 class="head-style">Textured & Floral Curtains</h4>
+                        </div>
+                    </div>
+                    <div class="col-md-3 slider-style">
+                        <!--<h4 style="color:#cd1b67;">Trending Dining Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+                        <div id="myCarousel2" class="carousel slide" data-ride="carousel">
+
+                            <!-- Wrapper for slides -->
+                            <div class="carousel-inner">
+                                <div class="item active">
+                                    <img src="Darpan-curtains/updated/Product Banners/Kids Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                    <!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+                                </div>
+                                <div class="item">
+                                    <img src="Darpan-curtains/updated/Product Banners/Kids Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                </div>
+                                <div class="item">
+                                    <img src="Darpan-curtains/updated/Product Banners/Kids Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                </div>
+
+                            </div>
+                            <!-- Left and right control-->
+                            <a class="left carousel-control" href="#myCarousel2" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel2" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                                <span class="sr-only">Next</span>
+                            </a>
+                        </div>
+                        <h4 class="head-style">Kids Curtains</h4>
+                    </div>
+                    <div class="col-md-3 slider-style">
+                        <!--<h4 style="color:#cd1b67;">Trending Bed Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+                        <div id="myCarousel3" class="carousel slide" data-ride="carousel">
+
+                            <!-- Wrapper for slides -->
+                            <div class="carousel-inner">
+                                <div class="item active">
+                                    <img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                    <!-- <img src="updated/Product Banners/Dining Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+                                </div>
+                                <div class="item">
+                                    <img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                </div>
+                                <div class="item">
+                                    <img src="Darpan-curtains/updated/Product Banners/Sheer Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                </div>
+
+                            </div>
+                            <!-- Left and right control-->
+                            <a class="left carousel-control" href="#myCarousel3" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel3" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                                <span class="sr-only">Next</span>
+                            </a>
+                        </div>
+                        <h4 class="head-style">Sheer Curtains</h4>
+                    </div>
+
+                    <div class="col-md-3 slider-style">
+                        <!--<h4 style="color:#cd1b67;">Trending Bed Sets<span><i class="fa fa-line-chart"></i></span></h4>-->
+                        <div id="myCarousel5" class="carousel slide" data-ride="carousel">
+
+                            <!-- Wrapper for slides -->
+                            <div class="carousel-inner">
+                                <div class="item active">
+                                    <img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/1.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                    <!-- <img src="updated/Product Banners/Beds Banner A.jpg" class="img-responsive banner-mob" alt="image" width="100%" height="auto">-->
+                                </div>
+                                <div class="item">
+                                    <img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/2.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                </div>
+                                <div class="item">
+                                    <img src="Darpan-curtains/updated/Product Banners/Blackout Curtains/3.jpg" class="img-responsive" alt="Bedroom Furniture" width="100%" height="auto">
+                                </div>
+
+                            </div>
+                            <!-- Left and right control-->
+                            <a class="left carousel-control" href="#myCarousel5" data-slide="prev">
+                                <span class="glyphicon glyphicon-chevron-left"></span>
+                                <span class="sr-only">Previous</span>
+                            </a>
+                            <a class="right carousel-control" href="#myCarousel5" data-slide="next">
+                                <span class="glyphicon glyphicon-chevron-right"></span>
+                                <span class="sr-only">Next</span>
+                            </a>
+                        </div>
+                        <h4 class="head-style">Blackout Curtains</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="">
+            <div class="row">
+                <div class="col-md-7 col-sm-12" style="padding: 20px;">
+
+                    @Html.Raw(objInnerPagesContentSection.Description)
+
+                    <div class="mobile-visible">
+                        <div class="clearfix">
+                            <p>
+                                <h3> <strong>Curtain Styling for NRI Homes.</strong></h3>
+
+                            </p>
+                            <p><span style="display:inline-block;"><strong style="font-size:16px">Flyback with decor ideas to make your home stunning.</strong></span></p>
+                            <img src="DirectCampaignFiles/img/Darpan-NRI-Infograph.jpg" width="100%" />
+                        </div>
+
+                        <div class="clearfix b-p5">
+                            <h3><strong>NRI Faq's</strong></h3>
+                            <ul class="clearfix accordion_example" style="list-style-type: none;">
+                                <!-- Section 1 -->
+                                <li class="acc_active t-b-m5">
+                                    <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">What can I do with Darpan Furnishings?</div>
+                                    <!-- Head -->
+                                    <div class="font13 l-h20 poppinsregular">
+                                        <span class="black-t poppinsregular font13">Answer:- </span>
+                                        <p>It is here that beautiful interiors are tastefully curated with stylish spaces that reflect the unique lifestyle of its owners. Renowned for its vibrant and elegant style, Darpan has been at the forefront of furnishing industry in terms of bringing in latest trends and creating creative solutions.</p>
+                                        <p>Here you can leverage the one-stop, multi-brand shop for the choicest Soft Furnishings.</p>
+                                    </div>
+                                </li>
+                                <li class="t-b-m5">
+                                    <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">Why choose Darpan?</div>
+                                    <!-- Head -->
+                                    <div class="font13 l-h20 poppinsregular">
+                                        <span class="poppinsregular black-t font13">Answer:- </span>
+                                        <p>Here&rsquo;s your biggest takeaway - in over 15 years, we amassed great understanding of how to style spaces so that people revel in good mood all the time. Our history shows that we successfully leveraged in weaving magic into spaces that are often overlooked. Resulting in: stunning offices, hospitals, hotels and one Lakh homes in Hyderabad.</p>
+                                    </div>
+                                </li>
+                                <li class="t-b-m5">
+                                    <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">What does End2End Home Styling mean?</div>
+                                    <!-- Head -->
+                                    <div class="font13 l-h20 poppinsregular">
+                                        <span class="poppinsregular black-t font13">Answer:- </span>
+                                        <p>In a nutshell, if you opt for this feature we will conceptually amplify the look and feel of your entire home. Every room can have its unique theme or the entire home can have a signature look. Our professional D&eacute;cor executives will understand your choices and guide you to create the ultimate look for your space. We will dress your address fashionably.</p>
+                                    </div>
+                                </li>
+                                <li class="t-b-m5">
+                                    <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">How many Choices do I have?</div>
+                                    <!-- Head -->
+                                    <div class="font13 l-h20 poppinsregular">
+                                        <span class="poppinsregular black-t font13">Answer:- </span>
+                                        <p>You have a plethora of choices when you visit Darpan. Ranging from the trendiest soft furnishing designs to the all-time favorites, you will find it all here. This is a one-stop, multi-brand shop for the choicest curtain fabrics, sofa fabrics, wallpapers, blinds, paintings, floorings, clocks, artifacts&hellip;across different hues and patterns. For all these products, you can choose from 150 + national &amp; international brands.</p>
+                                    </div>
+                                </li>
+                                <li class="t-b-m5">
+                                    <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">How often do I need to Change D&eacute;cor?</div>
+                                    <!-- Head -->
+                                    <div class="font13 l-h20 poppinsregular">
+                                        <span class="poppinsregular black-t font13">Answer:- </span>
+                                        <p>Just like you change your wardrobe to match the season or a festival, you can easily change the way your home looks.</p>
+                                        <p>At Darpan you have access to the latest Collection of fabrics that are set to visually incorporate a festival/seasonal glow whilst adding warmth and life to every room. For example for the Marriage Season - The curtains would reveal a celebratory charm! Sofa fabrics will resonate the special colors that reverberate the lovely mood. Now is time for the flooring, for a contemporary setting you might choose from the wonderful wooden flooring options. Or for a more traditional setting, you might select crafty carpets to create an astonishing ambiance. Similarly, elegant Crockery, matching Artefacts and revitalizing bed and bath choices are available to accentuate homes beauty quotient.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="clearfix t-b-m5">
+                            <div class="container review-bg">
+                                <h3 style="color:#fff; text-align:center; padding-top:10px; padding-bottom:10px;"><strong>NRI Review</strong></h3>
+                                <div id="myCarousel1" class="carousel slide" data-ride="carousel">
+
+                                    <!-- Wrapper for slides -->
+                                    <div class="carousel-inner">
+                                        <div class="item active">
+                                            <div style="text-align:center;">
+                                                <h4 style="text-transform:uppercase; color:#fff; margin:20px 0 0;">Aishwarya Yadavally, USA</h4>
+                                                <p class="lead">My experience with Darpan has always been a very pleasant one. Being an NRI I was very skeptical about trying to get drapery without looking at fabric in person but Sushma and Narsimha made the whole process extremely smooth for me. Sushma was very proactive by sending me pictures of fabric and also made a lot of video calls to show me the kind of fabric that I had in mind. It was like she knew exactly what I wanted. The whole process was a breeze and stress free from me. The Drapes showed up at my place in the US in a span of two weeks. That's how quick the process was. I would highly recommend working with Sushma if you are thinking of shopping at Darpan.</p>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <!-- Left and right control-->
+                                    <a class="left carousel-control" style="display:none;" href="#myCarousel1" data-slide="prev">
+                                        <span class="glyphicon glyphicon-chevron-left" style="color:#fff !important;"></span>
+                                        <span class="sr-only">Previous</span>
+                                    </a>
+                                    <a class="right carousel-control" style="display:none;" href="#myCarousel1" data-slide="next">
+                                        <span class="glyphicon glyphicon-chevron-right" style="color:#fff !important;"></span>
+                                        <span class="sr-only">Next</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 col-sm-12 form-darpan">
+                    @using (Html.BeginForm("PostEnquiry10", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                    {
+                        <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" />
+                        <div class="form-group">
+                            <p style="font-size:20px; color:#ffcc33; font-weight:bold">EMAIL ME THE OFFERS <br />&amp; HELP ME FIND THE BEST CURTAINS</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="Name">Name: <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="Name" name="Name" placeholder="Enter Name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email: <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="Email" name="Email" placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone: <span class="text-danger">*</span></label>
+                            <div class="row" style="margin-left:0px; margin-right:0px;">
+                                <div class="col-md-4 col-xs-4 col-sm-4 mobile-p0" style="padding-left: 0px;">
+                                    <select id="ph" name="ph" class="form-control">
+                                        <option value="+1">+1</option>
+                                        <option>+43</option>
+                                        <option>+65</option>
+                                        <option>+60</option>
+                                        <option>+44</option>
+                                        <option>+91</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-8 col-xs-8 col-sm-8 mobile-p0" style="padding-right: 0; padding-left: 0;">
+                                    <input type="text" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Zip Code: <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ZipCode" onkeypress="return Common.isNumberKey(event)" maxlength="6" name="ZipCode" placeholder="Enter Zip Code" />
+                        </div>
+                        <div class="form-group">
+                            <label for="email">I: <span class="text-danger"></span></label>
+                            <select class="form-control" id="Iam" name="Iam">
+                                <option value="">Select</option>
+                                <option>am an NRI</option>
+                                <option>have NRI friends</option>
+                                <option>have NRI relatives</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">I Currently reside in: <span class="text-danger">*</span></label>
+                            <select class="form-control" id="Country" name="Country">
+                                <option value="">Select</option>
+                                <option value="USA">USA</option>
+                                <option value="UK">UK</option>
+                                <option value="Australia">Australia</option>
+                                <option value="India">India</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="row" style="margin-left:0px; margin-right:0px;">
+                                <div class="col-md-6 col-xs-6 col-sm-6 mobile-p0" style="padding-left: 0px;">
+                                    <label for="email">I'm looking for: <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="LookingFor" name="LookingFor">
+                                        <option value="">Select</option>
+                                        <option value="Curtains">Curtains</option>
+                                        <option value="Others">Others</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 col-xs-6 col-sm-6 mobile-p0" style="padding-left: 0px; padding-right:0px;">
+                                    <label for="email">I Prefer: <span class="text-danger">*</span></label>
+                                    <select class="form-control" id="Field1" name="Field1">
+                                        <option value="">Select</option>
+                                        <option value="Courier Service">Courier Service</option>
+                                        <option value="Visiting the Store">Visiting the Store</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">I'm planning to visit Hyderabad in: </label>
+                            <select class="form-control" id="VisitingMonth" name="VisitingMonth">
+                                <option value="">Select</option>
+                                <option value="January">January </option>
+                                <option value="February">February </option>
+                                <option value="March">March</option>
+                                <option value="April">April </option>
+                                <option value="May">May </option>
+                                <option value="June">June </option>
+                                <option value="July">July</option>
+                                <option value="August">August </option>
+                                <option value="September">September</option>
+                                <option value="October">October</option>
+                                <option value="November">November</option>
+                                <option value="December">December</option>
+                            </select>
+                        </div>
+
+                        @*<script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
+                            <div class="clearfix t-c">
+                                <div class="g-recaptcha" data-sitekey="6Ld_ZxcTAAAAADmsaVtb4GV12vOCIGPz0QW45TGp" style="display: inline-block;"></div>
+                            </div>*@
+                        <div id="load" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <button class="button1" type="submit" id="submitbtn" onclick="return Validate();">SUBMIT</button>
+
+                        @*<div class="col-md-12 text-contact">India Office : +91 96425 28833</div>*@
+                    }
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="clearfix mobile-hide">
+                    <p>
+                        <h3> <strong>Curtain Styling for NRI Homes.</strong></h3>
+
+                    </p>
+                    <p><span style="display:inline-block;"><strong style="font-size:16px">Flyback with decor ideas to make your home stunning.</strong></span></p>
+                    <img src="DirectCampaignFiles/img/Darpan-NRI-Infograph.jpg" width="100%" />
+                </div>
+
+                <div class="clearfix b-p5 mobile-hide">
+                    <h3><strong>NRI Faq's</strong></h3>
+                    <ul class="clearfix accordion_example" style="list-style-type: none;">
+                        <!-- Section 1 -->
+                        <li class="acc_active t-b-m5">
+                            <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">What can I do with Darpan Furnishings?</div>
+                            <!-- Head -->
+                            <div class="font13 l-h20 poppinsregular">
+                                <span class="black-t poppinsregular font13">Answer:- </span>
+                                <p>It is here that beautiful interiors are tastefully curated with stylish spaces that reflect the unique lifestyle of its owners. Renowned for its vibrant and elegant style, Darpan has been at the forefront of furnishing industry in terms of bringing in latest trends and creating creative solutions.</p>
+                                <p>Here you can leverage the one-stop, multi-brand shop for the choicest Soft Furnishings.</p>
+                            </div>
+                        </li>
+                        <li class="t-b-m5">
+                            <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">Why choose Darpan?</div>
+                            <!-- Head -->
+                            <div class="font13 l-h20 poppinsregular">
+                                <span class="poppinsregular black-t font13">Answer:- </span>
+                                <p>Here&rsquo;s your biggest takeaway - in over 15 years, we amassed great understanding of how to style spaces so that people revel in good mood all the time. Our history shows that we successfully leveraged in weaving magic into spaces that are often overlooked. Resulting in: stunning offices, hospitals, hotels and one Lakh homes in Hyderabad.</p>
+                            </div>
+                        </li>
+                        <li class="t-b-m5">
+                            <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">What does End2End Home Styling mean?</div>
+                            <!-- Head -->
+                            <div class="font13 l-h20 poppinsregular">
+                                <span class="poppinsregular black-t font13">Answer:- </span>
+                                <p>In a nutshell, if you opt for this feature we will conceptually amplify the look and feel of your entire home. Every room can have its unique theme or the entire home can have a signature look. Our professional D&eacute;cor executives will understand your choices and guide you to create the ultimate look for your space. We will dress your address fashionably.</p>
+                            </div>
+                        </li>
+                        <li class="t-b-m5">
+                            <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">How many Choices do I have?</div>
+                            <!-- Head -->
+                            <div class="font13 l-h20 poppinsregular">
+                                <span class="poppinsregular black-t font13">Answer:- </span>
+                                <p>You have a plethora of choices when you visit Darpan. Ranging from the trendiest soft furnishing designs to the all-time favorites, you will find it all here. This is a one-stop, multi-brand shop for the choicest curtain fabrics, sofa fabrics, wallpapers, blinds, paintings, floorings, clocks, artifacts&hellip;across different hues and patterns. For all these products, you can choose from 150 + national &amp; international brands.</p>
+                            </div>
+                        </li>
+                        <li class="t-b-m5">
+                            <div class="clearfix question-mark t-b-p10 l-p40 l-h22 Poppins-Medium font13 dkgray-t">How often do I need to Change D&eacute;cor?</div>
+                            <!-- Head -->
+                            <div class="font13 l-h20 poppinsregular">
+                                <span class="poppinsregular black-t font13">Answer:- </span>
+                                <p>Just like you change your wardrobe to match the season or a festival, you can easily change the way your home looks.</p>
+                                <p>At Darpan you have access to the latest Collection of fabrics that are set to visually incorporate a festival/seasonal glow whilst adding warmth and life to every room. For example for the Marriage Season - The curtains would reveal a celebratory charm! Sofa fabrics will resonate the special colors that reverberate the lovely mood. Now is time for the flooring, for a contemporary setting you might choose from the wonderful wooden flooring options. Or for a more traditional setting, you might select crafty carpets to create an astonishing ambiance. Similarly, elegant Crockery, matching Artefacts and revitalizing bed and bath choices are available to accentuate homes beauty quotient.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="clearfix t-b-m5 mobile-hide">
+        <div class="container" style='background: rgba(0, 0, 0, 0) url("DirectCampaignFiles/img/testimonials-bg1.jpg") no-repeat fixed 50% 0px / 100% 100%;'>
+            <h3 style="color:#fff; text-align:center; padding-top:10px; padding-bottom:10px;"><strong>NRI Review</strong></h3>
+            <div id="myCarousel2" class="carousel slide" data-ride="carousel">
+
+                <!-- Wrapper for slides -->
+                <div class="carousel-inner">
+                    <div class="item active">
+                        <div style="text-align:center;">
+                            <h4 style="text-transform:uppercase; color:#fff; margin:20px 0 0;">Aishwarya Yadavally, USA</h4>
+                            <p class="lead">My experience with Darpan has always been a very pleasant one. Being an NRI I was very skeptical about trying to get drapery without looking at fabric in person but Sushma and Narsimha made the whole process extremely smooth for me. Sushma was very proactive by sending me pictures of fabric and also made a lot of video calls to show me the kind of fabric that I had in mind. It was like she knew exactly what I wanted. The whole process was a breeze and stress free from me. The Drapes showed up at my place in the US in a span of two weeks. That's how quick the process was. I would highly recommend working with Sushma if you are thinking of shopping at Darpan.</p>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- Left and right control-->
+                <a class="left carousel-control" style="display:none;" href="#myCarousel2" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left" style="color:#fff !important;"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="right carousel-control" style="display:none;" href="#myCarousel2" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right" style="color:#fff !important;"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix t-b-m5 mobile-hide">
+        <div class="container" style='background: #959595;'>
+            <h3 style="color:#fff; text-align:center; padding-top:10px; padding-bottom:10px;"><strong>Google Review</strong></h3>
+            <div id="myCarousel4" class="carousel slide" data-ride="carousel">
+                <!-- Indicators -->
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel4" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel4" data-slide-to="1"></li>
+                    <li data-target="#myCarousel4" data-slide-to="2"></li>
+                    <li data-target="#myCarousel4" data-slide-to="3"></li>
+
+                </ol>
+                <!-- Wrapper for slides -->
+                <div class="carousel-inner" style="padding-bottom:70px">
+                    <div class="item active">
+                        <div style="text-align:center;">
+                            <img src="DirectCampaignFiles/img/img-ss1.png" class="w-100" />
+                        </div>
+                    </div>
+                    <div class="item ">
+                        <div style="text-align:center;">
+                            <img src="DirectCampaignFiles/img/img-ss2.png" class="w-100" />
+                        </div>
+                    </div>
+                    <div class="item ">
+                        <div style="text-align:center;">
+                            <img src="DirectCampaignFiles/img/img-ss3.png" class="w-100" />
+                        </div>
+                    </div>
+                    <div class="item ">
+                        <div style="text-align:center;">
+                            <img src="DirectCampaignFiles/img/img-ss4.png" class="w-100" />
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- Left and right control-->
+                <a class="left carousel-control" href="#myCarousel4" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left" style="color:#fff !important;"></span>
+                    <span class="sr-only">Previous</span>
+                </a>
+                <a class="right carousel-control" href="#myCarousel4" data-slide="next">
+                    <span class="glyphicon glyphicon-chevron-right" style="color:#fff !important;"></span>
+                    <span class="sr-only">Next</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="bor-btm">
+            <div class="clearfix row mobile-hide" style="text-align:center;">
+                <img src="DirectCampaignFiles/img/NRI-LP.jpg" width="1000" />
+
+            </div>
+
+            <div class="clearfix row mobile-visible" style="text-align:center;">
+                <img src="DirectCampaignFiles/img/NRI-LP-min111.jpg" width="100%" />
+            </div>
+        </div>
+    </div>
+
+
+
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+    <script src="DirectCampaignFiles/js/jquery.min.js"></script>
+    <script src="DirectCampaignFiles/js/bootstrap.min.js"></script>
+    <script src="DirectCampaignFiles/js/scripts.js"></script>
+    <script src="DirectCampaignFiles/js/jquery.js"></script>
+    <script>
+        jQuery(document).ready(function ($) {
+            $(".accordion_example").smk_Accordion();
+            $(".accordion_example1").smk_Accordion();
+        });
+    </script>
+
+    <script type="text/javascript" src="DirectCampaignFiles/js/jquery.pjScrollUp.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            window.location.href = "@baseurl@DarpanApp.BLL.Common.EncodeURL(ViewBag.Name)/direct-campaign/acknowledgement.html?from=@(ViewBag.From != null && ViewBag.From != "" ? DarpanApp.BLL.Common.EncodeURL(ViewBag.From) : "")#contact";
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+
+    <script type="text/javascript">
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your Name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your Email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid Email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo').focus(); return false; }
+
+            if ($('#ZipCode').val() == '') { alert('Please enter your Zip Code.'); $('#ZipCode').focus(); return false; }
+
+            //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your Country.'); $('#Country').focus(); return false; }
+            if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+
+            if ($('#Field1').val() == '') { alert('Please select I Prefer.'); $('#Field1').focus(); return false; }
+
+
+
+
+            //if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            //
+
+            return true;
+        }
+    </script>
+
+    <!-- Google Code for landing Conversion Page -->
+    <script type="text/javascript">
+        /// <![CDATA[ /
+        var google_conversion_id = 949554986;
+        var google_conversion_language = "en";
+        var google_conversion_format = "3";
+        var google_conversion_color = "ffffff";
+        var google_conversion_label = "FSLwCNnHymEQqp7kxAM";
+        var google_remarketing_only = false;
+        /// ]]> /
+    </script>
+    <script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+    </script>
+    <noscript>
+        <div style="display: inline;">
+            <img height="1" width="1" style="border-style: none;" alt="" src="//www.googleadservices.com/pagead/conversion/949554986/?label=FSLwCNnHymEQqp7kxAM&amp;guid=ON&amp;script=0" />
+        </div>
+    </noscript>
+
+
+    <!-- Meta Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '553995102576496');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display:none"
+             src="https://www.facebook.com/tr?id=553995102576496&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+
+
+
+
+    <script>
+        var LC_API = LC_API || {};
+        LC_API.on_chat_started = function () {
+            // track this chat in Google AdWords
+            var google_conversion_id, google_conversion_label, img;
+
+            google_conversion_id = '949554986';
+            google_conversion_label = '48SbCLKa_18Qqp7kxAM';
+            img = new Image(1, 1);
+            img.src = 'http://www.googleadservices.com/pagead/conversion/' + google_conversion_id + '/?label=' + google_conversion_label + '&script=0';
+        };
+    </script>
+
+
+</body>
+</html>

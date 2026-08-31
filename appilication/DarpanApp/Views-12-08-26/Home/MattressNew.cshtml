@@ -1,0 +1,968 @@
+﻿@{         
+    List<DarpanApp.Entities.InnerPages> lstInnerPages = new List<DarpanApp.Entities.InnerPages>();
+    DarpanApp.BLL.InnerPages _InnerPages = new DarpanApp.BLL.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesCurtainOffers = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesContentSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesFooterSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesScrollSection = new DarpanApp.Entities.InnerPages();
+    DarpanApp.Entities.InnerPages objInnerPagesBannerImage2 = new DarpanApp.Entities.InnerPages();
+    int status = 0;
+    lstInnerPages = _InnerPages.GetInnerPagesGetList(ref status);
+
+    if (lstInnerPages != null && lstInnerPages.Count != 0)
+    {
+        objInnerPagesCurtainOffers = lstInnerPages.Find(x => x.Heading == "Mattress OFFERS");
+        objInnerPagesContentSection = lstInnerPages.Find(x => x.Heading == "Mattress Content Section");
+        objInnerPagesFooterSection = lstInnerPages.Find(x => x.Heading == "Mattress Footer Section");
+        objInnerPagesScrollSection = lstInnerPages.Find(x => x.Heading == "Mattress Scrolling Section");
+        objInnerPagesBannerImage2 = lstInnerPages.Find(x => x.Heading == "Mattress 2nd Banner Image");
+
+    }    
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-5BFRK7N');</script>
+    <!-- End Google Tag Manager -->
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="@objInnerPagesContentSection.PageTitle" />
+    <meta name="Description" content="@objInnerPagesContentSection.MetaDescription" />
+    <meta name="Keywords" content="@objInnerPagesContentSection.MetaKeywords" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/mattress" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="https://nri.darpanfurnishings.com/mattress/" />
+    <meta property="og:image" content="https://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Darpan Furnishings | Leading mattress dealer in Hyderabad, Telangana.</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="MattressFiles-New/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="MattressFiles-New/css/grayscale.css" rel="stylesheet">
+    <link href="MattressFiles-New/css/style.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
+    <script type="text/javascript" src="MattressFiles-New/js/Common.js"></script>
+
+    <!-- Custom Fonts -->
+    <link href="MattressFiles-New/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href='https://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <style type="text/css">
+        body{
+            color:#000;
+        }
+        label {
+            margin-right: 5px;
+            /*font-family: 'Arial','sans-serif';*/
+            font-family: 'Poppins', 'sans-serif';
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .d-flex{
+            display:flex;
+        }
+            .d-flex .dropdown {
+                width: 28%;
+            }           
+            .d-flex .dropdown button {
+                background-color: #e8eeef;
+                color:#000 !important;
+            }
+            .d-flex input {
+                margin: 5px -5px 5px 0px !important
+            }
+        select {
+            width: 100%;
+        }
+
+        label:hover {
+            text-shadow: 0 1px 1px rgba(0,0,0,.4);
+        }
+
+        .buttonStyle {
+            border-radius: 8px;
+            -moz-border-radius: 8px;
+            border: 2px solid #EFE6BF;
+        }
+
+      
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            font-size: 13px;
+            font-weight: 500;
+            background-color: white;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+            color: #464646;
+            transition: all .3s;
+            min-width: 50px;
+            transform: translate(-100%);
+        }
+        .form_container .dropdown{
+            display:flex;
+        }
+        .dropdown-menu.open {
+            transform: translate(0%);
+        }
+
+
+            input, select{height:36px !important;width:100% !important;}
+        .btn-group {
+            position: relative;
+            display: inline-block;
+            vertical-align: top;
+        }
+
+        .dropdown-menu li {
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            formUrlParamFlds();
+            //            $('.dropdown-toggle').text($('.dropdown-menu').find('a').attr('dvalue'));
+
+            $('.dropdown-toggle').on('click', function () {
+                $('.dropdown-menu').toggleClass('open');
+
+            });
+
+            $('.dropdown-menu li').on('click', function () {
+
+                var dvElem = $(this).parent().parent();
+
+                dvElem.find('.dropdown-toggle').text($(this).find('a').attr('dvalue'));
+                $('.dropdown-menu').removeClass('open');
+                $(dvElem).next().focus();
+            });
+        });
+
+        function formUrlParamFlds() {
+
+            const queryString = window.location.search;
+            var arrVal = ['utm_content', 'utm_term', 'utm_campaign', 'utm_channel', 'utm_medium', 'utm_source'];
+            var arrNames = ['sUtmContent', 'sUtmTerm', 'sUtmCampaign', 'iChannelId', 'iUtmMedium', 'iChannelId'];
+            var iLen = arrNames.length, sParam;
+
+            const urlParams = new URLSearchParams(queryString);
+
+            if (iLen > 0) {
+                for (var i = 0; i < iLen; i++) {
+                    if (urlParams.get(arrVal[i]) != null)
+                        createHiddenflds(arrNames[i], urlParams.get(arrVal[i]));
+                }
+            }
+
+            function createHiddenflds(fldNmVal, fldVal) {
+                var dvWebform = document.getElementById("dvWebform"), arrElems, elem = null;
+                arrElems = $('[value=' + fldNmVal + ']');
+                if (arrElems != null && arrElems.length > 0) {
+                    var tr;
+                    elem = arrElems[0];
+                    tr = elem.parentNode.parentNode;
+                    elem = tr.cells[1].children[0];
+                    if (elem.tagName == 'SELECT') {
+
+                        var iLen = elem.options.length, k, bSelect = false;
+                        if (iLen > 0) {
+                            for (k = 0; k < iLen; k++) {
+                                var txt = (elem.options[k].innerText);
+
+                                if (txt.trim() == fldVal) {
+                                    bSelect = true;
+                                    elem.options[k].selected = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (bSelect == false) {
+                            var newOption = document.createElement('option'), optionText;
+                            optionText = document.createTextNode(fldVal);
+                            newOption.appendChild(optionText);
+                            newOption.setAttribute('value', fldVal);
+                            elem.appendChild(newOption);
+                            elem.options[elem.length - 1].selected = true;
+                        }
+                    }
+                    else
+                        elem.setAttribute("value", fldVal);
+                }
+                if (elem == null) {
+                    var txtFld = document.createElement("INPUT");
+                    txtFld.name = "FNames";
+                    txtFld.type = "hidden";
+                    txtFld.setAttribute("value", fldNmVal);
+                    dvWebform.appendChild(txtFld);
+
+                    txtFld = document.createElement("INPUT");
+                    txtFld.name = "FValues";
+                    txtFld.type = "hidden";
+                    txtFld.setAttribute("value", fldVal);
+                    dvWebform.appendChild(txtFld);
+                }
+
+            }
+        }
+
+        function onClkValidateLeadInfo() {
+            var arrElements, tdLabel, bMandatory = true;
+            arrElements = document.forms["frmLeadInfo"].elements;
+            for (var i = 0; i < arrElements.length; i++) {
+                switch (arrElements[i].type) {
+                    case 'text':
+                    case 'hidden':
+                    case 'password':
+                    case 'textarea':
+                    case 'date':
+                    case 'file':
+                        if (arrElements[i].getAttribute("mandatory") == 1) {
+                            if ((arrElements[i].value).length == 0)
+                                bMandatory = false;
+                        }
+                        if (arrElements[i].getAttribute("controlType") != null && arrElements[i].getAttribute("controlType") == 12) {
+                            var elem = $(arrElements[i]), dvElem, arrElem;
+                            dvElem = elem.parent();
+                            arrElem = $(dvElem).find('input');
+                            arrElem[1].value = dvElem.find('.dropdown-toggle').text().trim() + "" + arrElem[0].value;
+                        }
+                        break;
+                    case 'select-one':
+                        if (arrElements[i].getAttribute("mandatory") == 1) {
+                            if (arrElements[i].value <= 0)
+                                bMandatory = false;
+                        }
+                        break;
+                }
+                if (!bMandatory) {
+                    tdLabel = arrElements[i].parentNode.previousSibling;
+                    while (tdLabel.nodeType != 1)
+                        tdLabel = tdLabel.previousSibling;
+                    alert((tdLabel.textContent).replace(/^\s+|\s+$/, '') + " is mandatory");
+                    //                                        alert((tdLabel.innerText).replace(/^\s+|\s+$/, '')+" is mandatory");
+                    arrElements[i].focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+        var TYPE_NUMERIC = 2;
+        var TYPE_FLOAT = 3;
+        var TYPE_DATE = 4;
+
+        //var TYPE_NUMERIC=2,TYPE_FLOAT=3,TYPE_DATE=4;
+
+        if (document.captureEvents) {
+            if (Event.KEYUP)
+                document.captureEvents(Event.KEYUP);
+        }
+
+        function checkInput(objTxt, iType) {
+            var evt, keycode;
+            if (window.event)
+                evt = window.event;
+            else
+                evt = window.Event;
+
+            keycode = evt.keyCode;
+
+            if (keycode != 9 && keycode != 16) {  //9-tab,16-shift+tab
+                if (keycode != 37 && keycode != 39 && keycode != 8 && keycode != 46 && keycode != 36 && keycode != 35) {               // left arrow,right arrow, backspace, delete , Home , End
+                    if (iType == TYPE_NUMERIC)//Numeric
+                    {
+                        objTxt.value = objTxt.value.replace(/([^\-0-9])/g, "");
+                        //objTxt.value = objTxt.value.replace(/([^/\d])/g,"");
+
+                        if (objTxt.value.lastIndexOf("-") > 0)
+                            objTxt.value = objTxt.value.substring(0, objTxt.value.lastIndexOf("-"));
+                    }
+                    else if (iType == TYPE_FLOAT)//Float
+                    {
+                        objTxt.value = objTxt.value.replace(/([^.\-0-9])/g, "");
+
+                        if (objTxt.value.lastIndexOf("-") > 0)
+                            objTxt.value = objTxt.value.substring(0, objTxt.value.lastIndexOf("-"));
+                        if (objTxt.value.indexOf(".") != objTxt.value.lastIndexOf("."))
+                            objTxt.value = objTxt.value.substring(0, objTxt.value.lastIndexOf("."));
+                    }
+                    else if (iType == TYPE_DATE)//date
+                    {
+                        //checkDateFormat(objTxt);
+                    }
+                }
+            }
+
+        }
+
+        function checkDateFormat(objTxt) {
+            return; // not checking for date.
+            for (var i = 0; i < objTxt.value.length; i++) {
+                if (i == 2 || i == 5) {
+                    if (objTxt.value.charAt(i) != "/")
+                        objTxt.value = objTxt.value.substring(0, i);
+                }
+                else if ((objTxt.value.lastIndexOf("/")) != (objTxt.value.indexOf("/")) && (objTxt.value.lastIndexOf("/") != -1)) {
+                    if ((objTxt.value.lastIndexOf("/") - objTxt.value.indexOf("/")) != 3)
+                        objTxt.value = objTxt.value.substring(0, objTxt.value.lastIndexOf("/"))
+                }
+                else if (objTxt.value.indexOf("/") != -1) {
+                    if (objTxt.value.indexOf("/") < 2)
+                        objTxt.value = objTxt.value.replace(/([^0-9])/g, "");
+                }
+                if (objTxt.value.charAt(3) == "/" || objTxt.value.charAt(4) == "/") {
+                    objTxt.value = objTxt.value.substring(0, objTxt.value.indexOf("/") + 1);
+                }
+                objTxt.value = objTxt.value.replace(/([^\/0-9])/g, "");
+
+                //objTxt.value = objTxt.value.replace(/^(\d{3}\/d{2}\/d{4})$/);
+            }
+        }
+        function uploadFile(fileInput, sId, sUrl, iFieldId) {
+            var sValue = fileInput.value;
+            sValue = sValue.substring(sValue.lastIndexOf("\\") + 1);
+
+            var elem = fileInput.nextSibling;
+            while (elem && elem.nodeType != 1)// 1=Element_Node
+            {
+                elem = elem.nextSibling;
+            }
+
+            var objFile = fileInput.files[0], objRegExp = /^(image\/bmp|image\/gif|image\/jpeg|image\/png|image\/tiff)$/i; // filter for image files;
+            if (!objRegExp.test(objFile.type) && fileInput.getAttribute("accept") != null) {
+                fileInput.value = "";
+                alert("Invalid image file");
+                return false;
+            }
+            else {
+                elem.value = sValue;
+                sUrl = sUrl + "?JSESSIONID=" + sId + "&uploadFileName=" + sValue + "&uploadFieldId=" + iFieldId;
+
+                var vFD = new FormData();
+                vFD.append('upload', objFile);
+                var oXHR = new XMLHttpRequest();
+                //            oXHR.upload.addEventListener('progress', null, false);
+                //            oXHR.addEventListener('load', uploadFinish, false);
+                //            oXHR.addEventListener('error', uploadError, false);
+                //            oXHR.addEventListener('abort', uploadAbort, false);
+
+                oXHR.open('POST', sUrl);
+                oXHR.send(vFD);
+            }
+
+        }
+        function onClkCheckboxes(objchk) {
+            objchk.parentNode.parentNode.children[1].value = objchk.checked ? 1 : 0;
+        }
+
+    </script>
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <!-- Global site tag (gtag.js) - Google Ads: 949554986 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-949554986"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'AW-949554986');
+    </script>
+
+
+
+
+
+    <style>
+        .header-li {
+            justify-content: flex-end;
+            width: 100%;
+            display: flex;
+        }
+
+        .head-icon {
+            color: #8a000c;
+            font-weight: 500 !important;
+            font-size: 31px !important;
+            background-color: #ffffff;
+            border-radius: 30px;
+            margin-right: 30px !important;
+        }
+
+        .fa-phone::before {
+            content: "\f095";
+            margin-left: 2px;
+        }
+
+        .fa {
+            padding: 10px !important;
+            font-size: 23px !important;
+        }
+
+        .header-li .fa-phone {
+            padding: 10px 12px;
+            border-radius: 50px;
+        }
+
+        .header-li .fa-whatsapp {
+            padding: 10px 13px;
+            border-radius: 50px;
+        }
+        .dropdown-menu.open{
+            display:block !important
+        }
+    </style>
+
+</head>
+
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BFRK7N"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
+
+
+
+
+    <!-- End Google Tag Manager (noscript) -->
+    @*<div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style" style="left: 0px; top: 30%;">
+            <a class="a2a_button_facebook"></a>
+            <a class="a2a_button_twitter"></a>
+            <a class="a2a_button_google_plus"></a>
+            <a class="a2a_button_linkedin"></a>
+            <a class="a2a_button_whatsapp mobile-visible"></a>
+        </div>*@
+    @*<section class="header desktop-banner">
+            <nav class="navbar-dark fixed-top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-3">
+                            <a href="mattress"><img src="WallpapersNew2022/images/logo.png" class=" logo-image" alt="home experts logo" style="float:left;"></a>
+
+                        </div>
+                        <div class="col-9" style="margin:0px;">
+                            <a href="tel:9642528833" class="fa fab fa-phone head-icon" style="float: right; float: right; line-height: 64px; font-size: 22px; padding-left: 22px;"> 9642528833</a>
+                            <a href=" https://api.whatsapp.com/send?phone=919642528833&text=Hi,%20please%20send%20the%20latest%20Mattress%20Offers" class="fa fab fa-whatsapp head-icons"></a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </section>*@
+    <div class="row header" style="align-items:center; padding:10px 0px;">
+
+
+        <div class="col-md-6">
+            <a href="https://www.darpanfurnishings.com/" target="_blank">
+                <img src="bedding-solution/img/logo.jpg" class="img-resp" alt="logo" / height="80">
+            </a>
+        </div>
+        <div class="col-md-6">
+            <div class="header-li d-flex align-center" w-100 style="margin-top:20px;">
+                <a href="tel:9642528833" class="fa fab fa-phone head-icon"> 9642528833</a>
+                <a href="https://api.whatsapp.com/send?phone=919642528833&text=Hi,%20please%20send%20the%20latest%20offer%20details" class="fa fab fa-whatsapp head-icon"></a>
+               
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- Navigation -->
+    <!--<nav class="navbar navbar-custom navbar-fixed-top" role="navigation">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse"><i class="fa fa-bars"></i>Menu</button>
+            </div>-->
+    <!-- Collect the nav links, forms, and other content for toggling -->
+    <!--<div class="collapse navbar-collapse navbar-right navbar-main-collapse">
+        Html.Raw(objInnerPagesScrollSection.Description)
+    </div>-->
+    <!-- /.navbar-collapse -->
+    <!--<script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+    </div>-->
+    <!-- /.container -->
+    <!--</nav>-->
+    <div class="top_container" id="page1">
+        @Html.Raw(objInnerPagesContentSection.Description)
+    </div>
+    <div class="yellow_container" id="page2">
+
+
+        <div class="container">
+            <div class="row">
+                @Html.Raw(objInnerPagesBannerImage2.Description)
+                <div class="col-md-4">
+                    <div class="form_container">
+
+                        @Html.Raw(objInnerPagesCurtainOffers.Description)
+
+                        <form name="frmLeadInfo" id="frmLeadInfo" onsubmit="return onClkValidateLeadInfo();" action="http://103.145.36.138:8080/streamline/module/webForm!saveWebForm.do" method="post">
+                            <input type='hidden' name='requestedSession' id='requestedSession' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='F688ECAA7773CBB4BFEEC9F6E148AE03.tomcat9_1' cdatatype='1' class='alignLeft null'><div style='display:none' id='msgrequestedSession'></div><input type='hidden' name='templateId' id='templateId' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='2' cdatatype='1' class='alignLeft null'><div style='display:none' id='msgtemplateId'></div><input type='hidden' name='companyCode' id='hfCompanyCode' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='0E0' cdatatype='1' class='alignLeft null'><div style='display:none' id='msghfCompanyCode'></div><div id="dvWebform" style="width:98%;overflow-y:auto;height:96%;background:#FAFBF7;border-radius:8px;-moz-border-radius:8px;padding:8px; border:3px solid #EFE6BF;">
+                                <table align=center cellpadding=2 cellspacing=0>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  First Name</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='sFirstName' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'><input type='text' name='FValues' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' cdatatype='1' class='alignLeft ' dataTypeId=0 fieldName= style='width:100%;' mandatory='1'></td>
+                                    </tr>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  Email</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='sEmail' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'><input type='text' name='FValues' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' cdatatype='1' class='alignLeft ' dataTypeId=0 fieldName= style='width:100%;' mandatory='1'></td>
+                                    </tr>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  Mobile</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='sMobile' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'>
+                                            <div class="d-flex">
+                                                <div class="dropdown">
+                                                    <button class="btn dropdown-toggle" type="button" id="ddbutton3" data-bs-toggle="dropdown" style='margin-left: -0.1em;'>
+                                                        +91
+                                                    </button>
+
+                                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                                                        <li><a class="dropdown-item"  dvalue='+93'>Afghanistan(+93)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+355'>Albania(+355)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+213'>Algeria(+213)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1684'>American Samoa(+1684)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+376'>Andorra(+376)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+244'>Angola(+244)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1264'>Anguilla(+1264)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+1268'>Antigua and Barbuda(+1268)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+54'>Argentina(+54)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+374'>Armenia(+374)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+297'>Aruba(+297)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+61'>Australia(+61)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+43'>Austria(+43)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+994'>Azerbaijan(+994)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1242'>Bahamas(+1242)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+973'>Bahrain(+973)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+880'>Bangladesh(+880)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+375'>Belarus(+375)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+32'>Belgium(+32)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+501'>Belize(+501)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+229'>Benin(+229)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1441'>Bermuda(+1441)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+975'>Bhutan(+975)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+975'>Bhutan(+975)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+591'>Bolivia(+591)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+387'>Bosnia and Herzegovina(+387)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+267'>Botswana(+267)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+55'>Brazil(+55)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+673'>Brunei(+673)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+673'>Brunei (BND)(+673)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+359'>Bulgaria(+359)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+226'>Burkina Faso(+226)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+257'>Burundi(+257)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+855'>Cambodia(+855)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+237'>Cameroon(+237)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1'>Canada(+1)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+238'>Cape Verde(+238)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1345'>Cayman Islands(+1345)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+236'>Central African Republic(+236)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+235'>Chad(+235)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+56'>Chile(+56)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+86'>China(+86)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+61'>Christmas Island(+61)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+61'>Cocos (Keeling) Islands(+61)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+57'>Colombia(+57)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+269'>Comoros(+269)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+242'>Congo/Brazzaville(+242)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+682'>Cook Islands(+682)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+225'>Cote dIvoire(+225)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+385'>Croatia(+385)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+53'>Cuba(+53)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+53'>Cuba (CUB)(+53)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+357'>Cyprus(+357)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+420'>Czech Republic(+420)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+45'>Denmark(+45)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+253'>Djibouti(+253)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1767'>Dominica(+1767)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1809'>Dominican Republic(+1809)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+593'>Ecuador(+593)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+20'>Egypt(+20)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+503'>El Salvador(+503)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+240'>Equatorial Guinea(+240)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+291'>Eritrea(+291)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+372'>Estonia(+372)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+500'>Falkland Islands(+500)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+298'>Faroe Islands(+298)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+679'>Fiji(+679)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+358'>Finland(+358)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+33'>France(+33)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+594'>French Guiana(+594)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+689'>French Polynesia(+689)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+241'>Gabon(+241)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+220'>Gambia(+220)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+995'>Georgia(+995)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+49'>Germany(+49)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+233'>Ghana(+233)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+350'>Gibraltar(+350)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+30'>Greece(+30)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+299'>Greenland(+299)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1473'>Grenada(+1473)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+590'>Guadeloupe(+590)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1671'>Guam(+1671)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+502'>Guatemala(+502)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+224'>Guinea(+224)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+245'>Guinea-Bissau(+245)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+592'>Guyana(+592)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+509'>Haiti(+509)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+39'>Holy See (Vatican City)(+39)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+504'>Honduras(+504)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+852'>Hong Kong(+852)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+36'>Hungary(+36)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+91'>India(+91)</a></li>
+                                                        <li><a class="dropdown-item" dvalue='+62'>Indonesia(+62)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+98'>Iran(+98)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+964'>Iraq(+964)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+353'>Ireland(+353)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+353'>Ireland (IRL)(+353)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+972'>Israel(+972)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+39'>Italy(+39)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1876'>Jamaica(+1876)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+81'>Japan(+81)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+962'>Jordan(+962)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+7'>Kazakhstan(+7)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+254'>Kenya(+254)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+686'>Kiribati (KIR)(+686)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+965'>Kuwait(+965)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+996'>Kyrgyzstan(+996)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+856'>Laos(+856)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+371'>Latvia(+371)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+961'>Lebanon(+961)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+266'>Lesotho(+266)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+231'>Liberia(+231)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+218'>Libya(+218)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+423'>Liechtenstein(+423)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+370'>Lithuania(+370)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+352'>Luxembourg(+352)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+853'>Macau(+853)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+261'>Madagascar(+261)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+265'>Malawi(+265)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+60'>Malaysia(+60)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+960'>Maldives(+960)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+223'>Mali(+223)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+356'>Malta(+356)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+692'>Marshall Islands(+692)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+596'>Martinique(+596)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+222'>Mauritania(+222)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+230'>Mauritius(+230)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+262'>Mayotte(+262)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+52'>Mexico(+52)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+691'>Micronesia(+691)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+373'>Moldova(+373)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+377'>Monaco(+377)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+976'>Mongolia(+976)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+382'>Montenegro(+382)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1664'>Montserrat(+1664)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+212'>Morocco(+212)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+258'>Mozambique(+258)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+95'>Myanmar (Burma)(+95)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+264'>Namibia(+264)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+674'>Nauru(+674)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+977'>Nepal(+977)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+599'>Netherlands(+599)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+31'>Netherlands Antilles(+31)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+687'>New Caledonia(+687)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+64'>New Zealand(+64)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+505'>Nicaragua(+505)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+227'>Niger(+227)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+234'>Nigeria(+234)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+683'>Niue(+683)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+672'>Norfolk Island(+672)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+850'>North Korea(+850)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1670'>Northern Mariana Islands(+1670)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+47'>Norway(+47)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+968'>Oman(+968)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+92'>Pakistan(+92)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+680'>Palau(+680)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+507'>Panama (PAB)(+507)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+675'>Papua New Guinea(+675)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+595'>Paraguay(+595)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+51'>Peru(+51)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+63'>Philippines(+63)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+870'>Pitcairn Islands(+870)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+48'>Poland(+48)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+351'>Portugal(+351)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1787'>Puerto Rico(+1787)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+974'>Qatar(+974)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+389'>Republic of Macedonia(+389)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+262'>Réunion(+262)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+7'>Russia(+7)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+250'>Rwanda(+250)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1869'>Saint Kitts and Nevis(+1869)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1758'>Saint Lucia(+1758)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1784'>Saint Vincent and The Grenadines(+1784)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+685'>Samoa(+685)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+378'>San Marino(+378)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+239'>São Tome and Principe(+239)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+966'>Saudi Arabia(+966)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+44'>Scotland (United Kingdom)(+44)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+221'>Senegal(+221)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+381'>Serbia(+381)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+248'>Seychelles(+248)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+232'>Sierra Leone(+232)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+65'>Singapore(+65)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+421'>Slovakia(+421)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+386'>Slovenia(+386)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+677'>Solomon Islands(+677)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+252'>Somalia(+252)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+27'>South Africa(+27)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+82'>South Korea(+82)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+34'>Spain(+34)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+94'>Sri Lanka(+94)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+249'>Sudan(+249)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+597'>Suriname(+597)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+47'>Svalbard and Jan Mayen(+47)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+268'>Swaziland(+268)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+46'>Sweden(+46)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+41'>Switzerland(+41)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+963'>Syria(+963)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+886'>Taiwan(+886)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+992'>Tajikistan (TJK)(+992)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+255'>Tanzania(+255)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+66'>Thailand(+66)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+228'>Togo(+228)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+690'>Tokelau(+690)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+676'>Tonga(+676)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1868'>Trinidad and Tobago(+1868)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+216'>Tunisia(+216)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+90'>Turkey(+90)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+993'>Turkmenistan(+993)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1649'>Turks and Caicos Islands(+1649)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+688'>Tuvalu(+688)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+256'>Uganda(+256)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+380'>Ukraine(+380)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+971'>United Arab Emirates(+971)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+44'>United Kingdom(+44)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1'>United States of America(+1)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+598'>Uruguay(+598)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+998'>Uzbekistan(+998)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+678'>Vanuatu(+678)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+58'>Venezuela(+58)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+84'>Vietnam(+84)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+1340'>Virgin Islands(+1340)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+681'>Wallis and Futuna Islands(+681)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+212'>Western Sahara (ESH)(+212)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+967'>Yemen(+967)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+260'>Zambia(+260)</a></li>
+                                                        <li><a class="dropdown-item"  dvalue='+263'>Zimbabwe(+263)</a></li>
+                                                    </ul>
+
+                                                </div>
+                                                <input type='text' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,2,false,event);' cdatatype='2' class='alignLeft ' dataTypeId=0 controlType=12 fieldName= style='width:280px;' mandatory='1'><input type='hidden' name='FValues' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' cdatatype='1' class='alignLeft null' dataTypeId=0 style='width:280px;'>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  I currently reside in:</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='Icurrentlyresidein' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'>
+                                            <select name="FValues" mandatory="1" fieldName="">
+                                                <option value="-1"></option>
+                                                <option value="1">
+                                                    Hyderabad
+                                                </option>
+                                                <option value="2">
+                                                    Secunderabad
+                                                </option>
+                                                <option value="3">
+                                                    Other
+                                                </option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  I am looking for a mattress and would like to</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='Iamlookingforamattresswouldliketo' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'>
+                                            <select name="FValues" mandatory="1" fieldName="">
+                                                <option value="-1"></option>
+                                                <option value="1">
+                                                    Get 20% OFF on new mattress
+                                                </option>
+                                                <option value="2">
+                                                    Know all the above offers
+                                                </option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  I prefer being contacted by:</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='Ipreferbeingcontactedby' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'>
+                                            <select name="FValues" mandatory="1" fieldName="">
+                                                <option value="-1"></option>
+                                                <option value="1">
+                                                    E-Mail
+                                                </option>
+                                                <option value="2">
+                                                    Phone call
+                                                </option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class='tdLayout'>
+                                            <label>  Pin Code</label>
+                                            <input type='hidden' name='FNames' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' value='sPinCode' cdatatype='1' class='alignLeft null'>
+                                        </td>
+                                        <td class='tdLayout'><input type='text' name='FValues' spellcheck='true' autocorrect='on' onKeyUp='checkInput(this,1,false,event);' cdatatype='1' class='alignLeft ' dataTypeId=0 fieldName= style='width:100%;' mandatory='1'></td>
+                                    </tr>
+                                    <tr><td class='tdLayout' align='right' colspan='2'></td></tr>
+                                    <tr>
+                                        <td class='tdLayout' align='right' colspan='2'>
+                                            <input class="buttonStyle" type="submit" accesskey="S" style="width:80px;height:30px;" value="Submit">
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </form>
+
+                    </div>
+                    @*<span style="float: left; padding-left: 20px; color: #000;">*Conditions apply</span>*@
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact Section -->
+    <!-- Footer -->
+    <footer>
+        @Html.Raw(objInnerPagesFooterSection.Description)
+    </footer>
+    <script type="text/javascript">
+        var __lc = {};
+        __lc.license = 6155101;
+
+        (function () {
+            var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+            lc.src = ('https:' == document.location.protocol ? 'https://' : 'https://') + 'cdn.livechatinc.com/tracking.js';
+            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+        })();
+    </script>
+    <!-- jQuery -->
+    <script src="MattressFiles-New/js/jquery.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="MattressFiles-New/js/bootstrap.min.js"></script>
+
+
+    <!-- Plugin JavaScript -->
+    <script src="MattressFiles-New/js/jquery.easing.min.js"></script>
+
+    <!-- Custom Theme JavaScript -->
+    <script src="MattressFiles-New/js/grayscale.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $(document).pjScrollUp({
+                imgSrc: "img/toparrow.png"
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        function Validate() {
+            if ($('#Name').val() == '') { alert('Please enter your name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid email id.'); $('#Email').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your phone no.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit phone no.'); $('#PhoneNo').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your country.'); $('#Country').focus(); return false; }
+            if ($('#ZipCode').val() == '') { alert('Please enter your Pin Code.'); $('#ZipCode').focus(); return false; }
+
+            if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            return true;
+        }
+    </script>
+
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-52116887-2', 'auto');
+        ga('send', 'pageview');
+
+    </script>
+
+    <!-- Facebook Pixel Code -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+            document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '1020013174715495');
+        fbq('track', 'PageView');
+    </script>
+    <noscript>
+        <img height="1" width="1" style="display: none"
+             src="https://www.facebook.com/tr?id=1020013174715495&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+</body>
+</html>

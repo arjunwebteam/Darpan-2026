@@ -1,0 +1,266 @@
+﻿@{
+    Layout = null;
+
+    string sortcolumn = (string)ViewBag.sortcolumn;
+    string sortorder = (string)ViewBag.sortorder;
+    Int64 Total = (Int64)ViewBag.total;
+    var PageNo = (Int64)ViewBag.pageno;
+    var Items = (Int64)ViewBag.items;
+
+    string EType = ViewBag.EType;
+
+    List<DarpanApp.Entities.Enquires> lstEnquires = ViewBag.lstEnquires;
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $('.closable').append('<span class="closelink" title="Close"></span>');
+
+        $('.closelink').click(function () {
+            $(this).parent().fadeOut('600', function () { $(this).remove(); });
+        });
+    });
+</script>
+
+<div class="row-fluid">
+    <div class="span12">
+        @if (Total == -1)
+        {
+            <div class="error-alert">Sorry failed processing your request.</div> 
+        }
+        else
+        {
+            <table class="table table-hover  table_vam table-black" id="uniList">
+                <thead>
+                    <tr>
+                        <th width="5%">
+                            SNo
+                        </th>
+                        <th width="10%">
+                            <a onclick="javascript:sortresult('Name');" class="white-t">
+                                Name
+                                @if (sortcolumn == "Name")
+                                {<img src="Content/images/sort_@(sortorder).gif" />}
+                            </a>
+                        </th>
+                        <th width="23%">
+                            <a onclick="javascript:sortresult('Email');" class="white-t">
+                                Email Id
+                                @if (sortcolumn == "Email")
+                                {<img src="Content/images/sort_@(sortorder).gif" />}
+                            </a>
+                        </th>
+                        <th width="12%">
+                            <a onclick="javascript:sortresult('PhoneNo');" class="white-t">
+                                Phone No
+                                @if (sortcolumn == "PhoneNo")
+                                {<img src="Content/images/sort_@(sortorder).gif" />}
+                            </a>
+                        </th>
+
+                        @if (EType == "Architect")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('ArchitectsWorkingIn');" class="white-t">
+                                    Architect/Int. Designer
+                                    @if (sortcolumn == "ArchitectsWorkingIn")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+                        else if (EType == "Corporate Gifting")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('LookingFor');" title="With regard to Diwali Gift for our workforce" class="white-t">
+                                    With regard to Diwali...
+                                    @if (sortcolumn == "LookingFor")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+                        else if (EType == "Diwali Radio Campaign")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('LookingFor');" title="I heard about this campaign on" class="white-t">
+                                    I heard about..
+                                    @if (sortcolumn == "LookingFor")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+
+                        else if (EType == "New Home Styling Campaign" || EType == "Darpan Wallpapers")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('LookingFor');" title="Styling Service I'am looking for..." class="white-t">
+                                    I'am looking for...
+                                    @if (sortcolumn == "LookingFor")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+
+                        }
+
+                        @if (EType == "Architect")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('SpecialiseIn');" class="white-t">
+                                    Specialise In
+                                    @if (sortcolumn == "SpecialiseIn")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+                        @*@if (EType == "combo offers")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('ZipCode');" class="white-t">
+                                   Pincode
+                                    @if (sortcolumn == "ZipCode")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }*@
+                        @if (EType == "combo offers")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('Country');" class="white-t">
+                                Selected store
+                                    @if (sortcolumn == "Country")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+
+
+
+                        else if (EType == "Corporate Gifting")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('SpecialiseIn');" title="We would like to gift our employees" class="white-t">
+                                    We would like..
+                                    @if (sortcolumn == "SpecialiseIn")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+                        else if (EType == "Corporate Gifting")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('SpecialiseIn');" title="We would like to gift our employees" class="white-t">
+                                    We would like..
+                                    @if (sortcolumn == "SpecialiseIn")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+                        else if (EType == "Diwali Radio Campaign")
+                        {
+                            <th width="15%">
+                                <a onclick="javascript:sortresult('SpecialiseIn');" title="For styling services, set-up a FREE consultation on..." class="white-t">
+                                    For styling services..
+                                    @if (sortcolumn == "SpecialiseIn")
+                                    {<img src="Content/images/sort_@(sortorder).gif" />}
+                                </a>
+                            </th>
+                        }
+                        <th width="10%" ;>
+                            <a onclick="javascript:sortresult('IsActive');" class="white-t">
+                                Status
+                                @if (sortcolumn == "IsActive")
+                                {<img src="Content/images/sort_@(sortorder).gif" />}
+                            </a>
+                        </th>
+                        <th width="15%">
+                            <a onclick="javascript:sortresult('UpdatedDate');" class="white-t">
+                                Posted On
+                                @if (sortcolumn == "UpdatedDate")
+                                {<img src="Content/images/sort_@(sortorder).gif" />}
+                            </a>
+                        </th>
+                        <th width="7%" class="white-t">
+                            Action
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (lstEnquires.Count != 0)
+                    {
+                        foreach (var item in lstEnquires)
+                        {   
+                    <tr>
+                        <td>
+                            @item.RId
+                        </td>
+                        <td class="t-t-c">
+                            @item.Name
+                        </td>
+                        <td class="t-t-c">
+                            @item.Email
+                        </td>
+                        <td class="t-t-c">
+                            @item.PhoneNo
+                        </td>
+                        @if (EType == "Architect")
+                        {
+                            <td>
+                                @(item.ArchitectsWorkingIn != null && item.ArchitectsWorkingIn != "" ? item.ArchitectsWorkingIn : "N/A")
+                            </td>
+                        }
+                        @*@if (EType == "combo offers")
+                        {
+                            <td>
+                                @(item.ZipCode != null && item.ZipCode != "" ? item.ZipCode : "N/A")
+                            </td>
+                        }*@
+                        @if (EType == "combo offers")
+                        {
+                            <td>
+                                @(item.Country != null && item.Country != "" ? item.Country : "N/A")
+                            </td>
+                        }
+
+                        else if (EType != "Sofa Fabric" && EType != "Mattress Exchange Offer" && EType != "Bed Sheet Offer" && EType != "Mattress offers" && EType != "New Home Owners" && EType != "combo offers")
+                        {
+                            <td>
+                                @(item.LookingFor != null && item.LookingFor != "" ? item.LookingFor : "N/A")
+                            </td>
+                        }
+                        @if (EType != "New Home Styling Campaign" && EType != "Sofa Fabric" && EType != "Mattress Exchange Offer" && EType != "Bed Sheet Offer" && EType != "Mattress offers" && EType != "New Home Owners" && EType != "Darpan Wallpapers" && EType != "combo offers")
+                        {
+                            <td>
+                                @(item.SpecialiseIn != null && item.SpecialiseIn != "" ? item.SpecialiseIn : "N/A")
+                            </td>
+                        }
+                        <td>
+                            <div class="admin-active">
+                                @(item.IsActive == true ? "Processed" : "Unprocessed")
+                                <ul>
+                                    <li><a style="cursor: pointer;" onclick="javascript:EnquiryStatus(@(item.EnquiryId));">@(item.IsActive == true ? "Unprocesses" : "Processes")</a></li>
+                                </ul>
+                            </div>
+                        </td>
+                        <td>
+                            @item.UpdatedDate.ToString("dd-MMM-yyyy")
+                        </td>
+                        <td>
+                            <a onclick="javascript:EnquiryView(@(item.EnquiryId));"><i class="icon-eye-open"></i></a>
+                            <a onclick="javascript:Delete(@(item.EnquiryId));"><i class="icon-trash"></i></a>
+                        </td>
+                    </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="norecords" colspan="8">No Enquries Found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@Html.Raw(DarpanApp.BLL.Common.SetPaging("pagination pagination-centered", Items, ref Total, PageNo))

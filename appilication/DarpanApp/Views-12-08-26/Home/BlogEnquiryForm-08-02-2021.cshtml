@@ -1,0 +1,199 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    @using System.Configuration
+    @{  
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="SKYPE_TOOLBAR" content="SKYPE_TOOLBAR_PARSER_COMPATIBLE" />
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base href="@(baseurl)" />
+    <title>DARPAN FURNISHINGS.</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="css1/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="css1/grayscale.css" rel="stylesheet">
+
+    <script type="text/javascript" src="Scripts/Common.js"></script>
+
+    <!-- Custom Fonts -->
+    <link href="font-awesome1/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="http://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css">
+    <link href='http://fonts.googleapis.com/css?family=Ubuntu' rel='stylesheet' type='text/css'>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+    </script>
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js1/1.4.2/respond.min.js"></script>
+    <![endif]--> 
+   @* <style>
+@('@')media screen and (max-height: 575px){
+#rc-imageselect, .g-recaptcha {transform:scale(0.77);-webkit-transform:scale(0.77);transform-origin:0 0;-webkit-transform-origin:0 0;}
+</style>*@
+</head>
+<body style="background: none; padding: 0; margin: 0;">
+    <div class="clearfix" id="divthankyou" style="display:none;">
+        <div class="clearfix row">
+            <div class="clearfix">
+                <div class="clearfix form-wrapper t-c">
+                    <h3 class="t-c b-m10 black-t">Thank You</h3>
+                    <div style="border: 1px solid #fff; padding: 10px; text-align: center; font-size: 16px; color: #000;">
+                        Hi, <span id="spanDName"></span>,
+                        <br />
+                        Thank you for sharing your requirement.
+                        <br />
+                        One of our executive will get in touch with you within 24 hours.
+                    </div>
+                </div>
+            </div>
+        </div>         
+    </div>
+    <div class="clearfix row">
+        <div class="clearfix">
+            @using (Html.BeginForm("PostBlogEnquiry", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+            {
+                <div style="margin:0px; padding:0px;" id="form1">
+                    <input type="hidden" value="@ViewBag.From" name="LookingFor" id="LookingFor" />
+                    <input type="hidden" value="Darpan Blog / @ViewBag.refer" name="HeardAbtUs" id="HeardAbtUs" />
+                    <input type="hidden" value="@ViewBag.rurl" name="returnurl" id="returnurl" />
+                    <div class="clearfix form-wrapper t-c">
+                        <h3 class="t-c b-m10 black-t">GET IN TOUCH</h3>
+                        <label class="black-t t-l">Name <span class="text-danger">*</span></label>
+                        <input type="text" id="Name" name="Name" class="form-control l-r-m0 t-m0 white-bg border" placehlder="Name" />
+                        <label class="black-t t-l">Email <span class="text-danger">*</span></label>
+                        <input type="text" id="Email" name="Email" class="form-control l-r-m0 t-m0 white-bg border" placehlder="Email" />
+                        <label class="black-t t-l">I currently reside in: <span class="text-danger">*</span></label>
+                        <select id="Country" name="Country" style="color: #666" class="form-control l-r-m0 t-m0 white-bg border">
+                            <option value="">Select</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Secunderabd">Secunderabad</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <label class="black-t t-l">Mobile Number <span class="text-danger">*</span></label>
+                        <div class="row" style="margin: 0 auto;">
+                            <div class="col-md-4 col-xs-4 col-sm-4 mobile-p0" style="padding-left: 0px;">
+                                <select id="ph" name="ph" style="margin-left: 0!important; width: 100%; color: #666" class="form-control l-r-m0 t-m0 white-bg border">
+                                    <option value="+1">+1</option>
+                                    <option>+43</option>
+                                    <option>+65</option>
+                                    <option>+60</option>
+                                    <option>+44</option>
+                                    <option selected="selected">+91</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8 col-xs-8 col-sm-8 mobile-p0" style="padding-right: 0; padding-left: 0;">
+                                <input type="text" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" style="margin-left: 0!important; margin-right: 0!important; width: 100%;" class="form-control l-r-m0 t-m0 white-bg border">
+                            </div>
+                        </div>
+                        <label class="black-t t-l">I prefer being contacted by: <span class="text-danger">*</span></label>
+                        <select style="color: #666" name="VisitingMonth" id="VisitingMonth" class="form-control l-r-m0 t-m0 white-bg border">
+                            <option value="">Select</option>
+                            <option value="E-mail">E-mail</option>
+                            <option value="Phone call">Phone call</option>
+                        </select> <br />
+                        @*<script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
+                        <div class="g-recaptcha" data-sitekey="6Ld_ZxcTAAAAADmsaVtb4GV12vOCIGPz0QW45TGp" style="display: inline-block;"></div>*@
+                        <div id="load" class="clearfix" style="display: none;">
+                            <img alt="load" class="" src="Content/images/loader.gif" />
+                        </div>
+                        <button type="submit" id="submitbtn" onclick="return Submit();">SUBMIT</button>
+                    </div>
+                </div>
+            }
+            </div>
+    </div>
+
+    <!-- jQuery -->
+    <script src="js/jquery.js"></script>
+    <!-- Bootstrap Core JavaScript -->
+    <script src="js/bootstrap.min.js"></script>
+    <script type="text/javascript">
+        function Validate() {
+            
+            if ($('#Name').val() == '') { alert('Please enter your name.'); $('#Name').focus(); return false; }
+            if ($('#Email').val() == '') { alert('Please enter your email id.'); $('#Email').focus(); return false; }
+            if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid email id.'); $('#Email').focus(); return false; }
+            if ($('#Country').val() == '') { alert('Please select your city.'); $('#Country').focus(); return false; }
+            if ($('#PhoneNo').val() == '') { alert('Please enter your mobile number.'); $('#PhoneNo').focus(); return false; }
+            var str = $('#PhoneNo').val();
+            var m = str.substring(0, 1);
+            if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+            var ph = $('#PhoneNo').val();
+            if (ph.length != 10) { alert('Please enter your 10 digit mobile number.'); $('#PhoneNo').focus(); return false; }
+            if ($('#VisitingMonth').val() == '') { alert('Please select Contact Preference.'); $('#VisitingMonth').focus(); return false; }
+            if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+            //if (Common.GetCheckBoxValue('Captchatxt') == '') { alert('Please check the security question'); $('#Captchatxt-1').focus(); return false; }
+
+            $('#load').show();
+            $('#submitbtn').hide();
+
+            return true;
+        }
+
+        function Submit() {
+
+            if (Validate()) { 
+                var objEnquiry = {};
+                objEnquiry.Name = $('#Name').val();
+                objEnquiry.Email = $('#Email').val();
+                objEnquiry.PhoneNo = $('#ph').val() + $('#PhoneNo').val();
+                objEnquiry.Country = $('#Country').val();
+                objEnquiry.HeardAbtUs = $('#HeardAbtUs').val();
+                objEnquiry.VisitingMonth = $('#VisitingMonth').val();
+                objEnquiry.LookingFor = $('#LookingFor').val();
+
+                $.ajax({
+                    url: '@Url.Action("PostBlogEnquiry", "Home")',
+                    type: 'POST',
+                    data: JSON.stringify(objEnquiry),
+                    datatype: "JSON",
+                    contentType: 'application/json',
+                    success: function (result) {
+                        if (result.ok) {
+                            $("#spanDName").html($('#Name').val());
+                            $('#form1').hide();
+                            $('#divthankyou').show();
+                        }
+                        else {
+                            $('#form1').show();
+                            $('#divthankyou').hide();
+
+                        }
+                    }
+                });
+
+            }
+        }
+
+    </script>
+
+    <!-- Google Tag Manager -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-W36PTZ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function (w, d, s, l, i) {
+w[l] = w[l] || []; w[l].push({
+'gtm.start':
+new Date().getTime(), event: 'gtm.js'
+}); var f = d.getElementsByTagName(s)[0],
+j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+'//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-W36PTZ');</script>
+<!-- End Google Tag Manager -->
+</body>
+</html>

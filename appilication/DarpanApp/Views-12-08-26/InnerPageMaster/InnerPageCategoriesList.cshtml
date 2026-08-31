@@ -1,0 +1,82 @@
+﻿@{ Layout = null;}
+@{
+    string sortcolumn = (string)ViewBag.sortcolumn;
+    string sortorder = (string)ViewBag.sortorder;
+    Int64 Total = (Int64)ViewBag.total;
+    var PageNo = (Int64)ViewBag.pageno;
+    var Items = (Int64)ViewBag.items;
+
+    List<DarpanApp.Entities.InnerPageCategories> lstInnerPageCategory = ViewBag.lstInnerPageCategory;    
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $('.closable').append('<span class="closelink" title="Close"></span>');
+        $('.closelink').click(function () {
+            $(this).parent().fadeOut('600', function () { $(this).remove(); });
+        });
+    });
+</script>
+@if (Total == -1)
+        {
+            <div class="norecords">Sorry failed processing your request.</div> 
+        }
+        else
+        {
+              <table width="100%" class="table table-hover  table_vam table-black">
+        <thead>                           
+            <tr>
+                        <th width="44" align="center">S.No.</th>
+                        <th><a onclick="javascript:sortresult('CategoryName');" class="white-t">Category Name @if (sortcolumn == "CategoryName")
+                                                                                                                    {<img alt="@(sortorder)" title="@(sortorder)" src="Content/images/sort_@(sortorder).gif" /> }</th>
+                        <th><a onclick="javascript:sortresult('UpdatedTime');" class="white-t">Posted Date @if (sortcolumn == "UpdatedTime")
+                                                                                                             {<img alt="@(sortorder)" title="@(sortorder)" src="Content/images/sort_@(sortorder).gif" /> }</th>
+                        <th>
+                            <a onclick="javascript:sortresult('UpdatedBy');" class="white-t">Posted By @if (sortcolumn == "UpdatedBy")
+                                                                                                         {<img alt="@(sortorder)" title="@(sortorder)" src="Content/images/sort_@(sortorder).gif" /> }
+                        </th>
+                        <th width="16%">Pages
+                        </th>
+                        <th width="10%">Action</th>
+                    </tr>
+            </thead>
+            <tbody>
+                  @if (lstInnerPageCategory.Count != 0)
+                     {
+                         foreach (var item in lstInnerPageCategory)
+                         { 
+                    <tr>
+                        <td valign="top">@item.RId</td>
+                        <td style="text-align: left">@item.CategoryName</td>
+                        <td>@item.UpdatedTime.ToString("dd-MM-yyyy")</td>
+                        <td>@item.UpdatedBy</td>
+                        <td><a href="@Url.Action("Index", "InnerPages", new { InnerPageCategoryId = item.InnerPageCategoryId })" >Pages</a></td>
+                        <td>
+                            <a title="Edit"onclick="InnerPageCategoryEdit(@item.InnerPageCategoryId);" ><i class="icon-pencil"></i></a>
+                            @if (item.InnerPagesCount == 0)
+                                {
+                            <a title="Delete" id="10" onclick="javascript:Delete(@item.InnerPageCategoryId);" class="scdelete"><i class="icon-trash"></i></a>
+                                }
+
+                                else
+                                {
+                            <a title="This category have @item.InnerPagesCount inner pages" class="sepV_a disable-alpha"><i class="icon-trash"></i></a>
+                                }
+                            @*<a title="Delete" class="sepV_a disable-alpha"><i class="icon-trash"></i></a>*@
+                        </td>
+                    </tr>
+                         }
+                     
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="norecords" colspan="9">No Records Found.</td>
+                        </tr>
+                    }
+                </tbody>
+                </table>
+        }
+      
+@Html.Raw(DarpanApp.BLL.Common.SetPaging("pagination pagination-centered", Items, ref Total, PageNo))

@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    @using System.Configuration
+    @{  
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+
+        DarpanApp.BLL.Users _users = new DarpanApp.BLL.Users();
+         
+        int status = 0;
+
+        DarpanApp.Entities.Users objUsers = _users.GetUserByUserName("admin", ref status);
+        
+    }
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Admin</title>
+    <base href="@(baseurl)" />
+    @*<link rel="shortcut icon" href="favicon.ico" />*@
+    <!-- Bootstrap -->
+    <link rel="stylesheet" type="text/css" href="Content/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="Content/jquery-ui.css" />
+    <link rel="stylesheet" type="text/css" href="Content/admin-styles.css" />
+    <link rel="stylesheet" type="text/css" href="Content/styles.css" />
+
+    <!-- ============== GENRAL JS [start] ========= -->
+    <script type="text/javascript" src="Scripts/jquery-1.8.3.js"></script>
+    <script src="Scripts/jquery-ui-1.9.2.custom.min.js"></script>
+    <script src="Scripts/Common.js" type="text/javascript"></script>
+
+    <!-- =============GENRAL JS [end] ================ -->
+    <!-- ======== nth & last & first -child FOR IE9 IE8 IE7 JS [start] =========== -->
+    <!--[if lt IE 9]>
+    <script src="http://ie7-js.googlecode.com/svn/version/2.1(beta4)/IE9.js"></script>
+    <![endif]-->
+    <!--[if (gte IE 6)&(lte IE 8)]>
+      <script type="text/javascript" src="js/selectivizr.js"></script>
+      <noscript><link rel="stylesheet" href="[fallback css]" /></noscript>
+    <![endif]-->
+    <!-- ======= nth & last & first -child FOR IE9 IE8 IE7 JS [end] ============== -->
+    <!-- Bootstrap -->
+    <script type="text/javascript" src="Content/bootstrap/js/bootstrap.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            Common.mfadeout();
+        });
+    </script>
+    <link rel="stylesheet" type="text/css" href="Content/lib/lightview/css/lightview/lightview.css" />
+    <script type="text/javascript" src="Content/lib/lightview/js/spinners/spinners.js"></script>
+    <script type="text/javascript" src="Content/lib/lightview/js/lightview/lightview.js"></script>
+</head>
+
+<body>
+    <!-------------------------------- HEADER [start] ----------------------------->
+    <div class="wrapper clearfix" style="min-height: 109px;">
+        <div class="navbar-fixed-top z-ix999">
+            <div class="clr l-r-p30 t-b-p10 blue-bg">
+                <div class="row-fluid">
+                    <div class="span9">
+                        <a href="Enquiry/Index">
+                            <img src="content/images/logo.png" alt="Darpan" title="Darpan" width="120" /></a>
+                    </div>
+                    @*<div class="span3">
+                        <div class="adminuser-menu pull-right t-p20">
+                            <ul class="nav">
+                                <li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="icon-user icon-white"></i>Admin <b class="caret"></b></a>                                   
+                                </li>
+                            </ul>
+                        </div>
+                    </div>*@
+                </div>
+            </div>
+            <div class="menu white-bg bor-b l-r-p10">
+                <ul class="nav nav-pills b-m0">
+                    <li><a href="@Url.Action("Index", "Enquiry")"><i class="icon-th-list t-m1"></i>Enquiries</a></li>
+                    @*<li><a href="@Url.Action("Index", "CallBack")"><i class="icon-th-list t-m1"></i>Call Back</a></li>*@
+                    @*<li><a href="@Url.Action("Index", "EmailTemplate")"><i class="icon-tags t-m2"></i>Email Template</a></li>*@
+                    <li><a href="@Url.Action("ChangePassword", "Account")"><i class="icon-cog"></i>Change Password</a></li>
+                    <li><a href="@Url.Action("Logout", "Account")"><i class="icon-off"></i>Log Out</a></li>                    
+                    <li class="pull-right"><a class="cursor-a"><i class="icon-user t-m2"></i>Welcome, Admin</a></li>
+                    <li class="pull-right"><a class="cursor-a"><i class="icon-envelope t-m2 r-m5"></i>Email: @objUsers.Email</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-------------------------------- HEADER [end] ------------------------------->
+    @RenderBody()
+
+    <!-------------------------------- FOOTER [Start] ------------------------------->
+    <div class="pull-right t-b-m15 r-p10">
+            Powered by <a href="http://www.inmantech.com/" target="_blank">
+                <img src="content/images/inmantech.png" alt="Inmantech" title="Inmantech" /></a>
+    </div>
+    <!-------------------------------- FOOTER [end] ------------------------------->
+</body>
+</html>

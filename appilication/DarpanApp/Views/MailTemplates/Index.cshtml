@@ -32,7 +32,7 @@
 
     function PagerClickBind() {
         $(".pagination a").bind("click", function () {
-            MailTemplateBind($(this).text());
+            MailTemplatesBind($(this).text());
         });
     }
 
@@ -40,7 +40,7 @@
 
         $('#hdnsortorder').val(($('#hdnsortorder').val() == 'ASC' ? 'DESC' : 'ASC'));
         $('#hdnsortcolumn').val(sortcolumn);
-        MailTemplateBind(1);
+        MailTemplatesBind(1);
     }
     function MailTemplateBind(Pageno) {
        

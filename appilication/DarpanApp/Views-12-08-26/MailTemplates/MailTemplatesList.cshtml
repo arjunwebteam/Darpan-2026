@@ -1,0 +1,131 @@
+﻿@{
+    Layout = null;
+
+    string sortcolumn = (string)ViewBag.sortcolumn;
+    string sortorder = (string)ViewBag.sortorder;
+    Int64 Total = (Int64)ViewBag.total;
+    var PageNo = (Int64)ViewBag.pageno;
+    var Items = (Int64)ViewBag.items;
+
+    List<DarpanApp.Entities.MailTemplates> lstMailTemplates = ViewBag.lstMailTemplates;
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $('.closable').append('<span class="closelink" title="Close"></span>');
+
+        $('.closelink').click(function () {
+            $(this).parent().fadeOut('600', function () { $(this).remove(); });
+        });
+    });
+</script>
+
+
+        @if (Total == -1)
+        {
+            <div class="norecords">Sorry failed processing your request.</div> 
+        }
+        else
+        {
+              <table width="100%" class="table table-hover  table_vam table-black">
+        <thead>
+            <tr>
+                <tr>
+                    <th  width="5%" style="text-align: center;">S.No
+                    </th>
+                    <th width="10%">
+                        <a onclick="javascript:sortresult('Heading');" class="white-t">
+                            Heading
+                            @if (sortcolumn == "Heading")
+    {<img src="Content/images/sort_@(sortorder).gif" />}
+                        </a>
+                    </th>
+                    <th width="18%">
+                        <a onclick="javascript:sortresult('Email');"  class="white-t">Email Id
+                @if (sortcolumn == "Email")
+                {<img src="Content/images/sort_@(sortorder).gif" /> }
+                        </a>
+                        </th>
+                    @*<th width="10%">
+                        <a onclick="javascript:sortresult('Organization');"  class="white-t">Organization
+                @if (sortcolumn == "Organization")
+                {<img src="Content/images/sort_@(sortorder).gif" /> }
+                        </a>
+                        </th>*@
+                    <th width="11%">
+                        <a onclick="javascript:sortresult('UpdatedBy');" class="white-t">
+                            UpdatedBy
+                            @if (sortcolumn == "UpdatedBy")
+    {<img src="Content/images/sort_@(sortorder).gif" />}
+                        </a>
+                        </th>
+                     <th width="11%">
+                         <a onclick="javascript:sortresult('MailType');" class="white-t">
+                             MailType
+                             @if (sortcolumn == "MailType")
+    {<img src="Content/images/sort_@(sortorder).gif" />}
+                         </a>
+                        </th>
+
+                    <th width="10%">
+                        <a onclick="javascript:sortresult('UpdatedDate');"  class="white-t">Posted On
+                @if (sortcolumn == "UpdatedDate")
+                {<img src="Content/images/sort_@(sortorder).gif" /> }
+                        </a>
+                    </th>                  
+                    <th width="7%"  class="white-t" style="text-align: center;">Action
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                 @if (lstMailTemplates.Count != 0)
+                 {
+                     foreach (var item in lstMailTemplates)
+                     {   
+                <tr>
+                    <td style="text-align: center;">
+                        @item.RId
+                    </td>
+                    <td class="t-t-c">
+                        @item.Heading
+                    </td>
+                    <td class="t-t-c">
+                        @item.Subject
+                    </td>
+                    @*<td class="t-t-c" >
+           @item.Organization
+        </td>*@
+                    <td class="t-t-c">
+                        @(item.UpdatedBy != null ? item.UpdatedBy : "N/A")
+                    </td>
+                    <td class="t-t-c">
+                        @(item.MailType == "" ? "N/A" : item.MailType)
+                    </td>
+
+
+                    <td>
+                        @item.UpdatedTime.ToString("dd-MMM-yyyy")
+                    </td>
+                    <td style="text-align: center;">
+                        <a title="View" href="@Url.Action("ViewMailTemplate", "MailTemplates", new { MailTemplateId = item.MailTemplateId })" data-lightview-group='example' class='lightview rightmost' data-lightview-type='iframe' data-lightview-options="width: 700" data-lightview-caption="@item.Heading">
+                            <i class="icon-eye-open"></i>
+                        </a>                        
+                        <a onclick="javascript:Delete(@item.MailTemplateId);" ><i class="icon-trash"></i></a>
+                        <a title="Edit" href="@Url.Action("EditMailTemplate", "MailTemplates", new { MailTemplateId = item.MailTemplateId })"><i class="icon-pencil"></i></a>
+                  
+                    </td>
+                </tr>
+                     }
+                 }
+                 else
+                 {
+                    <tr>
+                        <td class="norecords" colspan="9">No Mail Templates Found.</td>
+                    </tr>
+                 }
+                </tbody>
+                </table>
+        }
+      
+@Html.Raw(DarpanApp.BLL.Common.SetPaging("pagination pagination-centered", Items, ref Total, PageNo))

@@ -1,0 +1,387 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    @using System.Configuration
+    @{
+        Layout = null;
+        var baseurl = ConfigurationManager.AppSettings["baseurl"];
+    }
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="@(baseurl)" />
+    <meta property="og:title" content="Darpan Furnishings, The home stylist since 2001." />
+    <meta name="Description" content=" 250+ CURTAIN STYLES across 10000 designs! Because we know you love choice in unveiling
+that beautiful look for your home. More importantly, you benefit from our Curtain Styling expertise. After all, we are the stylists of over a lakh home across South India. We are Darpan Furnishings, the Home Stylists since 2001." />
+    <meta name="Keywords" content="Darpan Furnishings, Designer Curtains, Drapes" />
+    <meta name="author" content="SPD: nri.darpanfurnishings.com/drapes" />
+    <meta property="og:type" content="microsite" />
+    <meta property="og:url" content="http://nri.darpanfurnishings.com/drapes/" />
+    <meta property="og:image" content="http://nri.darpanfurnishings.com/img/darpan-200x200.jpg" />
+    <title>Darpan Furnishings, The home stylist since 2001.</title>
+
+    <meta name="description" content="">
+    <meta name="author" content="!">
+
+    <link href="DirectCampaignFiles/css/bootstrap.min.css" rel="stylesheet">
+    <link href="DirectCampaignFiles/css/style.css" rel="stylesheet">
+    <script type="text/javascript" src="DirectCampaignFiles/js/Common.js"></script>
+    <script>
+        document.onscroll = function () {
+            if (window.innerHeight + window.scrollY > document.body.clientHeight) {
+                document.getElementById('know-requirements-icon').style.display = 'none';
+            }
+        }
+    </script>
+    <!-- Start VWO Async SmartCode -->
+    <link rel="preconnect" href="https://dev.visualwebsiteoptimizer.com" />
+    <script type='text/javascript' id='vwoCode'>
+        window._vwo_code || (function () {
+            var account_id = 918952,
+                version = 2.1,
+                settings_tolerance = 2000,
+                hide_element = 'body',
+                hide_element_style = 'opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important',
+                // DO NOT EDIT BELOW THIS LINE
+                f = false,
+                w = window,
+                d = document,
+                v = d.querySelector('#vwoCode'),
+                cK = '_vwo_' + account_id + '_settings',
+                cc = {};
+            try {
+                var c = JSON.parse(localStorage.getItem('_vwo_' + account_id + '_config'));
+                cc = c && typeof c === 'object' ? c : {};
+            } catch (e) { }
+            var stT = cc.stT === 'session' ? w.sessionStorage : w.localStorage;
+            code = {
+                use_existing_jquery: function () {
+                    return typeof use_existing_jquery !== 'undefined' ? use_existing_jquery : undefined
+                },
+                library_tolerance: function () {
+                    return typeof library_tolerance !== 'undefined' ? library_tolerance : undefined
+                },
+                settings_tolerance: function () {
+                    return cc.sT || settings_tolerance
+                },
+                hide_element_style: function () {
+                    return '{' + (cc.hES || hide_element_style) + '}'
+                },
+                hide_element: function () {
+                    if (performance.getEntriesByName('first-contentful-paint')[0]) {
+                        return ''
+                    }
+                    return typeof cc.hE === 'string' ? cc.hE : hide_element
+                },
+                getVersion: function () {
+                    return version
+                },
+                finish: function (e) {
+                    if (!f) {
+                        f = true;
+                        var t = d.getElementById('_vis_opt_path_hides');
+                        if (t) t.parentNode.removeChild(t);
+                        if (e) (new Image).src = 'https://dev.visualwebsiteoptimizer.com/ee.gif?a=' + account_id + e
+                    }
+                },
+                finished: function () {
+                    return f
+                },
+                addScript: function (e) {
+                    var t = d.createElement('script');
+                    t.type = 'text/javascript';
+                    if (e.src) {
+                        t.src = e.src
+                    } else {
+                        t.text = e.text
+                    }
+                    d.getElementsByTagName('head')[0].appendChild(t)
+                },
+                load: function (e, t) {
+                    var i = this.getSettings(),
+                        n = d.createElement('script'),
+                        r = this;
+                    t = t || {};
+                    if (i) {
+                        n.textContent = i;
+                        d.getElementsByTagName('head')[0].appendChild(n);
+                        if (!w.VWO || VWO.caE) {
+                            stT.removeItem(cK);
+                            r.load(e)
+                        }
+                    } else {
+                        var o = new XMLHttpRequest;
+                        o.open('GET', e, true);
+                        o.withCredentials = !t.dSC;
+                        o.responseType = t.responseType || 'text';
+                        o.onload = function () {
+                            if (t.onloadCb) {
+                                return t.onloadCb(o, e)
+                            }
+                            if (o.status === 200) {
+                                _vwo_code.addScript({ text: o.responseText })
+                            } else {
+                                _vwo_code.finish('&e=loading_failure:' + e)
+                            }
+                        };
+                        o.onerror = function () {
+                            if (t.onerrorCb) {
+                                return t.onerrorCb(e)
+                            }
+                            _vwo_code.finish('&e=loading_failure:' + e)
+                        };
+                        o.send()
+                    }
+                },
+                getSettings: function () {
+                    try {
+                        var e = stT.getItem(cK);
+                        if (!e) {
+                            return
+                        }
+                        e = JSON.parse(e);
+                        if (Date.now() > e.e) {
+                            stT.removeItem(cK);
+                            return
+                        }
+                        return e.s
+                    } catch (e) {
+                        return
+                    }
+                },
+                init: function () {
+                    if (d.URL.indexOf('__vwo_disable__') > -1) return;
+                    var e = this.settings_tolerance();
+                    w._vwo_settings_timer = setTimeout(function () {
+                        _vwo_code.finish();
+                        stT.removeItem(cK)
+                    }, e);
+                    var t;
+                    if (this.hide_element() !== 'body') {
+                        t = d.createElement('style');
+                        var i = this.hide_element(),
+                            n = i ? i + this.hide_element_style() : '',
+                            r = d.getElementsByTagName('head')[0];
+                        t.setAttribute('id', '_vis_opt_path_hides');
+                        v && t.setAttribute('nonce', v.nonce);
+                        t.setAttribute('type', 'text/css');
+                        if (t.styleSheet) t.styleSheet.cssText = n;
+                        else t.appendChild(d.createTextNode(n));
+                        r.appendChild(t)
+                    } else {
+                        t = d.getElementsByTagName('head')[0];
+                        var n = d.createElement('div');
+                        n.style.cssText = 'z-index: 2147483647 !important;position: fixed !important;left: 0 !important;top: 0 !important;width: 100% !important;height: 100% !important;background: white !important;';
+                        n.setAttribute('id', '_vis_opt_path_hides');
+                        n.classList.add('_vis_hide_layer');
+                        t.parentNode.insertBefore(n, t.nextSibling)
+                    }
+                    var o = 'https://dev.visualwebsiteoptimizer.com/j.php?a=' + account_id + '&u=' + encodeURIComponent(d.URL) + '&vn=' + version;
+                    if (w.location.search.indexOf('_vwo_xhr') !== -1) {
+                        this.addScript({ src: o })
+                    } else {
+                        this.load(o + '&x=true')
+                    }
+                }
+            };
+            w._vwo_code = code;
+            code.init();
+        })();
+    </script>
+    <!-- End VWO Async SmartCode -->
+
+</head>
+  <body>
+      <!-- Google Tag Manager -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-NW6Q9T"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+    '//www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+})(window, document, 'script', 'dataLayer', 'GTM-NW6Q9T');</script>
+<!-- End Google Tag Manager -->
+      <div class="a2a_kit a2a_kit_size_32 a2a_floating_style a2a_vertical_style" style="left: 0px; top: 30%;">
+        <a class="a2a_button_facebook"></a>
+        <a class="a2a_button_twitter"></a>
+        <a class="a2a_button_google_plus"></a>
+        <a class="a2a_button_linkedin"></a>
+        <a class="a2a_button_whatsapp mobile-visible"></a>
+    </div>
+      <script type="text/javascript" src="//static.addtoany.com/menu/page.js"></script>
+    <div class="container">
+	<div class="row header">
+		
+			
+			<div class="col-md-12">
+				<img src="DirectCampaignFiles/img/logo.jpg" class="img-resp"  alt="logo"/>
+				<span class="head-txt">THE HOME STYLISTS SINCE 2001</span>
+				</div>
+
+		
+	</div>
+	
+	<div class="row">
+	<div class="col-md-12 pad-none"><img src="DirectCampaignFiles/img/background-new.jpg" width="100%"  alt="background"/></div>
+	</div>
+	<div class="row bor-btm">
+		<div class="col-md-7 col-sm-12"  style="padding: 20px;">
+		<p><strong style="font-size: 19px;">This isn’t for everyone. But if you’re an <strong style="font-size: 25px;"> NRI </strong>coming home to Hyderabad, now or sometime soon - then this page is just for you.</strong></p>
+
+<p>
+First, a story that may be of interest and value to you.<br></p>
+An NRI couple decked-up their swanky home in Houston. They spent some $30,000 on drapes.<br> A friend of this couple, who had an almost similar-sized
+home in Texas, picked-up drapes at $ 7700 while on a vacation in Hyderabad.</p>
+<u>Result</u>: An equally stunning home + 71% Savings!
+</p>
+There’s no moral to this story. Just some learning - when you choose from our 250+ drape styles across 10,000 designs, you also rake in 5-figure $ savings!
+Buying drapes at our stores in Hyderabad has helped NRIs from US, UK, Australia and elsewhere save anywhere between $10K - $25K!<br>
+There’s little reason why it won’t benefit you.</p>
+
+<strong>Would you want to fly back with just memories of a good vacation…when you can fly back with great memories + dashing drapes + 5-figure $ savings??</strong>
+</p>
+<p>This holiday, make some time to visit us.<br>
+It sure will be a rewarding outing.</p>
+<img src="DirectCampaignFiles/img/logo1.jpg" width="100%" alt="logo"/>
+
+		</div>
+		<div class="col-md-5 col-sm-12 form-darpan">
+		    @using (Html.BeginForm("PostEnquiry8", "Home", FormMethod.Post, new { style = "margin:0px; padding:0px;", target = "_parent" }))
+                {
+                    <input type="hidden" value="@ViewBag.From" name="HeardAbtUs" /> 
+                    <div class="form-group">
+                        <p style="font-size:20px; color:#ffcc33; font-weight:bold">EMAIL ME THE OFFERS <br />&amp; HELP ME FIND THE BEST CURTAINS</p>
+                    </div>          
+                    <div class="form-group">
+                        <label for="Name">Name: <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="Name" name="Name" placeholder="Enter Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email: <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="Email" name="Email" placeholder="Enter email">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone: <span class="text-danger">*</span></label>
+                        <div class="row" style="margin-left:0px; margin-right:0px;">
+                            <div class="col-md-4 col-xs-4 col-sm-4 mobile-p0" style="padding-left: 0px;">
+                                <select id="ph" name="ph" class="form-control">
+                                    <option value="+1">+1</option>
+                                    <option>+43</option>
+                                    <option>+65</option>
+                                    <option>+60</option>
+                                    <option>+44</option>
+                                    <option>+91</option>
+                                </select>
+                            </div>
+                            <div class="col-md-8 col-xs-8 col-sm-8 mobile-p0" style="padding-right: 0; padding-left: 0;">
+                                <input type="text" id="PhoneNo" name="PhoneNo" onkeypress="return Common.isNumberKey(event)" maxlength="10" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    @*<div class="form-group">
+                        <label for="email">I: <span class="text-danger">*</span></label>
+                        <select class="form-control" id="Iam" name="Iam">
+                            <option value="">Select</option>
+                            <option>am an NRI</option>
+                            <option>have NRI friends</option>
+                            <option>have NRI relatives</option>
+                        </select>
+                    </div>*@
+	
+                    <div class="form-group">
+                        <label for="email">I Currently reside in: <span class="text-danger">*</span></label>
+                        <select class="form-control" id="Country" name="Country">
+                            <option value="">Select</option>
+                            <option>USA</option>
+                            <option>UK</option>
+                            <option>Australia</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+	
+                    <div class="form-group">
+                        <label for="email">I'm looking for: <span class="text-danger">*</span></label>
+                        <select class="form-control" id="LookingFor" name="LookingFor">
+                            <option value="">Select</option>
+                            <option>Drapes</option>                           
+                            <option>Others</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">I'm planning to visit Hyderabad in: <span class="text-danger">*</span></label>
+                        <select class="form-control" id="VisitingMonth" name="VisitingMonth">
+                            <option value="">Select</option>
+                            <option>January </option>
+                            <option>February </option>
+                            <option>March</option>
+                            <option>April </option>
+                            <option>May </option>
+                            <option>June </option>
+                            <option>July</option>
+                            <option>August </option>
+                            <option>September</option>
+                            <option>October</option>
+                            <option>November</option>
+                            <option>December</option>
+                        </select>
+                    </div>
+	<script src="https://www.google.com/recaptcha/api.js" type="text/javascript"></script>
+                        <div class="clearfix t-c">
+                            <div class="g-recaptcha" data-sitekey="6Ld_ZxcTAAAAADmsaVtb4GV12vOCIGPz0QW45TGp" style="display: inline-block;"></div>
+                        </div>
+                    <div id="load" class="clearfix" style="display: none;">
+                        <img alt="load" class="" src="Content/images/loader.gif" />
+                    </div>
+                    <button class="button1" type="submit" id="submitbtn" onclick="return Validate();">SUBMIT</button>
+						
+                    <div class="col-md-12 text-contact">India Office : +91 88863 45662</div>
+                } 
+		</div>
+	</div>
+</div>     
+      <script type="text/javascript">
+          var __lc = {};
+          __lc.license = 6155101;
+
+          (function () {
+              var lc = document.createElement('script'); lc.type = 'text/javascript'; lc.async = true;
+              lc.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'cdn.livechatinc.com/tracking.js';
+              var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(lc, s);
+          })();
+    </script>
+
+    <script src="DirectCampaignFiles/js/jquery.min.js"></script>
+    <script src="DirectCampaignFiles/js/bootstrap.min.js"></script>
+    <script src="DirectCampaignFiles/js/scripts.js"></script>
+
+          <script type="text/javascript">
+              function Validate() {
+                  if ($('#Name').val() == '') { alert('Please enter your Name.'); $('#Name').focus(); return false; }
+                  if ($('#Email').val() == '') { alert('Please enter your Email id.'); $('#Email').focus(); return false; }
+                  if (!Common.CheckEmail($('#Email').val())) { alert('Please enter a valid Email id.'); $('#Email').focus(); return false; }
+                  if ($('#PhoneNo').val() == '') { alert('Please enter your Phone No.'); $('#PhoneNo').focus(); return false; }
+                  var str = $('#PhoneNo').val();
+                  var m = str.substring(0, 1);
+                  if (m == '0') { alert('Kindly provide a valid mobile number. Do not include Zero (0) in the beginning.'); $('#PhoneNo').focus(); return false; }
+                  var ph = $('#PhoneNo').val();
+                  if (ph.length != 10) { alert('Please enter your 10 digit Phone No.'); $('#PhoneNo').focus(); return false; }
+                  //if ($('#Iam').val() == '') { alert('Please select I am.'); $('#Iam').focus(); return false; }
+                  if ($('#Country').val() == '') { alert('Please select your Country.'); $('#Country').focus(); return false; }
+                  if ($('#LookingFor').val() == '') { alert('Please select your Looking for.'); $('#LookingFor').focus(); return false; }
+                  if ($('#VisitingMonth').val() == '') { alert('Please select your Visiting Month.'); $('#VisitingMonth').focus(); return false; }
+                  if ($('#g-recaptcha-response').val() == '') { alert("Please click 'I'm not a robot' check box"); return false; }
+
+                  $('#load').show();
+                  $('#submitbtn').hide();
+
+                  //
+
+                  return true;
+              }
+    </script>
+
+  </body>
+</html>
